@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<title>egui_component previews</title>
+<script>
+// GitHub Pages serves this file for any missing path. A path inside a preview,
+// such as /egui_component/main/en/components/button, goes to that preview's
+// index.html with the rest kept in ?__path=, which the preview puts back.
+(function () {
+  var base = "/egui_component/";
+  var path = location.pathname;
+  if (path.indexOf(base) !== 0) return;
+  var rest = path.slice(base.length);
+  var slash = rest.indexOf("/");
+  if (slash <= 0) return;
+  var sub = rest.slice(0, slash);
+  var inner = rest.slice(slash);
+  if (inner === "/" || new URLSearchParams(location.search).has("__path")) return;
+  location.replace(base + sub + "/?__path=" + encodeURIComponent(inner) + location.hash);
+})();
+</script>
+</head>
+<body style="font-family: sans-serif; margin: 2em">
+<p>Not found. <a href="/egui_component/">All previews</a></p>
+</body>
+</html>
