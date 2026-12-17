@@ -1,0 +1,111 @@
+# egui_component
+
+> Composable UI components for egui. Each page below is plain Markdown: what the component is for, how to style it, and the Rust code of every example.
+
+## Components
+
+- [Accordion](/egui_component/nova-style/components/accordion.md): Reveal supporting content in independently collapsible sections.
+- [Avatar](/egui_component/nova-style/components/avatar.md): A compact visual identity for people, teams, and accounts.
+- [Badge](/egui_component/nova-style/components/badge.md): A small rounded label for a status, a count or a version. Three variants in one size, with icons, a loading spinner and theme colors.
+- [Button](/egui_component/nova-style/components/button.md): Starts an action. Four variants and three sizes, with disabled and loading states and an icon on either side.
+- [Calendar](/egui_component/nova-style/components/calendar.md): Select a date or an inclusive date range.
+- [Card](/egui_component/nova-style/components/card.md): A quiet surface for grouping related content and controls.
+- [Checkbox](/egui_component/nova-style/components/checkbox.md): Select one or more options, with a mixed state for partial selection.
+- [Code](/egui_component/nova-style/components/code.md): Readable, selectable code with language-aware syntax highlighting.
+- [Color Picker](/egui_component/nova-style/components/color-picker.md): Edit colors with a color plane and HEX / RGB(A) inputs.
+- [Date Picker](/egui_component/nova-style/components/date-picker.md): Choose a date or range in a calendar popup.
+- [Dialog](/egui_component/nova-style/components/dialog.md): Focused surfaces for decisions that need a little more attention.
+- [Divider](/egui_component/nova-style/components/divider.md): Create structure and breathing room between pieces of content.
+- [Drawer](/egui_component/nova-style/components/drawer.md): Animated side panels with a scrollable body and fixed actions.
+- [Field](/egui_component/nova-style/components/field.md): Bring labels, controls, and validation into a consistent layout.
+- [Icon Button](/egui_component/nova-style/components/icon-button.md): A compact action with an icon and customizable interaction states.
+- [Icon Menu Button](/egui_component/nova-style/components/icon-menu-button.md): Compact icon triggers for contextual menus.
+- [Icon](/egui_component/nova-style/components/icon.md): Small, expressive symbols that bring clarity to your interface.
+- [Link](/egui_component/nova-style/components/link.md): Text or a button that opens a URL, announced as a link.
+- [Menu Button](/egui_component/nova-style/components/menu-button.md): Keep related actions together in a contextual menu.
+- [Navigation](/egui_component/nova-style/components/navigation.md): A focused, keyboard-friendly navigation item for sidebars and outlines.
+- [Progress](/egui_component/nova-style/components/progress.md): Display determinate or indeterminate task progress.
+- [Scroll Area](/egui_component/nova-style/components/scroll-area.md): Give overflowing content its own carefully styled viewport.
+- [Segmented Control](/egui_component/nova-style/components/segmented-control.md): Choose a single option from a compact group.
+- [Select](/egui_component/nova-style/components/select.md): Let people choose from a compact set of options.
+- [Separator](/egui_component/nova-style/components/separator.md): A subtle visual boundary that follows the surrounding layout.
+- [Slider](/egui_component/nova-style/components/slider.md): Adjust a bounded value with pointer or keyboard.
+- [Switch](/egui_component/nova-style/components/switch.md): A direct control for a setting that is either on or off.
+- [Text Edit](/egui_component/nova-style/components/text-edit.md): Text inputs with flexible visual styles and password support.
+- [Text](/egui_component/nova-style/components/text.md): Typography with theme-aware colors, weights, underline and strikethrough, clickable text, and managed fonts.
+- [Toast](/egui_component/nova-style/components/toast.md): Timely, lightweight feedback without interrupting the workflow.
+- [Tooltip](/egui_component/nova-style/components/tooltip.md): Helpful context, revealed when it is needed.
+- [Virtual List](/egui_component/nova-style/components/virtual-list.md): Draw only the rows near the view, for lists of thousands.
+- [Window](/egui_component/nova-style/components/window.md): A floating panel that people can move, with a header and a close button.
+
+## 组件（中文）
+
+- [Accordion](/egui_component/nova-style/zh/components/accordion.md): 使用可独立展开的折叠区域展示补充内容。
+- [Avatar](/egui_component/nova-style/zh/components/avatar.md): 紧凑的视觉标识，适用于个人、团队和账户。
+- [Badge](/egui_component/nova-style/zh/components/badge.md): 小巧的圆角标签，用来显示状态、数量或版本。三种变体、一种尺寸，支持图标、加载转圈和主题色。
+- [Button](/egui_component/nova-style/zh/components/button.md): 触发一个操作。四种变体、三种尺寸，支持禁用和加载状态，图标可以放在文字任意一侧。
+- [Calendar](/egui_component/nova-style/zh/components/calendar.md): 选择日期或包含起止日期的区间。
+- [Card](/egui_component/nova-style/zh/components/card.md): 将相关内容和控件组合在柔和的容器中。
+- [Checkbox](/egui_component/nova-style/zh/components/checkbox.md): 选择一个或多个选项，支持部分选中的半选状态。
+- [Code](/egui_component/nova-style/zh/components/code.md): 可读、可选择的代码，支持按语言进行语法高亮。
+- [Color Picker](/egui_component/nova-style/zh/components/color-picker.md): 通过色板和 HEX / RGB(A) 输入编辑颜色。
+- [Date Picker](/egui_component/nova-style/zh/components/date-picker.md): 通过弹出日历选择日期或区间。
+- [Dialog](/egui_component/nova-style/zh/components/dialog.md): 为需要关注的决定提供专注空间。
+- [Divider](/egui_component/nova-style/zh/components/divider.md): 在内容之间建立结构与留白。
+- [Drawer](/egui_component/nova-style/zh/components/drawer.md): 带动画的侧边面板，正文可滚动，操作区固定在底部。
+- [Field](/egui_component/nova-style/zh/components/field.md): 统一排列标签、控件和校验信息。
+- [Icon Button](/egui_component/nova-style/zh/components/icon-button.md): 紧凑的图标操作，支持自定义交互状态。
+- [Icon Menu Button](/egui_component/nova-style/zh/components/icon-menu-button.md): 紧凑的图标触发器，用于上下文菜单。
+- [Icon](/egui_component/nova-style/zh/components/icon.md): 小巧而富有表现力的符号，让界面更清晰。
+- [Link](/egui_component/nova-style/zh/components/link.md): 打开 URL 的文字或按钮，读屏器读作链接。
+- [Menu Button](/egui_component/nova-style/zh/components/menu-button.md): 将相关操作整合到上下文菜单中。
+- [Navigation](/egui_component/nova-style/zh/components/navigation.md): 适用于侧边栏和目录的导航项，支持键盘操作。
+- [Progress](/egui_component/nova-style/zh/components/progress.md): 显示确定进度或未知总量的任务进度。
+- [Scroll Area](/egui_component/nova-style/zh/components/scroll-area.md): 为溢出内容提供精心设计的滚动视口。
+- [Segmented Control](/egui_component/nova-style/zh/components/segmented-control.md): 从紧凑的选项组中选择一项。
+- [Select](/egui_component/nova-style/zh/components/select.md): 让用户从紧凑的选项集中进行选择。
+- [Separator](/egui_component/nova-style/zh/components/separator.md): 随周围布局延伸的柔和视觉边界。
+- [Slider](/egui_component/nova-style/zh/components/slider.md): 通过指针或键盘调整范围内的数值。
+- [Switch](/egui_component/nova-style/zh/components/switch.md): 直接控制开启或关闭的设置。
+- [Text Edit](/egui_component/nova-style/zh/components/text-edit.md): 灵活的文本输入样式，支持密码输入。
+- [Text](/egui_component/nova-style/zh/components/text.md): 支持主题颜色、字重、下划线与删除线、可点击文字和字体管理的排版。
+- [Toast](/egui_component/nova-style/zh/components/toast.md): 及时而轻量的反馈，不打断工作流。
+- [Tooltip](/egui_component/nova-style/zh/components/tooltip.md): 在需要时显示有帮助的上下文。
+- [Virtual List](/egui_component/nova-style/zh/components/virtual-list.md): 只绘制视口附近的行，适合成千上万行的列表。
+- [Window](/egui_component/nova-style/zh/components/window.md): 可拖动的浮动面板，带标题栏和关闭按钮。
+
+## コンポーネント（日本語）
+
+- [Accordion](/egui_component/nova-style/ja/components/accordion.md): 独立して開閉できるセクションで補足コンテンツを表示します。
+- [Avatar](/egui_component/nova-style/ja/components/avatar.md): 人、チーム、アカウントを表すコンパクトなビジュアル。
+- [Badge](/egui_component/nova-style/ja/components/badge.md): 状態や件数、バージョンを示す小さな角丸ラベル。3 つのバリアントと 1 つのサイズで、アイコン、読み込みスピナー、テーマカラーに対応します。
+- [Button](/egui_component/nova-style/ja/components/button.md): 操作を実行するボタン。4 つのバリアントと 3 つのサイズがあり、無効状態と読み込み中の状態、左右どちらかのアイコンに対応します。
+- [Calendar](/egui_component/nova-style/ja/components/calendar.md): 日付または開始日・終了日を含む期間を選択します。
+- [Card](/egui_component/nova-style/ja/components/card.md): 関連するコンテンツと操作をまとめる落ち着いたサーフェス。
+- [Checkbox](/egui_component/nova-style/ja/components/checkbox.md): 1 つ以上の選択肢を選び、部分選択には中間状態を表示します。
+- [Code](/egui_component/nova-style/ja/components/code.md): 言語に応じた構文ハイライトで、読みやすく選択可能なコード。
+- [Color Picker](/egui_component/nova-style/ja/components/color-picker.md): カラーパネルと HEX / RGB(A) 入力で色を編集します。
+- [Date Picker](/egui_component/nova-style/ja/components/date-picker.md): ポップアップカレンダーで日付や期間を選択します。
+- [Dialog](/egui_component/nova-style/ja/components/dialog.md): 注意を向けたい判断のための集中できるスペース。
+- [Divider](/egui_component/nova-style/ja/components/divider.md): コンテンツの間に構造と余白を作ります。
+- [Drawer](/egui_component/nova-style/ja/components/drawer.md): 本文のスクロールと固定アクションに対応したアニメーション付きサイドパネル。
+- [Field](/egui_component/nova-style/ja/components/field.md): ラベル、操作、検証を一貫したレイアウトに。
+- [Icon Button](/egui_component/nova-style/ja/components/icon-button.md): 操作状態を調整できるコンパクトなアイコンアクション。
+- [Icon Menu Button](/egui_component/nova-style/ja/components/icon-menu-button.md): コンテキストメニューを開くコンパクトなアイコン。
+- [Icon](/egui_component/nova-style/ja/components/icon.md): 小さく表情豊かな記号で、画面をわかりやすく。
+- [Link](/egui_component/nova-style/ja/components/link.md): URL を開くテキストまたはボタン。スクリーンリーダーにはリンクとして読まれます。
+- [Menu Button](/egui_component/nova-style/ja/components/menu-button.md): 関連する操作をコンテキストメニューにまとめます。
+- [Navigation](/egui_component/nova-style/ja/components/navigation.md): サイドバーや目次に適した、キーボード対応のナビゲーション。
+- [Progress](/egui_component/nova-style/ja/components/progress.md): 確定または不確定のタスク進捗を表示します。
+- [Scroll Area](/egui_component/nova-style/ja/components/scroll-area.md): あふれるコンテンツに専用のスクロール領域を。
+- [Segmented Control](/egui_component/nova-style/ja/components/segmented-control.md): コンパクトなグループから一つの項目を選択します。
+- [Select](/egui_component/nova-style/ja/components/select.md): コンパクトな選択肢から項目を選べます。
+- [Separator](/egui_component/nova-style/ja/components/separator.md): 周囲のレイアウトに馴染む控えめな境界線。
+- [Slider](/egui_component/nova-style/ja/components/slider.md): ポインターやキーボードで範囲内の値を調整します。
+- [Switch](/egui_component/nova-style/ja/components/switch.md): オン・オフを直接切り替える設定用の操作。
+- [Text Edit](/egui_component/nova-style/ja/components/text-edit.md): 柔軟なスタイルとパスワード入力に対応したテキスト入力。
+- [Text](/egui_component/nova-style/ja/components/text.md): テーマ色、ウェイト、下線と取り消し線、クリックできるテキスト、フォント管理に対応した文字表示。
+- [Toast](/egui_component/nova-style/ja/components/toast.md): 作業を中断せずに伝える、軽く素早いフィードバック。
+- [Tooltip](/egui_component/nova-style/ja/components/tooltip.md): 必要なときに表示する便利なヒント。
+- [Virtual List](/egui_component/nova-style/ja/components/virtual-list.md): 表示範囲付近の行だけを描画し、数千行のリストにも対応。
+- [Window](/egui_component/nova-style/ja/components/window.md): ヘッダーと閉じるボタンを備えた、移動できるフローティングパネル。

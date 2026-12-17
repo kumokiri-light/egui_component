@@ -1,0 +1,71 @@
+# Accordion
+
+使用可独立展开的折叠区域展示补充内容。
+
+```rust
+pub fn preview(ui: &mut egui::Ui, theme: &Theme) {
+    ui.set_width(360.0);
+    ui.spacing_mut().item_spacing.y = 0.0;
+    let items = [
+        ("Is it accessible?", "Yes. The header is a button and Enter or Space toggles it."),
+        ("Is it styled?", "It comes with quiet defaults that match the other components."),
+        ("Is it animated?", "Yes. It opens and closes smoothly."),
+    ];
+    // One item open at a time: the caller owns which one.
+    with_state(ui, Some(0), |ui, open_item: &mut Option<usize>| {
+        for (index, (title, body)) in items.into_iter().enumerate() {
+            let mut open = *open_item == Some(index);
+            accordion::render(
+                ui,
+                ui.scope_id().with(index),
+                title,
+                Some(&mut open),
+                |ui| ui.label(body),
+                accordion::Style::new(theme),
+                Default::default(),
+            );
+            if open {
+                *open_item = Some(index);
+            } else if *open_item == Some(index) {
+                *open_item = None;
+            }
+            separator::render(ui, 1.0);
+        }
+    });
+}
+```
+
+## 独立展开
+
+每个区域单独开合，可以同时展开多个。
+
+```rust
+pub fn independent(ui: &mut egui::Ui, theme: &Theme) {
+    ui.set_width(360.0);
+    ui.spacing_mut().item_spacing.y = 0.0;
+    // Without `open`, egui remembers each item's state by its ID.
+    accordion::render(
+        ui,
+        ui.scope_id().with("shipping"),
+        "Shipping",
+        None,
+        |ui| ui.label("We ship to most countries within five working days."),
+        accordion::Style::new(theme).show_body_guide(true),
+        accordion::Options::default()
+            .default_open(true)
+            .description("Times and costs"),
+    );
+    separator::render(ui, 1.0);
+    accordion::render(
+        ui,
+        ui.scope_id().with("returns"),
+        "Returns",
+        None,
+        |ui| ui.label("Not available for this order."),
+        accordion::Style::new(theme),
+        accordion::Options::default().disabled(true),
+    );
+}
+```
+
+> 示例里的 `with_state` 是 gallery 的辅助函数，用来在帧之间保存一个值，实际应用里这个值放在你自己的状态里。

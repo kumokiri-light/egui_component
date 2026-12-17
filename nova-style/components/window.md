@@ -1,0 +1,34 @@
+# Window
+
+A floating panel that people can move, with a header and a close button.
+
+```rust
+pub fn preview(ui: &mut egui::Ui, theme: &Theme) {
+    with_state(ui, false, |ui, open: &mut bool| {
+        if button::render(ui, "Open window", button::Style::new_outline_md(theme), Default::default()).clicked() {
+            *open = true;
+        }
+        if *open {
+            let id = ui.scope_id().with("window");
+            window::render(
+                ui.ctx(),
+                id,
+                Some(open),
+                |ui, _| {
+                    ui.label("Inspector");
+                },
+                |ui, _| {
+                    ui.label("Drag the header to move the window.");
+                },
+                window::Style::new(theme),
+                window::Options {
+                    init_pos: ui.min_rect().left_top() + egui::vec2(0.0, 48.0),
+                    ..Default::default()
+                },
+            );
+        }
+    });
+}
+```
+
+> `with_state` in these examples is the gallery's helper: it keeps a value between frames, as your app would keep it in its own state.
