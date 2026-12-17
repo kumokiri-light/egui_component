@@ -1,0 +1,1 @@
+export function download_theme(json) { const url = URL.createObjectURL(new Blob([json], {type:'application/json'})); const a = document.createElement('a'); a.href = url; a.download = 'egui-component-theme.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
