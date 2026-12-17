@@ -1,6 +1,19 @@
 # egui_component
 
-> egui 的可组合 UI 组件。下面每一页都是纯 Markdown：组件的用途、样式写法，以及每个示例的 Rust 代码。
+> 为 egui 打造的现代 UI 组件。下面每一页都是纯 Markdown：库的使用指南，以及每个组件的用途、样式写法和每个示例的 Rust 代码。
+
+## 文档
+
+- [简介](/egui_component/nova-style/zh/docs/introduction.md): 为 egui 打造的现代 UI 组件，自带主题和完整的样式系统，可以和你现有的控件放在一起用。
+- [安装](/egui_component/nova-style/zh/docs/installation.md): 把 egui_component 加到 Rust 项目里，选择需要的可选 feature，并打开图片加载器。
+- [快速开始](/egui_component/nova-style/zh/docs/quick-start.md): 一步步做出第一个带主题和几个组件的 eframe 窗口。
+- [主题](/egui_component/nova-style/zh/docs/theming.md): 主题保存每个组件都会读取的颜色、圆角、字号和控件尺寸，分亮色和暗色两种模式。
+- [组件样式](/egui_component/nova-style/zh/docs/styling.md): 从预设开始，再改组件样式里的任何字段，从高度到配色。
+- [颜色模式](/egui_component/nova-style/zh/docs/color-mode.md): 每一帧选择亮色或暗色主题，跟随系统设置，并让 egui 自带的控件保持一致。
+- [字体](/egui_component/nova-style/zh/docs/fonts.md): 使用 egui 默认字体，或加载自己的字体：支持全部字重、其他文字的回退字体，以及运行时下载的字体。
+- [图标](/egui_component/nova-style/zh/docs/icons.md): 组件使用的内置图标、通过 feature 提供的全套 Lucide 图标，以及你自己的 SVG。
+- [Markdown](/egui_component/nova-style/zh/docs/markdown.md): 按主题绘制 Markdown 文档，并像 MDX 一样用自己的组件绘制指定的元素。
+- [路由](/egui_component/nova-style/zh/docs/routing.md): 带真实 URL、历史记录、路径参数和查询参数的类型化页面，原生和 Web 都能用。
 
 ## 组件
 

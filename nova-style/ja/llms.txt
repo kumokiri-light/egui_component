@@ -1,6 +1,19 @@
 # egui_component
 
-> egui のための組み合わせて使える UI コンポーネント。各ページはプレーンな Markdown で、用途、スタイルの指定方法、すべての例の Rust コードを載せています。
+> egui のためのモダンな UI コンポーネント。各ページはプレーンな Markdown で、ライブラリのガイドと、各コンポーネントの用途、スタイルの指定方法、すべての例の Rust コードを載せています。
+
+## ドキュメント
+
+- [はじめに](/egui_component/nova-style/ja/docs/introduction.md): egui のためのモダンな UI コンポーネント。テーマと柔軟なスタイルシステムを備え、既存のウィジェットと並べて使えます。
+- [インストール](/egui_component/nova-style/ja/docs/installation.md): egui_component を Rust プロジェクトに追加し、必要なオプション feature を選び、画像ローダーを有効にします。
+- [クイックスタート](/egui_component/nova-style/ja/docs/quick-start.md): テーマといくつかのコンポーネントを使った最初の eframe ウィンドウを、順を追って作ります。
+- [テーマ](/egui_component/nova-style/ja/docs/theming.md): テーマには、すべてのコンポーネントが読む色、角丸、文字サイズ、コントロールのサイズが、ライトとダークの両方で入っています。
+- [コンポーネントのスタイル](/egui_component/nova-style/ja/docs/styling.md): プリセットから始めて、高さから配色まで、コンポーネントのスタイルのどのフィールドも変えられます。
+- [カラーモード](/egui_component/nova-style/ja/docs/color-mode.md): フレームごとにライトかダークのテーマを選び、システムの設定に合わせ、egui 標準のウィジェットもそろえます。
+- [フォント](/egui_component/nova-style/ja/docs/fonts.md): egui の既定フォントを使うか、自分のフォントを読み込みます。すべての太さ、ほかの文字のフォールバック、実行時に取得するフォントに対応します。
+- [アイコン](/egui_component/nova-style/ja/docs/icons.md): コンポーネントが使う組み込みアイコン、feature で使える Lucide アイコン全セット、そして自分の SVG。
+- [Markdown](/egui_component/nova-style/ja/docs/markdown.md): Markdown 文書をテーマに沿って描画し、MDX のように指定した要素を自分のコンポーネントで描きます。
+- [ルーティング](/egui_component/nova-style/ja/docs/routing.md): 実際の URL、履歴、パスパラメーター、クエリパラメーターを持つ型付きのページ。ネイティブと Web の両方で使えます。
 
 ## コンポーネント
 

@@ -1,6 +1,19 @@
 # egui_component
 
-> Composable UI components for egui. Each page below is plain Markdown: what the component is for, how to style it, and the Rust code of every example.
+> Modern UI components for egui. Each page below is plain Markdown: the guides to the library, and for each component what it is for, how to style it, and the Rust code of every example.
+
+## Docs
+
+- [Introduction](/egui_component/nova-style/en/docs/introduction.md): Modern UI components for egui, with a theme and a full style system. Use them beside the widgets you already have.
+- [Installation](/egui_component/nova-style/en/docs/installation.md): Add egui_component to a Rust project, pick the optional features you need, and turn on the image loaders.
+- [Quick start](/egui_component/nova-style/en/docs/quick-start.md): Build a first eframe window with a theme and a few components, step by step.
+- [Theming](/egui_component/nova-style/en/docs/theming.md): A theme holds the colors, corners, text sizes and control sizes every component reads, in a light and a dark mode.
+- [Styling components](/egui_component/nova-style/en/docs/styling.md): Start from a preset, then change any field of a component's style, from its height to its palette.
+- [Color mode](/egui_component/nova-style/en/docs/color-mode.md): Pick the light or dark theme each frame, follow the system's mode, and keep egui's own widgets in step.
+- [Fonts](/egui_component/nova-style/en/docs/fonts.md): Use egui's default fonts, or load your own with every weight, fallbacks for other scripts, and fonts fetched at run time.
+- [Icons](/egui_component/nova-style/en/docs/icons.md): The built-in icons components use, the full Lucide set behind a feature, and your own SVGs.
+- [Markdown](/egui_component/nova-style/en/docs/markdown.md): Draw Markdown documents with the theme, and draw chosen elements with your own components, as MDX does.
+- [Routing](/egui_component/nova-style/en/docs/routing.md): Typed pages with real URLs, history, path and search parameters, for native and Web apps.
 
 ## Components
 
