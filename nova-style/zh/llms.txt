@@ -1,0 +1,39 @@
+# egui_component
+
+> egui 的可组合 UI 组件。下面每一页都是纯 Markdown：组件的用途、样式写法，以及每个示例的 Rust 代码。
+
+## 组件
+
+- [Accordion](/egui_component/nova-style/zh/components/accordion.md): 使用可独立展开的折叠区域展示补充内容。
+- [Avatar](/egui_component/nova-style/zh/components/avatar.md): 紧凑的视觉标识，适用于个人、团队和账户。
+- [Badge](/egui_component/nova-style/zh/components/badge.md): 小巧的圆角标签，用来显示状态、数量或版本。三种变体、一种尺寸，支持图标、加载转圈和主题色。
+- [Button](/egui_component/nova-style/zh/components/button.md): 触发一个操作。四种变体、三种尺寸，支持禁用和加载状态，图标可以放在文字任意一侧。
+- [Calendar](/egui_component/nova-style/zh/components/calendar.md): 选择日期或包含起止日期的区间。
+- [Card](/egui_component/nova-style/zh/components/card.md): 将相关内容和控件组合在柔和的容器中。
+- [Checkbox](/egui_component/nova-style/zh/components/checkbox.md): 选择一个或多个选项，支持部分选中的半选状态。
+- [Code](/egui_component/nova-style/zh/components/code.md): 可读、可选择的代码，支持按语言进行语法高亮。
+- [Color Picker](/egui_component/nova-style/zh/components/color-picker.md): 通过色板和 HEX / RGB(A) 输入编辑颜色。
+- [Date Picker](/egui_component/nova-style/zh/components/date-picker.md): 通过弹出日历选择日期或区间。
+- [Dialog](/egui_component/nova-style/zh/components/dialog.md): 为需要关注的决定提供专注空间。
+- [Divider](/egui_component/nova-style/zh/components/divider.md): 在内容之间建立结构与留白。
+- [Drawer](/egui_component/nova-style/zh/components/drawer.md): 带动画的侧边面板，正文可滚动，操作区固定在底部。
+- [Field](/egui_component/nova-style/zh/components/field.md): 统一排列标签、控件和校验信息。
+- [Icon Button](/egui_component/nova-style/zh/components/icon-button.md): 紧凑的图标操作，支持自定义交互状态。
+- [Icon Menu Button](/egui_component/nova-style/zh/components/icon-menu-button.md): 紧凑的图标触发器，用于上下文菜单。
+- [Icon](/egui_component/nova-style/zh/components/icon.md): 小巧而富有表现力的符号，让界面更清晰。
+- [Link](/egui_component/nova-style/zh/components/link.md): 打开 URL 的文字或按钮，读屏器读作链接。
+- [Menu Button](/egui_component/nova-style/zh/components/menu-button.md): 将相关操作整合到上下文菜单中。
+- [Navigation](/egui_component/nova-style/zh/components/navigation.md): 适用于侧边栏和目录的导航项，支持键盘操作。
+- [Progress](/egui_component/nova-style/zh/components/progress.md): 显示确定进度或未知总量的任务进度。
+- [Scroll Area](/egui_component/nova-style/zh/components/scroll-area.md): 为溢出内容提供精心设计的滚动视口。
+- [Segmented Control](/egui_component/nova-style/zh/components/segmented-control.md): 从紧凑的选项组中选择一项。
+- [Select](/egui_component/nova-style/zh/components/select.md): 让用户从紧凑的选项集中进行选择。
+- [Separator](/egui_component/nova-style/zh/components/separator.md): 随周围布局延伸的柔和视觉边界。
+- [Slider](/egui_component/nova-style/zh/components/slider.md): 通过指针或键盘调整范围内的数值。
+- [Switch](/egui_component/nova-style/zh/components/switch.md): 直接控制开启或关闭的设置。
+- [Text Edit](/egui_component/nova-style/zh/components/text-edit.md): 灵活的文本输入样式，支持密码输入。
+- [Text](/egui_component/nova-style/zh/components/text.md): 支持主题颜色、字重、下划线与删除线、可点击文字和字体管理的排版。
+- [Toast](/egui_component/nova-style/zh/components/toast.md): 及时而轻量的反馈，不打断工作流。
+- [Tooltip](/egui_component/nova-style/zh/components/tooltip.md): 在需要时显示有帮助的上下文。
+- [Virtual List](/egui_component/nova-style/zh/components/virtual-list.md): 只绘制视口附近的行，适合成千上万行的列表。
+- [Window](/egui_component/nova-style/zh/components/window.md): 可拖动的浮动面板，带标题栏和关闭按钮。
