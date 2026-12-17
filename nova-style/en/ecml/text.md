@@ -1,0 +1,27 @@
+# text
+
+Text with a size, weight, color and interpolated values.
+
+```ecml
+<layout item_spacing.y="8.0">
+    <text size="heading">A heading</text>
+    <!-- Theme text sizes, a weight and a theme color. -->
+    <text size="sm" font_weight="semi_bold" color="$theme.colors.fg.subtle">Small, semi-bold and subtle</text>
+    <text truncate="true" selectable="false">One row only: with truncate, a line too long for the available width is cut with an ellipsis instead of wrapping onto the next row of the layout, so the rows below it never move when the text changes.</text>
+    <text>Hello, {{ name }}! The count is {{ count }}.</text>
+    <text>Escaped: &lt;layout&gt; &amp; &quot;quotes&quot;</text>
+    <!-- Events make text clickable and not selectable. -->
+    <text @double_click="increment">Double-click me: {{ count }}</text>
+    <!-- Comments are allowed inside elements. -->
+</layout>
+```
+
+## Usage
+
+`text` accepts `size`: a theme text `size` (xxs, `xs`, `sm`, `md`, `lg`, xl; default `md`) or heading, the large bold preset. `font_weight` takes thin, `extra_light`, light, regular, medium, `semi_bold`, bold, `extra_bold` or black, and overrides the preset's weight. `font_family` names a family registered with FontManager; an unknown one draws in the default family.
+
+Double-brace interpolation displays any registered model or binding. Leading and trailing whitespace is trimmed; whitespace inside the text is preserved. `color` takes a theme `color` such as `$theme.colors.gray.l6` (default: the text `color`), and underline and strikethrough draw a 1-point line in the text `color`. `truncate="true"` keeps the text on one row and ends it with an ellipsis.
+
+Text is selectable by default; `selectable="false"` turns that off. All of these also work with a colon, such as `:size` or `:truncate`; see [Dynamic styling](dynamic-styling.md). `@click` and `@double_click` run a handler, following egui's `clicked()` and `double_clicked()`; the second click of a double click also fires `@click`, as in browsers, before `@double_click`.
+
+Text with an event is clickable and never selectable, so it rejects selectable. Tab can focus it so Space or Enter fires `@click`; a double click has no keyboard equivalent, so offer another way, such as a button.

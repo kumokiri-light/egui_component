@@ -1,6 +1,6 @@
 # egui_component
 
-> egui のためのモダンな UI コンポーネント。各ページはプレーンな Markdown で、ライブラリのガイドと、各コンポーネントの用途、スタイルの指定方法、すべての例の Rust コードを載せています。
+> egui のためのモダンな UI コンポーネント。各ページはプレーンな Markdown で、ライブラリのガイド、各コンポーネントの用途、スタイルの指定方法、すべての例の Rust コード、そしてテンプレートで UI を記述するマークアップ ECML を載せています。
 
 ## ドキュメント
 
@@ -50,3 +50,43 @@
 - [Tooltip](/egui_component/nova-style/ja/components/tooltip.md): 必要なときに表示する便利なヒント。
 - [Virtual List](/egui_component/nova-style/ja/components/virtual-list.md): 表示範囲付近の行だけを描画し、数千行のリストにも対応。
 - [Window](/egui_component/nova-style/ja/components/window.md): ヘッダーと閉じるボタンを備えた、移動できるフローティングパネル。
+
+## ECML
+
+- [クイックスタート](/egui_component/nova-style/ja/ecml/quick-start.md): eframe アプリで ECML を使う：テンプレート、それが読む状態、描画の呼び出し 1 つ。
+- [構文ルール](/egui_component/nova-style/ja/ecml/syntax.md): どのテンプレートも従うルール：ルートは 1 つ、値は引用符付き、タグは閉じる。
+- [状態のバインドとイベント処理](/egui_component/nova-style/ja/ecml/bindings.md): Rust が値、model、handler を登録し、テンプレートは登録されたものだけに触れます。
+- [e-for でリストを描画](/egui_component/nova-style/ja/ecml/loops.md): Rust が登録したリストの行ごとに要素を繰り返します。
+- [ネストしたリスト](/egui_component/nova-style/ja/ecml/nested-loops.md): 行が自分のリストを登録すると、リストの中にリストを作れます。
+- [条件付き描画](/egui_component/nova-style/ja/ecml/conditionals.md): 条件によって要素を表示したり、いくつかの中から 1 つを選んだりします。
+- [動的スタイル](/egui_component/nova-style/ja/ecml/dynamic-styling.md): 属性には定数か、コロンを付けて描画時に評価される式を書けます。
+- [省略可能な値](/egui_component/nova-style/ja/ecml/optional-values.md): None を返すバインディングは、省略可能な属性を未設定のままにします。
+- [コンポーネント](/egui_component/nova-style/ja/ecml/components.md): テンプレートをファイルに分割します。props を定義し、使う場所でインポートします。
+- [Rust ウィジェット](/egui_component/nova-style/ja/ecml/rust-widgets.md): 任意の egui コードを、props と slot を持つタグとして描画します。
+- [ソースとホットリロード](/egui_component/nova-style/ja/ecml/hot-reload.md): テンプレートのテキストの出どころと、編集が実行中のアプリに届く仕組み。
+- [ID とエラー診断](/egui_component/nova-style/ja/ecml/diagnostics.md): エラーはファイル、行、列を示し、画面には最後に有効だったツリーが残ります。
+- [avatar](/egui_component/nova-style/ja/ecml/avatar.md): 円の中の画像、イニシャル、アイコン。
+- [button](/egui_component/nova-style/ja/ecml/button.md): アクションを開始します。サイズ、バリアント、色、アイコン、読み込み状態。
+- [card](/egui_component/nova-style/ja/ecml/card.md): 関連する内容をまとめるサーフェス。
+- [checkbox](/egui_component/nova-style/ja/ecml/checkbox.md): 1 つのオプションをオン・オフします。ラベルも付けられます。
+- [dialog](/egui_component/nova-style/ja/ecml/dialog.md): ページの上に重なるモーダルウィンドウ。bool の model で開きます。
+- [drawer](/egui_component/nova-style/ja/ecml/drawer.md): ウィンドウの端からスライドして現れるパネル。
+- [field](/egui_component/nova-style/ja/ecml/field.md): ラベル、コントロール、ヘルプまたはエラーのテキスト。
+- [form](/egui_component/nova-style/ja/ecml/form.md): まとめて検証され、有効になってから送信されるフィールド。
+- [frame](/egui_component/nova-style/ja/ecml/frame.md): egui の Frame：子要素の周りの余白、塗り、線、角丸。
+- [icon](/egui_component/nova-style/ja/ecml/icon.md): Lucide アイコンや任意の画像。サイズと色はテーマから。
+- [icon_button](/egui_component/nova-style/ja/ecml/icon-button.md): アイコンだけの正方形のボタン。スクリーンリーダー向けの名前を持ちます。
+- [layout](/egui_component/nova-style/ja/ecml/layout.md): egui の Layout：子要素の方向、揃え、折り返し、間隔。
+- [link](/egui_component/nova-style/ja/ecml/link.md): アドレスを開くか handler を実行するテキスト。
+- [progress](/egui_component/nova-style/ja/ecml/progress.md): タスクの進み具合を示すバー。
+- [scroll_area](/egui_component/nova-style/ja/ecml/scroll-area.md): 子要素が収まらないときにスクロールします。
+- [segmented_control](/egui_component/nova-style/ja/ecml/segmented-control.md): 並んだいくつかの選択肢から 1 つを選びます。
+- [select](/egui_component/nova-style/ja/ecml/select.md): コントロールの下に開くリストから 1 つを選びます。
+- [separator](/egui_component/nova-style/ja/ecml/separator.md): 内容のグループを区切る細い線。
+- [slider](/egui_component/nova-style/ja/ecml/slider.md): ドラッグして範囲から数値を選びます。
+- [slot](/egui_component/nova-style/ja/ecml/slot.md): コンポーネントが受け取った内容を置く場所。
+- [switch](/egui_component/nova-style/ja/ecml/switch.md): 設定をその場でオン・オフします。
+- [template](/egui_component/nova-style/ja/ecml/template.md): 要素をまとめるだけで、それ自体は何も描画しません。
+- [text](/egui_component/nova-style/ja/ecml/text.md): サイズ、太さ、色、埋め込み値を持つテキスト。
+- [text_edit](/egui_component/nova-style/ja/ecml/text-edit.md): String の model にバインドする 1 行または複数行の入力欄。
+- [virtual_list](/egui_component/nova-style/ja/ecml/virtual-list.md): 見えている行だけを描画します。数千行のリスト向け。

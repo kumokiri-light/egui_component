@@ -1,6 +1,6 @@
 # egui_component
 
-> 为 egui 打造的现代 UI 组件。下面每一页都是纯 Markdown：库的使用指南，以及每个组件的用途、样式写法和每个示例的 Rust 代码。
+> 为 egui 打造的现代 UI 组件。下面每一页都是纯 Markdown：库的使用指南，每个组件的用途、样式写法和每个示例的 Rust 代码，以及用模板描述界面的标记语言 ECML。
 
 ## 文档
 
@@ -50,3 +50,43 @@
 - [Tooltip](/egui_component/nova-style/zh/components/tooltip.md): 在需要时显示有帮助的上下文。
 - [Virtual List](/egui_component/nova-style/zh/components/virtual-list.md): 只绘制视口附近的行，适合成千上万行的列表。
 - [Window](/egui_component/nova-style/zh/components/window.md): 可拖动的浮动面板，带标题栏和关闭按钮。
+
+## ECML
+
+- [快速开始](/egui_component/nova-style/zh/ecml/quick-start.md): 在 eframe 应用里用上 ECML：一个模板、它读取的状态，以及一次绘制调用。
+- [语法规则](/egui_component/nova-style/zh/ecml/syntax.md): 每个模板都遵守的规则：一个根元素、值加引号、标签闭合。
+- [绑定状态与处理事件](/egui_component/nova-style/zh/ecml/bindings.md): Rust 注册值、model 和 handler；模板只能访问已注册的内容。
+- [用 e-for 渲染列表](/egui_component/nova-style/zh/ecml/loops.md): 按 Rust 注册的列表逐行重复一个元素。
+- [嵌套列表](/egui_component/nova-style/zh/ecml/nested-loops.md): 每一行也可以注册自己的列表，实现列表套列表。
+- [条件渲染](/egui_component/nova-style/zh/ecml/conditionals.md): 按条件显示一个元素，或在几个元素中选一个。
+- [动态样式](/egui_component/nova-style/zh/ecml/dynamic-styling.md): 属性可以写常量，也可以加冒号写成绘制时求值的表达式。
+- [可选值](/egui_component/nova-style/zh/ecml/optional-values.md): 返回 None 的绑定会让可选属性保持未设置。
+- [组件](/egui_component/nova-style/zh/ecml/components.md): 把模板拆成多个文件：定义 props，在使用的地方导入。
+- [Rust 控件](/egui_component/nova-style/zh/ecml/rust-widgets.md): 把任意 egui 代码注册成标签，可以有自己的 props 和 slot。
+- [模板来源与热更新](/egui_component/nova-style/zh/ecml/hot-reload.md): 模板文本从哪里来，以及修改如何到达正在运行的应用。
+- [身份与错误诊断](/egui_component/nova-style/zh/ecml/diagnostics.md): 错误会指出文件、行和列，屏幕上保留上一个有效的界面。
+- [avatar](/egui_component/nova-style/zh/ecml/avatar.md): 圆形里的图片、首字母或图标。
+- [button](/egui_component/nova-style/zh/ecml/button.md): 触发一个操作。尺寸、变体、颜色、图标和加载状态。
+- [card](/egui_component/nova-style/zh/ecml/card.md): 把相关内容放在一起的面板。
+- [checkbox](/egui_component/nova-style/zh/ecml/checkbox.md): 开关一个选项，可以带标签。
+- [dialog](/egui_component/nova-style/zh/ecml/dialog.md): 盖在页面上的模态窗口，由 bool model 控制打开。
+- [drawer](/egui_component/nova-style/zh/ecml/drawer.md): 从窗口边缘滑出的面板。
+- [field](/egui_component/nova-style/zh/ecml/field.md): 标签、控件以及帮助或错误文字。
+- [form](/egui_component/nova-style/zh/ecml/form.md): 一起校验、全部有效后才能提交的一组字段。
+- [frame](/egui_component/nova-style/zh/ecml/frame.md): egui 的 Frame：给子元素加边距、填充、描边和圆角。
+- [icon](/egui_component/nova-style/zh/ecml/icon.md): 一个 Lucide 图标或任意图片，尺寸和颜色来自主题。
+- [icon_button](/egui_component/nova-style/zh/ecml/icon-button.md): 只有图标的方形按钮，带给读屏器的名称。
+- [layout](/egui_component/nova-style/zh/ecml/layout.md): egui 的 Layout：子元素的方向、对齐、换行和间距。
+- [link](/egui_component/nova-style/zh/ecml/link.md): 打开网址或执行 handler 的文字。
+- [progress](/egui_component/nova-style/zh/ecml/progress.md): 显示任务完成了多少的进度条。
+- [scroll_area](/egui_component/nova-style/zh/ecml/scroll-area.md): 子元素超出可用空间时滚动显示。
+- [segmented_control](/egui_component/nova-style/zh/ecml/segmented-control.md): 在并排的几个选项中选一个。
+- [select](/egui_component/nova-style/zh/ecml/select.md): 从控件下方展开的列表中选一个选项。
+- [separator](/egui_component/nova-style/zh/ecml/separator.md): 分隔内容的细线。
+- [slider](/egui_component/nova-style/zh/ecml/slider.md): 拖动来在一个范围内选择数值。
+- [slot](/egui_component/nova-style/zh/ecml/slot.md): 组件放置传入内容的位置。
+- [switch](/egui_component/nova-style/zh/ecml/switch.md): 立即开启或关闭一个设置。
+- [template](/egui_component/nova-style/zh/ecml/template.md): 把元素分组，自身不绘制任何东西。
+- [text](/egui_component/nova-style/zh/ecml/text.md): 带尺寸、字重、颜色和插值的文字。
+- [text_edit](/egui_component/nova-style/zh/ecml/text-edit.md): 绑定到 String model 的单行或多行输入框。
+- [virtual_list](/egui_component/nova-style/zh/ecml/virtual-list.md): 只绘制可见的行，适合成千上万行的列表。

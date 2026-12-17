@@ -1,6 +1,6 @@
 # egui_component
 
-> Modern UI components for egui. Each page below is plain Markdown: the guides to the library, and for each component what it is for, how to style it, and the Rust code of every example.
+> Modern UI components for egui. Each page below is plain Markdown: the guides to the library, for each component what it is for, how to style it, and the Rust code of every example, and ECML, the markup that describes a UI in templates.
 
 ## Docs
 
@@ -50,3 +50,43 @@
 - [Tooltip](/egui_component/nova-style/en/components/tooltip.md): Helpful context, revealed when it is needed.
 - [Virtual List](/egui_component/nova-style/en/components/virtual-list.md): Draw only the rows near the view, for lists of thousands.
 - [Window](/egui_component/nova-style/en/components/window.md): A floating panel that people can move, with a header and a close button.
+
+## ECML
+
+- [Quick start](/egui_component/nova-style/en/ecml/quick-start.md): Add ECML to an eframe app: a template, the state it reads, and one call to draw it.
+- [Syntax rules](/egui_component/nova-style/en/ecml/syntax.md): The rules every template follows: one root, quoted values, closed tags.
+- [Bind state and handle events](/egui_component/nova-style/en/ecml/bindings.md): Rust registers values, models and handlers; a template reaches only what is registered.
+- [Lists with e-for](/egui_component/nova-style/en/ecml/loops.md): Repeat an element for each row of a list that Rust registers.
+- [Nested lists](/egui_component/nova-style/en/ecml/nested-loops.md): A row can register a list of its own, for lists inside lists.
+- [Conditionals](/egui_component/nova-style/en/ecml/conditionals.md): Show an element, or one of several, depending on a condition.
+- [Dynamic styling](/egui_component/nova-style/en/ecml/dynamic-styling.md): Attributes take constants or, with a colon, expressions chosen while drawing.
+- [Optional values](/egui_component/nova-style/en/ecml/optional-values.md): A binding that returns None leaves an optional attribute unset.
+- [Components](/egui_component/nova-style/en/ecml/components.md): Split a template into files: define props and import them where they are used.
+- [Rust widgets](/egui_component/nova-style/en/ecml/rust-widgets.md): Draw any egui code as a tag, with props and slots of its own.
+- [Sources and hot reload](/egui_component/nova-style/en/ecml/hot-reload.md): Where a template's text comes from, and how edits reach a running app.
+- [Identity and diagnostics](/egui_component/nova-style/en/ecml/diagnostics.md): Errors point to a file, line and column, and the last valid tree stays on screen.
+- [avatar](/egui_component/nova-style/en/ecml/avatar.md): A picture, initials or an icon in a circle.
+- [button](/egui_component/nova-style/en/ecml/button.md): Starts an action. Sizes, variants, colors, icons and a loading state.
+- [card](/egui_component/nova-style/en/ecml/card.md): A surface that groups related content.
+- [checkbox](/egui_component/nova-style/en/ecml/checkbox.md): Turns one option on or off, with an optional label.
+- [dialog](/egui_component/nova-style/en/ecml/dialog.md): A modal window over the page, opened by a bool model.
+- [drawer](/egui_component/nova-style/en/ecml/drawer.md): A panel that slides in from an edge of the window.
+- [field](/egui_component/nova-style/en/ecml/field.md): A label, a control and its help or error text.
+- [form](/egui_component/nova-style/en/ecml/form.md): Fields that validate together and submit once they are valid.
+- [frame](/egui_component/nova-style/en/ecml/frame.md): egui's Frame: margins, fill, stroke and rounded corners around its children.
+- [icon](/egui_component/nova-style/en/ecml/icon.md): A Lucide icon or any image, sized and colored by the theme.
+- [icon_button](/egui_component/nova-style/en/ecml/icon-button.md): A square button with only an icon and a name for screen readers.
+- [layout](/egui_component/nova-style/en/ecml/layout.md): egui's Layout: direction, alignment, wrapping and spacing for its children.
+- [link](/egui_component/nova-style/en/ecml/link.md): Text that opens an address or runs a handler.
+- [progress](/egui_component/nova-style/en/ecml/progress.md): A bar that shows how much of a task is done.
+- [scroll_area](/egui_component/nova-style/en/ecml/scroll-area.md): Scrolls its children when they are larger than the room they have.
+- [segmented_control](/egui_component/nova-style/en/ecml/segmented-control.md): Picks one of a few options laid out side by side.
+- [select](/egui_component/nova-style/en/ecml/select.md): Picks one option from a list that opens below the control.
+- [separator](/egui_component/nova-style/en/ecml/separator.md): A thin line between groups of content.
+- [slider](/egui_component/nova-style/en/ecml/slider.md): Picks a number from a range by dragging.
+- [slot](/egui_component/nova-style/en/ecml/slot.md): Where a component places the content it is given.
+- [switch](/egui_component/nova-style/en/ecml/switch.md): Turns a setting on or off at once.
+- [template](/egui_component/nova-style/en/ecml/template.md): Groups elements without drawing anything of its own.
+- [text](/egui_component/nova-style/en/ecml/text.md): Text with a size, weight, color and interpolated values.
+- [text_edit](/egui_component/nova-style/en/ecml/text-edit.md): A single or multiline text input bound to a String model.
+- [virtual_list](/egui_component/nova-style/en/ecml/virtual-list.md): Draws only the rows in view, for lists of thousands of rows.
