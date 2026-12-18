@@ -36,23 +36,41 @@
 
 既定は `primary`）、`@click` を受け付け、いずれもコロンを付けても使えます。ポインタが乗ったときやキーボードフォーカスがあるときに名前を表示するには、[tooltip](tooltip.md) で包みます。
 
-## スタイルフィールド
+## 属性
 
-コンポーネントの Rust `Style` の各フィールドは、フィールドのパスを名前とする属性になり、`size`、`variant`、`color` が作るプリセットの上に適用されます。
+これらのほか、要素は `id`、`visible` とディレクティブ `e-if`、`e-else-if`、`e-else`、`e-for` を受け付ける。[構文](syntax.md)を参照。特に記載がなければ、どの属性も `:size` のようなコロン式を受け付ける。
 
-`Stroke` は `.width` と `.color`、`corner_radius` と余白は全体または一部（`.nw` や `.left` など）で書き、一部の指定が全体より優先されます。色は `$theme` の色、長さは `f32`、角丸は `u8`、余白は `i8` です。どのフィールドもコロンを付けて式を書けます。
+### 基本の属性
 
-`focus_ring` はテーマに任せます。このタグが受け付けるもの:
+| 属性 | 値 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `icon` | `.bind` したアイコン、または `cond ? a : b` | 必須 | アイコン。 |
+| `size` | `xs`、`sm`、`md`、`lg` | `md` | サイズのプリセット。 |
+| `variant` | `solid`、`surface`、`outline`、`ghost` | `solid` | 見た目のプリセット。 |
+| `color` | `$theme.colors.green` などのカラースケール | `primary` | 色を付ける。 |
+| `aria_label` | 文字、補間可 | 必須 | スクリーンリーダー用の名前。 |
 
-```text
-width
-height
-icon_size
-corner_radius (.nw, .ne, .sw, .se)
-palette.normal_bg
-palette.hover_bg
-palette.active_bg
-palette.text_color
-palette.stroke.width
-palette.stroke.color
-```
+### イベント
+
+| イベント | 発生するタイミング |
+| --- | --- |
+| `@click` | クリックされたとき、またはフォーカス中に Space か Enter が押されたとき。 |
+
+### スタイルフィールド
+
+コンポーネントの Rust `Style` の各フィールドは、そのパスを名前とする属性になる。`size`、`variant`、`color` が作るプリセットの上に適用され、コロン式も使える。`corner_radius` や余白は全体を指定すると全辺に、`.nw` や `.left` のような部分を指定するとその辺だけに効く。`focus_ring` はテーマに任せる。
+
+| フィールド | 型 |
+| --- | --- |
+| `width` | 長さ（`f32`） |
+| `height` | 長さ（`f32`） |
+| `icon_size` | 長さ（`f32`） |
+| `corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
+| `palette.normal_bg` | `$theme` の色 |
+| `palette.hover_bg` | `$theme` の色 |
+| `palette.active_bg` | `$theme` の色 |
+| `palette.text_color` | `$theme` の色 |
+| `palette.stroke.width` | 長さ（`f32`） |
+| `palette.stroke.color` | `$theme` の色 |
+
+

@@ -44,4 +44,98 @@ pub fn sizes(ui: &mut egui::Ui, theme: &Theme) {
 }
 ```
 
+## API
+
+```rust
+pub fn render(
+    ui: &mut Ui,
+    id: egui::Id,
+    selected_text: &str,
+    style: Style,
+    options: Options<'_>,
+    menu_render: impl FnOnce(&mut Ui),
+) -> Response
+
+pub fn render_item(
+    ui: &mut Ui,
+    text: &str,
+    selected: bool,
+    style: &Style,
+    theme: &Theme,
+) -> Response
+```
+
+| 函数 | 说明 |
+| --- | --- |
+| `render` | 绘制触发器和弹出层。 |
+| `render_item` | 在弹出层里绘制一项；在 `menu_render` 里调用。 |
+
+``render`` 的参数：
+
+| 参数 | 类型 | 说明 |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | 绘制所在的 `Ui`。 |
+| `id` | `egui::Id` | 保存弹出层是否打开。 |
+| `selected_text` | `&str` | 触发器的文字；为空时显示占位文字。 |
+| `style` | `Style` | 外观；从预设开始。 |
+| `options` | `Options<'_>` | 外观以外的行为；用 `Default::default()` 取默认值。 |
+| `menu_render` | `impl FnOnce(&mut Ui)` | 绘制弹出层里的选项。 |
+
+最小示例：
+
+```rust
+pub fn select(ui: &mut Ui, theme: &Theme, picked: &mut usize) {
+    let fruits = ["Apple", "Banana"];
+    let id = ui.scope_id().with("fruit");
+    let style = select::Style::new(theme, None, select::SelectSize::Md);
+    select::render(
+        ui,
+        id,
+        fruits[*picked],
+        style.clone(),
+        Default::default(),
+        |ui| {
+            for (index, fruit) in fruits.into_iter().enumerate() {
+                if select::render_item(ui, fruit, *picked == index, &style, theme).clicked() {
+                    *picked = index;
+                    egui::Popup::close_id(ui.ctx(), id);
+                }
+            }
+        },
+    );
+}
+```
+
+## Style
+
+预设：`new`。所有字段都是公开的，传入前可以修改预设。
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `focus_ring` | `FocusRing` | 获得键盘焦点时画的焦点环。 |
+| `height` | `f32` | 高度。 |
+| `padding_x` | `f32` | 内容左右的留白。 |
+| `corner_radius` | `CornerRadius` | 圆角。 |
+| `text_size` | `f32` | 文字大小。 |
+| `icon_size` | `f32` | 图标大小。 |
+| `gap` | `f32` | 文字和箭头之间的间距。 |
+| `width` | `Option<f32>` | 固定宽度；`None` 按内容决定。 |
+| `palette` | `InputPalette` | 各状态下的背景、文字和边框颜色。 |
+| `arrow_icon_size` | `f32` | 箭头大小。 |
+| `arrow_icon_color` | `Color32` | 箭头颜色。 |
+| `popup_align` | `egui::RectAlign` | 弹出层相对触发器的打开位置。 |
+| `popup_gap` | `f32` | 触发器和弹出层之间的间距。 |
+| `popup_frame` | `egui::Frame` | 弹出层的框。 |
+| `popup_max_height` | `f32` | 超过这个高度时弹出层滚动。 |
+
+## Options
+
+| 字段 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `placeholder` | `&'a str` | `"Select..."` | 没有内容时显示的文字。 |
+| `disabled` | `bool` | `false` | 不响应输入，并画成变暗的样子。 |
+| `is_invalid` | `bool` | `false` | 画出无效边框，并告诉屏幕阅读器值无效。 |
+| `popup_close_behavior` | `egui::PopupCloseBehavior` | `PopupCloseBehavior::CloseOnClick` | 弹出层何时关闭。 |
+| `aria_label` | `Option<&'a str>` | `None` | 屏幕阅读器读出的名称，相当于 `aria-label`；不会画出来。 |
+
 > 示例里的 `with_state` 是 gallery 的辅助函数，用来在帧之间保存一个值，实际应用里这个值放在你自己的状态里。

@@ -20,3 +20,26 @@ pub fn preview(ui: &mut egui::Ui, theme: &Theme) {
     });
 }
 ```
+
+## API
+
+```rust
+pub fn render(ui: &mut egui::Ui, ratio: f32)
+```
+
+``render`` 的参数：
+
+| 参数 | 类型 | 说明 |
+| --- | --- | --- |
+| `ui` | `&mut egui::Ui` | 绘制所在的 `Ui`。 |
+| `ratio` | `f32` | 线条长度占可用空间的比例。 |
+
+最小示例：
+
+```rust
+pub fn separator(ui: &mut Ui) {
+    separator::render(ui, 1.0);
+}
+```
+
+

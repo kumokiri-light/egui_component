@@ -35,3 +35,54 @@ pub fn sizes(ui: &mut egui::Ui, theme: &Theme) {
     }
 }
 ```
+
+## API
+
+```rust
+pub fn render(ui: &mut Ui, text: &str, style: Style, options: Options) -> Response
+```
+
+Parameters of `render`:
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | The `Ui` to draw in. |
+| `text` | `&str` | The text. |
+| `style` | `Style` | How it looks; start from a preset. |
+| `options` | `Options` | What it does besides its look; `Default::default()` for the defaults. |
+
+A minimal example:
+
+```rust
+pub fn text(ui: &mut Ui, theme: &Theme) {
+    text::render(
+        ui,
+        "Hello",
+        text::Style::new(theme),
+        text::Options::default(),
+    );
+}
+```
+
+## Style
+
+Presets: `new` `new_heading`. Every field is public, so a preset can be changed before it is passed in.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `truncate` | `bool` | Keeps it on one line and ends it with an ellipsis. |
+| `color` | `Color32` | Text color. |
+| `size` | `f32` | Text size. |
+| `font_family` | `String` | Font family registered with `FontManager`. |
+| `font_weight` | `FontWeight` | Weight of the text. |
+| `underline` | `Stroke` | Line under the text. |
+| `strikethrough` | `Stroke` | Line through the text. |
+
+## Options
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `selectable` | `bool` | `true` | Can be selected and copied. |
+| `sense` | `Sense` | `Sense::hover()` | Input it reacts to; a click makes it focusable. |
+
+

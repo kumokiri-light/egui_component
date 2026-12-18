@@ -37,22 +37,44 @@ A short label for a status or a count. Variants, colors, icons and a loading sta
 
 `loading` shows a spinner in the badge, at the start or, with `spinner_side="end"`, at the end. `aria_label` replaces the text for screen readers and supports interpolation. `variant`, `color`, `loading`, `spinner_side` and `aria_label` also work with a colon; see [Dynamic styling](dynamic-styling.md).
 
-## Style fields
+## Attributes
 
-Each field of the component's Rust `Style` is an attribute named by its field path, applied over the preset that `variant` and `color` build. A `Stroke` is `.width` and `.color`; a `corner_radius` is the whole value or one part, such as `.nw`, and a part wins over the whole. Colors are `$theme` colors, lengths `f32`, radii `u8`, and a font weight is a name as on `<text>`, such as `medium` or `bold`.
+Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-if`, `e-else` and `e-for`; see [Syntax](syntax.md). Each attribute also takes a colon expression, such as `:size`, unless marked otherwise.
 
-Every field also takes a colon expression. This tag takes:
+### Properties
 
-```text
-height
-padding_x
-text_size
-font_weight
-icon_size
-gap
-corner_radius (.nw, .ne, .sw, .se)
-palette.fill
-palette.text_color
-palette.stroke.width
-palette.stroke.color
-```
+| Attribute | Values | Default | Description |
+| --- | --- | --- | --- |
+| `variant` | `solid`, `surface`, `outline` | `solid` | Look preset. |
+| `color` | color scale, such as `$theme.colors.green` | `primary` | Colors it. |
+| `icon_left` | icon bound with `.bind`, or `cond ? a : b` | none | Icon before the text. |
+| `icon_right` | icon bound with `.bind`, or `cond ? a : b` | none | Icon after the text. |
+| `loading` | `bool` | `false` | Shows a spinner. |
+| `spinner_side` | `start`, `end` | `start` | Which icon the loading spinner replaces. |
+| `aria_label` | text, interpolated | the text | Screen reader name in place of the text; needed when it shows only an icon. |
+
+### Events
+
+| Event | Fires when |
+| --- | --- |
+| `@click` | It is clicked; with it the badge is a button that Tab reaches. |
+
+### Style fields
+
+Each field of the component's Rust `Style` is an attribute named by its path. It applies over the preset that `size`, `variant` and `color` build, and also takes a colon expression. A `corner_radius` or margin sets every side, and a part such as `.nw` or `.left` overrides one. `focus_ring` is left to the theme.
+
+| Field | Type |
+| --- | --- |
+| `height` | length (`f32`) |
+| `padding_x` | length (`f32`) |
+| `text_size` | length (`f32`) |
+| `font_weight` | font weight, such as `medium` |
+| `icon_size` | length (`f32`) |
+| `gap` | length (`f32`) |
+| `corner_radius` (`.nw` `.ne` `.sw` `.se`) | radius (`u8`, 0 to 255) |
+| `palette.fill` | `$theme` color |
+| `palette.text_color` | `$theme` color |
+| `palette.stroke.width` | length (`f32`) |
+| `palette.stroke.color` | `$theme` color |
+
+

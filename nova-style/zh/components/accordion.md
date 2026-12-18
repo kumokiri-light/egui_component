@@ -78,4 +78,70 @@ pub fn independent(ui: &mut egui::Ui, theme: &Theme) {
 }
 ```
 
+## API
+
+```rust
+pub fn render<R>(
+    ui: &mut Ui,
+    id: Id,
+    title: impl Into<WidgetText>,
+    open: Option<&mut bool>,
+    body: impl FnOnce(&mut Ui) -> R,
+    style: Style,
+    options: Options<'_>,
+) -> egui::CollapsingResponse<R>
+```
+
+``render`` 的参数：
+
+| 参数 | 类型 | 说明 |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | 绘制所在的 `Ui`。 |
+| `id` | `Id` | 在帧之间保存是否展开。 |
+| `title` | `impl Into<WidgetText>` | 标题文字。 |
+| `open` | `Option<&mut bool>` | 调用方保存的展开状态；`None` 由 accordion 自己保存。 |
+| `body` | `impl FnOnce(&mut Ui) -> R` | 展开时绘制内容。 |
+| `style` | `Style` | 外观；从预设开始。 |
+| `options` | `Options<'_>` | 外观以外的行为；用 `Default::default()` 取默认值。 |
+
+最小示例：
+
+```rust
+pub fn accordion(ui: &mut Ui, theme: &Theme, open: &mut bool) {
+    accordion::render(
+        ui,
+        ui.scope_id().with("faq"),
+        "Is it accessible?",
+        Some(open),
+        |ui| ui.label("Yes. Enter or Space toggles it."),
+        accordion::Style::new(theme),
+        accordion::Options::default(),
+    );
+}
+```
+
+## Style
+
+预设：`new`。所有字段都是公开的，传入前可以修改预设。
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `focus_ring` | `FocusRing` | 获得键盘焦点时画的焦点环。 |
+| `background` | `Color32` | 标题栏背景。 |
+| `hover_background` | `Color32` | 指针悬停时的标题栏背景。 |
+| `foreground` | `Color32` | 标题和箭头的颜色。 |
+| `stroke` | `Stroke` | 边框。 |
+| `corner_radius` | `egui::CornerRadius` | 圆角。 |
+| `header_padding_y` | `i8` | 标题上下的留白。 |
+| `body_indent` | `i8` | 显示引导线时内容的左缩进。 |
+| `show_body_guide` | `bool` | 在展开的内容旁画一条竖线。 |
+
+## Options
+
+| 字段 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `description` | `Option<&'a str>` | `None` | 标题下的第二行文字。 |
+| `default_open` | `bool` | `false` | 没有传 `open` 时是否默认展开。 |
+| `disabled` | `bool` | `false` | 不响应输入，并画成变暗的样子。 |
+
 > 示例里的 `with_state` 是 gallery 的辅助函数，用来在帧之间保存一个值，实际应用里这个值放在你自己的状态里。

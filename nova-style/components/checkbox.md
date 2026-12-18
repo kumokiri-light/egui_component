@@ -47,4 +47,52 @@ pub fn select_all(ui: &mut egui::Ui, theme: &Theme) {
 }
 ```
 
+## API
+
+```rust
+pub fn render(ui: &mut Ui, checked: &mut bool, style: Style, options: Options<'_>) -> Response
+```
+
+Parameters of `render`:
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | The `Ui` to draw in. |
+| `checked` | `&mut bool` | The value, flipped when clicked. |
+| `style` | `Style` | How it looks; start from a preset. |
+| `options` | `Options<'_>` | What it does besides its look; `Default::default()` for the defaults. |
+
+A minimal example:
+
+```rust
+pub fn checkbox(ui: &mut Ui, theme: &Theme, agreed: &mut bool) {
+    let options = checkbox::Options::default().label("I agree to the terms");
+    checkbox::render(ui, agreed, checkbox::Style::new_md(theme), options);
+}
+```
+
+## Style
+
+Presets: `new` `new_sm` `new_md` `new_lg`. Every field is public, so a preset can be changed before it is passed in. Most also come with a `_color` suffix, such as `new_sm_color`, to take a color scale from the theme.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `box_size` | `f32` | Size of the box. |
+| `corner_radius` | `CornerRadius` | Corner rounding. |
+| `checked_bg` | `Color32` | Box color while checked. |
+| `border_color` | `Color32` | Box border while unchecked. |
+| `check_color` | `Color32` | Color of the check mark. |
+| `label_style` | `text::Style` | Style of the label text. |
+| `gap` | `f32` | Space between the box and the label. |
+| `focus_ring` | `FocusRing` | The ring drawn while it has keyboard focus. |
+
+## Options
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `disabled` | `bool` | `false` | Ignores input and draws dimmed. |
+| `indeterminate` | `bool` | `false` | Shows a dash for a partly checked group; a click checks it. |
+| `label` | `Option<&'a str>` | `None` | Text beside the box; clicking it toggles the box too. |
+| `aria_label` | `Option<&'a str>` | `None` | Screen reader name, like `aria-label`; never drawn. |
+
 > `with_state` in these examples is the gallery's helper: it keeps a value between frames, as your app would keep it in its own state.

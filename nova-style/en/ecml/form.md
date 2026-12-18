@@ -54,3 +54,22 @@ A validator returns `Err` with the message to show; it reads the whole state, so
 `@click="$submit"` (or any handler attribute) inside the form validates every field, and `@submit` runs once all of them pass; Enter in a single-line field submits too, unless `submit_on_enter` is `false`. `$reset` forgets the attempt and runs `@reset`, where Rust restores the draft. Outside the form, such as in a dialog's footer, a button names the form: `$submit.<id>` and `$reset.<id>`.
 
 Forms cannot be nested.
+
+## Attributes
+
+Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-if`, `e-else` and `e-for`; see [Syntax](syntax.md). Each attribute also takes a colon expression, such as `:size`, unless marked otherwise.
+
+### Properties
+
+| Attribute | Values | Default | Description |
+| --- | --- | --- | --- |
+| `submit_on_enter` | `bool` | `true` | Enter in a single-line field submits. |
+
+### Events
+
+| Event | Fires when |
+| --- | --- |
+| `@submit` | Every field passed its validator after `$submit`. |
+| `@reset` | `$reset` ran, to restore the draft. |
+
+

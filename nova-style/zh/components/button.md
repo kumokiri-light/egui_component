@@ -76,10 +76,69 @@ let quiet = button::Style::new_ghost_sm(theme);
 > [!TIP]
 > `Style` 只管外观，状态和屏幕阅读器读出的名称放在 `Options` 里。所以加载中、禁用和正常时可以共用同一个 `Style`。
 
-## Options
+## API
+
+```rust
+pub fn render(ui: &mut Ui, text: &str, style: Style, options: Options<'_>) -> egui::Response
+
+pub fn match_button_palette(
+    theme: &Theme,
+    color: Option<Color>,
+    variant: ButtonVariant,
+) -> ButtonPalette
+```
+
+| 函数 | 说明 |
+| --- | --- |
+| `render` | 绘制一个按钮。 |
+| `match_button_palette` | 某个变体和色阶对应的颜色。 |
+
+``render`` 的参数：
+
+| 参数 | 类型 | 说明 |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | 绘制所在的 `Ui`。 |
+| `text` | `&str` | 按钮文字；纯图标按钮传空字符串。 |
+| `style` | `Style` | 外观；从预设开始。 |
+| `options` | `Options<'_>` | 外观以外的行为；用 `Default::default()` 取默认值。 |
+
+最小示例：
+
+```rust
+pub fn button(ui: &mut Ui, theme: &Theme) {
+    let style = button::Style::new_solid_md(theme);
+    if button::render(ui, "Save", style, button::Options::default()).clicked() {
+        // Save.
+    }
+}
+```
+
+## Style
+
+预设：`new` `new_solid_xs` `new_solid_sm` `new_solid_md` `new_solid_lg` `new_surface_xs` `new_surface_sm` `new_surface_md` `new_surface_lg` `new_outline_xs` `new_outline_sm` `new_outline_md` `new_outline_lg` `new_ghost_xs` `new_ghost_sm` `new_ghost_md` `new_ghost_lg`。所有字段都是公开的，传入前可以修改预设。 多数预设还有带 `_color` 后缀的版本，例如 `new_solid_xs_color`，用主题里的色阶上色。
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `state` | `ButtonState` | `None`、`Disable` 或 `Loading` |
-| `spinner_side` | `Side` | `Start`（默认）或 `End`：加载转圈替换哪一侧的图标 |
-| `aria_label` | `Option<&str>` | 屏幕阅读器读出的名称，默认用按钮文字 |
+| `focus_ring` | `FocusRing` | 获得键盘焦点时画的焦点环。 |
+| `padding_x` | `f32` | 内容左右的留白。 |
+| `height` | `f32` | 高度。 |
+| `corner_radius` | `CornerRadius` | 圆角。 |
+| `text_size` | `f32` | 文字大小。 |
+| `font_weight` | `FontWeight` | 文字字重。 |
+| `icon_size` | `f32` | 图标大小。 |
+| `palette` | `ButtonPalette` | 各状态下的背景、文字和边框颜色。 |
+| `icon_left` | `ButtonIcon` | 文字前的图标。 |
+| `icon_right` | `ButtonIcon` | 文字后的图标。 |
+| `gap` | `f32` | 图标和文字之间的间距。 |
+| `width` | `Option<f32>` | 固定宽度；`None` 按内容决定。 |
+| `content_align` | `egui::Align` | 按钮比内容宽时，图标和文字的对齐位置。 |
+
+## Options
+
+| 字段 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `state` | `ButtonState` | `ButtonState::None` | `Disable` 或 `Loading`；`None` 表示可点击。 |
+| `spinner_side` | `Side` | `Side::Start` | 加载转圈替换哪一侧的图标。 |
+| `aria_label` | `Option<&'a str>` | `None` | 代替文字给屏幕阅读器读出的名称；只显示图标时必须设置。 |
+
+

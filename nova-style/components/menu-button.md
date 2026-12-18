@@ -57,3 +57,63 @@ pub fn icon(ui: &mut egui::Ui, theme: &Theme) {
     );
 }
 ```
+
+## API
+
+```rust
+pub fn render(
+    ui: &mut Ui,
+    id: egui::Id,
+    button_render: impl FnOnce(&mut Ui) -> Response,
+    menu_render: impl FnOnce(&mut Ui),
+    style: Style,
+    options: Options,
+)
+```
+
+Parameters of `render`:
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | The `Ui` to draw in. |
+| `id` | `egui::Id` | Keeps whether the menu is open. |
+| `button_render` | `impl FnOnce(&mut Ui) -> Response` | Draws the button that opens the menu. |
+| `menu_render` | `impl FnOnce(&mut Ui)` | Draws the menu's content. |
+| `style` | `Style` | How it looks; start from a preset. |
+| `options` | `Options` | What it does besides its look; `Default::default()` for the defaults. |
+
+A minimal example:
+
+```rust
+pub fn menu_button(ui: &mut Ui, theme: &Theme) {
+    menu_button::render(
+        ui,
+        ui.scope_id().with("actions"),
+        |ui| {
+            button::render(
+                ui,
+                "Actions",
+                button::Style::new_outline_md(theme),
+                Default::default(),
+            )
+        },
+        |ui| {
+            ui.label("Menu items");
+        },
+        menu_button::Style::new(theme),
+        menu_button::Options::default(),
+    );
+}
+```
+
+## Style
+
+Presets: `new`. Every field is public, so a preset can be changed before it is passed in.
+
+## Options
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `close_behavior` | `egui::PopupCloseBehavior` | `PopupCloseBehavior::CloseOnClick` | When the popup closes. |
+
+

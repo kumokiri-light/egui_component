@@ -20,3 +20,26 @@ pub fn preview(ui: &mut egui::Ui, theme: &Theme) {
     });
 }
 ```
+
+## API
+
+```rust
+pub fn render(ui: &mut egui::Ui, ratio: f32)
+```
+
+``render`` の引数：
+
+| 引数 | 型 | 説明 |
+| --- | --- | --- |
+| `ui` | `&mut egui::Ui` | 描画先の `Ui`。 |
+| `ratio` | `f32` | 使える空間に対する線の長さの割合。 |
+
+最小の例：
+
+```rust
+pub fn separator(ui: &mut Ui) {
+    separator::render(ui, 1.0);
+}
+```
+
+

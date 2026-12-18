@@ -34,19 +34,40 @@
 
 書かれた位置には場所を取りません。
 
-## スタイルフィールド
+## 属性
 
-コンポーネントの Rust `Style` の各フィールドは、フィールドのパスを名前とする属性になり、`size`、`variant`、`color` が作るプリセットの上に適用されます。
+これらのほか、要素は `id`、`visible` とディレクティブ `e-if`、`e-else-if`、`e-else`、`e-for` を受け付ける。[構文](syntax.md)を参照。特に記載がなければ、どの属性も `:size` のようなコロン式を受け付ける。
 
-`Stroke` は `.width` と `.color`、`corner_radius` と余白は全体または一部（`.nw` や `.left` など）で書き、一部の指定が全体より優先されます。色は `$theme` の色、長さは `f32`、角丸は `u8`、余白は `i8` です。どのフィールドもコロンを付けて式を書けます。
+### 基本の属性
 
-`focus_ring` はテーマに任せます。このタグが受け付けるもの:
+| 属性 | 値 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `title` | 文字、補間可 | なし | 標準のヘッダーを描き、スクリーンリーダー用の名前にする。 |
+| `aria_label` | 文字、補間可 | なし | `<template #header>` でタイトルを置き換えたときのスクリーンリーダー用の名前。 |
+| `close_aria_label` | 文字 | `Close` | 閉じるボタンのスクリーンリーダー用の名前。 |
+| `close_on_escape` | `bool` | `true` | Escape で閉じる。 |
+| `close_on_backdrop` | `bool` | `true` | 背景のクリックで閉じる。 |
+| `backdrop_color` | `$theme` の色 | 半透明の黒 | 背後のページに重ねる色。 |
+| `width` | 長さ（`f32`）、または `none` | `400.0` | 幅。`none` なら内容に合わせる。 |
+| `height` | 長さ（`f32`）、または `none` | 内容に合わせる | 高さ。 |
 
-```text
-frame.inner_margin (.left, .right, .top, .bottom)
-frame.outer_margin (.left, .right, .top, .bottom)
-frame.fill
-frame.stroke.width
-frame.stroke.color
-frame.corner_radius (.nw, .ne, .sw, .se)
-```
+### バインディング
+
+| 属性 | 型 | 説明 |
+| --- | --- | --- |
+| `e-model` | `bool` | 開いているか。閉じる要求のたびに `false` が書き込まれる。 |
+
+### スタイルフィールド
+
+コンポーネントの Rust `Style` の各フィールドは、そのパスを名前とする属性になる。`size`、`variant`、`color` が作るプリセットの上に適用され、コロン式も使える。`corner_radius` や余白は全体を指定すると全辺に、`.nw` や `.left` のような部分を指定するとその辺だけに効く。`focus_ring` はテーマに任せる。
+
+| フィールド | 型 |
+| --- | --- |
+| `frame.inner_margin` (`.left` `.right` `.top` `.bottom`) | 余白（`i8`、-128〜127） |
+| `frame.outer_margin` (`.left` `.right` `.top` `.bottom`) | 余白（`i8`、-128〜127） |
+| `frame.fill` | `$theme` の色 |
+| `frame.stroke.width` | 長さ（`f32`） |
+| `frame.stroke.color` | `$theme` の色 |
+| `frame.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
+
+

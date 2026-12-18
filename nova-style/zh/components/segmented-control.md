@@ -65,4 +65,57 @@ pub fn icons(ui: &mut egui::Ui, theme: &Theme) {
 }
 ```
 
+## API
+
+```rust
+pub fn render<'a, T: Copy + PartialEq + 'a, C: Clone + Into<Choice<'a, T>>>(
+    ui: &mut egui::Ui,
+    value: &mut T,
+    choices: &[C],
+    style: Style,
+    options: Options,
+) -> egui::Response
+```
+
+``render`` 的参数：
+
+| 参数 | 类型 | 说明 |
+| --- | --- | --- |
+| `ui` | `&mut egui::Ui` | 绘制所在的 `Ui`。 |
+| `value` | `&mut T` | 选中的值，用户选择时写入。 |
+| `choices` | `&[C]` | 选项，可以是 `(value, label)` 对或 `Choice`。 |
+| `style` | `Style` | 外观；从预设开始。 |
+| `options` | `Options` | 外观以外的行为；用 `Default::default()` 取默认值。 |
+
+最小示例：
+
+```rust
+pub fn segmented_control(ui: &mut Ui, theme: &Theme, view: &mut u8) {
+    let choices = [(0, "List"), (1, "Board")];
+    let style = segmented_control::Style::new(theme);
+    segmented_control::render(ui, view, &choices, style, Default::default());
+}
+```
+
+## Style
+
+预设：`new`。所有字段都是公开的，传入前可以修改预设。 多数预设还有带 `_color` 后缀的版本，例如 `new_color`，用主题里的色阶上色。
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `selected` | `button::Style` | 选中项的样式；它的背景就是滑动的指示块。 |
+| `unselected` | `button::Style` | 其他选项的样式。 |
+| `track_fill` | `Color32` | 选项后面轨道的背景。 |
+| `track_stroke` | `Stroke` | 轨道的边框。 |
+| `track_corner_radius` | `CornerRadius` | 轨道的圆角。 |
+| `track_padding` | `f32` | 轨道边缘和选项之间的间距。 |
+| `gap` | `f32` | 两个选项之间的间距。 |
+| `animation` | `Option<Spring>` | 指示块如何滑到新选项；`None` 立即移动。 |
+
+## Options
+
+| 字段 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `disabled` | `bool` | `false` | 不响应输入，并画成变暗的样子。 |
+
 > 示例里的 `with_state` 是 gallery 的辅助函数，用来在帧之间保存一个值，实际应用里这个值放在你自己的状态里。

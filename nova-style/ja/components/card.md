@@ -57,4 +57,42 @@ pub fn sizes(ui: &mut egui::Ui, theme: &Theme) {
 }
 ```
 
+## API
+
+```rust
+pub fn render<R>(
+    ui: &mut Ui,
+    renderer: impl FnOnce(&mut Ui) -> R,
+    style: Style,
+) -> egui::InnerResponse<R>
+```
+
+``render`` の引数：
+
+| 引数 | 型 | 説明 |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | 描画先の `Ui`。 |
+| `renderer` | `impl FnOnce(&mut Ui) -> R` | カードの内容を描く。 |
+| `style` | `Style` | 見た目。プリセットから始める。 |
+
+最小の例：
+
+```rust
+pub fn card(ui: &mut Ui, theme: &Theme) {
+    card::render(
+        ui,
+        |ui| ui.label("Inside a card"),
+        card::Style::new(theme, CardSize::Md),
+    );
+}
+```
+
+## Style
+
+プリセット：`new` `new_sm` `new_md` `new_lg`。フィールドはすべて公開されているので、渡す前にプリセットを変更できる。
+
+| フィールド | 型 | 説明 |
+| --- | --- | --- |
+| `frame` | `egui::Frame` | カードの枠：余白、塗り、枠線、角丸。 |
+
 > 例の `with_state` はギャラリーの補助関数で、フレーム間で値を保持します。実際のアプリでは、その値を自分の状態に持ちます。

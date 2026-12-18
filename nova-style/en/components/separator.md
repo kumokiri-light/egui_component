@@ -20,3 +20,26 @@ pub fn preview(ui: &mut egui::Ui, theme: &Theme) {
     });
 }
 ```
+
+## API
+
+```rust
+pub fn render(ui: &mut egui::Ui, ratio: f32)
+```
+
+Parameters of `render`:
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `ui` | `&mut egui::Ui` | The `Ui` to draw in. |
+| `ratio` | `f32` | Length of the line, as a share of the space available. |
+
+A minimal example:
+
+```rust
+pub fn separator(ui: &mut Ui) {
+    separator::render(ui, 1.0);
+}
+```
+
+

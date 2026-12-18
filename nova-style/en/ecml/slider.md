@@ -23,19 +23,40 @@ Picks a number from a range by dragging.
 
 A slider fires no events: like switch, it only writes its model, so show the value with text interpolation. A constant max that is not greater than min is a load error; a bound range like that is reported while drawing, and the slider stops responding.
 
-## Style fields
+## Attributes
 
-Each field of the component's Rust `Style` is an attribute named by its field path, applied over the preset that `size`, `variant` and `color` build. A `Stroke` is `.width` and `.color`; a `corner_radius` or margin is the whole value or one part, such as `.nw` or `.left`, and a part wins over the whole. Colors are `$theme` colors, lengths `f32`, radii `u8` and margins `i8`.
+Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-if`, `e-else` and `e-for`; see [Syntax](syntax.md). Each attribute also takes a colon expression, such as `:size`, unless marked otherwise.
 
-Every field also takes a colon expression. `focus_ring` is left to the theme. This tag takes:
+### Properties
 
-```text
-height
-track_height
-thumb_radius
-track_color
-fill_color
-thumb_color
-thumb_stroke.width
-thumb_stroke.color
-```
+| Attribute | Values | Default | Description |
+| --- | --- | --- | --- |
+| `min` | `f32` | required | Smallest value. |
+| `max` | `f32` | required | Largest value; greater than `min`. |
+| `step` | `f32` above 0 | none | Amount an arrow key moves it; dragging is not snapped. |
+| `width` | length (`f32`) | `160.0` | Width. |
+| `disabled` | `bool` | `false` | Ignores input and draws dimmed. |
+| `aria_label` | text, interpolated | none | Screen reader name; never drawn. |
+
+### Binding
+
+| Attribute | Type | Description |
+| --- | --- | --- |
+| `e-model` | `f32` | The value, written as the user drags. |
+
+### Style fields
+
+Each field of the component's Rust `Style` is an attribute named by its path. It applies over the preset that `size`, `variant` and `color` build, and also takes a colon expression. A `corner_radius` or margin sets every side, and a part such as `.nw` or `.left` overrides one. `focus_ring` is left to the theme.
+
+| Field | Type |
+| --- | --- |
+| `height` | length (`f32`) |
+| `track_height` | length (`f32`) |
+| `thumb_radius` | length (`f32`) |
+| `track_color` | `$theme` color |
+| `fill_color` | `$theme` color |
+| `thumb_color` | `$theme` color |
+| `thumb_stroke.width` | length (`f32`) |
+| `thumb_stroke.color` | `$theme` color |
+
+

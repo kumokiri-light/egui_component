@@ -77,10 +77,69 @@ let quiet = button::Style::new_ghost_sm(theme);
 > `Style` is only the look. The state and the screen reader name go in `Options`, so one
 > `Style` serves a button while it loads, when it is disabled, and when it is ready.
 
-## Options
+## API
+
+```rust
+pub fn render(ui: &mut Ui, text: &str, style: Style, options: Options<'_>) -> egui::Response
+
+pub fn match_button_palette(
+    theme: &Theme,
+    color: Option<Color>,
+    variant: ButtonVariant,
+) -> ButtonPalette
+```
+
+| Function | Description |
+| --- | --- |
+| `render` | Draws a button. |
+| `match_button_palette` | The colors a variant and color scale give. |
+
+Parameters of `render`:
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | The `Ui` to draw in. |
+| `text` | `&str` | The button's text; empty for an icon-only button. |
+| `style` | `Style` | How it looks; start from a preset. |
+| `options` | `Options<'_>` | What it does besides its look; `Default::default()` for the defaults. |
+
+A minimal example:
+
+```rust
+pub fn button(ui: &mut Ui, theme: &Theme) {
+    let style = button::Style::new_solid_md(theme);
+    if button::render(ui, "Save", style, button::Options::default()).clicked() {
+        // Save.
+    }
+}
+```
+
+## Style
+
+Presets: `new` `new_solid_xs` `new_solid_sm` `new_solid_md` `new_solid_lg` `new_surface_xs` `new_surface_sm` `new_surface_md` `new_surface_lg` `new_outline_xs` `new_outline_sm` `new_outline_md` `new_outline_lg` `new_ghost_xs` `new_ghost_sm` `new_ghost_md` `new_ghost_lg`. Every field is public, so a preset can be changed before it is passed in. Most also come with a `_color` suffix, such as `new_solid_xs_color`, to take a color scale from the theme.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `state` | `ButtonState` | `None`, `Disable` or `Loading` |
-| `spinner_side` | `Side` | `Start` (default) or `End`: the side whose icon the loading spinner replaces |
-| `aria_label` | `Option<&str>` | The name screen readers announce; the button's text by default |
+| `focus_ring` | `FocusRing` | The ring drawn while it has keyboard focus. |
+| `padding_x` | `f32` | Space left and right of the content. |
+| `height` | `f32` | Height. |
+| `corner_radius` | `CornerRadius` | Corner rounding. |
+| `text_size` | `f32` | Text size. |
+| `font_weight` | `FontWeight` | Weight of the text. |
+| `icon_size` | `f32` | Size of the icons. |
+| `palette` | `ButtonPalette` | Background, text and border colors for each state. |
+| `icon_left` | `ButtonIcon` | Icon before the text. |
+| `icon_right` | `ButtonIcon` | Icon after the text. |
+| `gap` | `f32` | Space between the icon and the text. |
+| `width` | `Option<f32>` | Fixed width; `None` fits the content. |
+| `content_align` | `egui::Align` | Where the icon and text sit when the button is wider than them. |
+
+## Options
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `state` | `ButtonState` | `ButtonState::None` | `Disable` or `Loading`; `None` is clickable. |
+| `spinner_side` | `Side` | `Side::Start` | Which icon the loading spinner replaces. |
+| `aria_label` | `Option<&'a str>` | `None` | Screen reader name in place of the text; needed when it shows only an icon. |
+
+

@@ -57,4 +57,42 @@ pub fn sizes(ui: &mut egui::Ui, theme: &Theme) {
 }
 ```
 
+## API
+
+```rust
+pub fn render<R>(
+    ui: &mut Ui,
+    renderer: impl FnOnce(&mut Ui) -> R,
+    style: Style,
+) -> egui::InnerResponse<R>
+```
+
+``render`` 的参数：
+
+| 参数 | 类型 | 说明 |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | 绘制所在的 `Ui`。 |
+| `renderer` | `impl FnOnce(&mut Ui) -> R` | 绘制卡片内容。 |
+| `style` | `Style` | 外观；从预设开始。 |
+
+最小示例：
+
+```rust
+pub fn card(ui: &mut Ui, theme: &Theme) {
+    card::render(
+        ui,
+        |ui| ui.label("Inside a card"),
+        card::Style::new(theme, CardSize::Md),
+    );
+}
+```
+
+## Style
+
+预设：`new` `new_sm` `new_md` `new_lg`。所有字段都是公开的，传入前可以修改预设。
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `frame` | `egui::Frame` | 卡片的框：内边距、填充、边框和圆角。 |
+
 > 示例里的 `with_state` 是 gallery 的辅助函数，用来在帧之间保存一个值，实际应用里这个值放在你自己的状态里。

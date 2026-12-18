@@ -42,23 +42,40 @@
 
 滚动位置跟随元素的 `id`，所以给它一个 `id`，修改模板时滚动位置也能保留。
 
-## 样式字段
+## 属性
 
-组件 Rust `Style` 的每个字段都是一个属性，属性名就是字段路径，在 `size`、`variant` 和 `color` 构造的预设之上生效。`Stroke` 写成 `.width` 和 `.color`；`corner_radius` 和边距可以写整体，也可以写单个部分（如 `.nw`、`.left`），单个部分优先于整体。
+除了下面这些，元素还接受 `id`、`visible` 以及指令 `e-if`、`e-else-if`、`e-else` 和 `e-for`，见[语法](syntax.md)。除非另有标注，每个属性也接受冒号表达式，例如 `:size`。
 
-颜色是 `$theme` 颜色，长度为 `f32`，圆角为 `u8`，边距为 `i8`。每个字段也都可以加冒号写表达式。`focus_ring` 交给主题设置。这个标签接受：
+### 基本属性
 
-```text
-outer_frame.inner_margin (.left, .right, .top, .bottom)
-outer_frame.outer_margin (.left, .right, .top, .bottom)
-outer_frame.fill
-outer_frame.stroke.width
-outer_frame.stroke.color
-outer_frame.corner_radius (.nw, .ne, .sw, .se)
-inner_frame.inner_margin (.left, .right, .top, .bottom)
-inner_frame.outer_margin (.left, .right, .top, .bottom)
-inner_frame.fill
-inner_frame.stroke.width
-inner_frame.stroke.color
-inner_frame.corner_radius (.nw, .ne, .sw, .se)
-```
+| 属性 | 取值 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `with_frame` | `true`、`false` | `false` | 在外面画卡片边框。 不支持 `:` 写法。 |
+| `scroll_axes` | `vertical`、`horizontal`、`both` | `vertical` | 滚动方向。 不支持 `:` 写法。 |
+| `max_height` | 长度（`f32`），或 `none` | 剩余高度 | 最多长到这个高度。 |
+| `min_height` | 长度（`f32`），或 `none` | 无 | 最小高度。 |
+| `auto_shrink` | `bool` | `true` | 两个方向在内容较少时都收缩。 |
+| `auto_shrink.x` | `bool` | `true` | 内容较少时宽度收缩。 |
+| `auto_shrink.y` | `bool` | `true` | 内容较少时高度收缩。 |
+| `stick_to_bottom` | `bool` | `false` | 内容增加时保持在底部，直到用户向上滚动。 |
+
+### 样式字段
+
+组件 Rust `Style` 的每个字段都是一个属性，名称就是字段路径。它覆盖在 `size`、`variant` 和 `color` 生成的预设之上，也接受冒号表达式。`corner_radius` 或边距写整体时设置所有边，写 `.nw`、`.left` 这样的部分时只覆盖那一边。`focus_ring` 交给主题。
+
+| 字段 | 类型 |
+| --- | --- |
+| `outer_frame.inner_margin` (`.left` `.right` `.top` `.bottom`) | 边距（`i8`，-128 到 127） |
+| `outer_frame.outer_margin` (`.left` `.right` `.top` `.bottom`) | 边距（`i8`，-128 到 127） |
+| `outer_frame.fill` | `$theme` 颜色 |
+| `outer_frame.stroke.width` | 长度（`f32`） |
+| `outer_frame.stroke.color` | `$theme` 颜色 |
+| `outer_frame.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |
+| `inner_frame.inner_margin` (`.left` `.right` `.top` `.bottom`) | 边距（`i8`，-128 到 127） |
+| `inner_frame.outer_margin` (`.left` `.right` `.top` `.bottom`) | 边距（`i8`，-128 到 127） |
+| `inner_frame.fill` | `$theme` 颜色 |
+| `inner_frame.stroke.width` | 长度（`f32`） |
+| `inner_frame.stroke.color` | `$theme` 颜色 |
+| `inner_frame.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |
+
+

@@ -29,3 +29,29 @@
 `@click` 和 `@double_click` 执行 handler，对应 egui 的 `clicked()` 和 `double_clicked()`；与浏览器一样，双击的第二次点击也会触发 `@click`，并且先于 `@double_click`。
 
 带事件的 `text` 可以点击但永远不能选中文字，因此不能再写 `selectable`。它可以用 Tab 获得焦点，按 Space 或 Enter 触发 `@click`；双击没有对应的键盘操作，请另外提供入口，比如一个按钮。
+
+## 属性
+
+除了下面这些，元素还接受 `id`、`visible` 以及指令 `e-if`、`e-else-if`、`e-else` 和 `e-for`，见[语法](syntax.md)。除非另有标注，每个属性也接受冒号表达式，例如 `:size`。
+
+### 基本属性
+
+| 属性 | 取值 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `size` | `xxs`、`xs`、`sm`、`md`、`lg`、`xl`、`heading` | `md` | 文字大小；`heading` 是大号粗体预设。 |
+| `font_weight` | `thin` 到 `black`，例如 `medium` | 随字号 | 文字字重。 |
+| `color` | `$theme` 颜色 | 文字颜色 | 文字颜色。 |
+| `underline` | `bool` | `false` | 文字下划线。 |
+| `strikethrough` | `bool` | `false` | 文字删除线。 |
+| `truncate` | `bool` | `false` | 保持在一行，超出部分以省略号结尾。 |
+| `font_family` | 在 `FontManager` 注册的字体族 | 默认字体 | 字体族。 |
+| `selectable` | `bool` | `true` | 可以选中和复制；带事件的文字始终不可选。 |
+
+### 事件
+
+| 事件 | 触发时机 |
+| --- | --- |
+| `@click` | 被点击，或获得焦点时按下 Space 或 Enter。 |
+| `@double_click` | 被双击，在第二次点击的 `@click` 之后触发。 |
+
+

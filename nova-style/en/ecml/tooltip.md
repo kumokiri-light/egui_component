@@ -35,6 +35,14 @@ Any element works: a button, an icon button, a badge, a text or a Rust widget (`
 
 `text` supports interpolation. `:text` takes an expression, and `none` (or an `Option` binding that is `None`) leaves the element without a tooltip, as in the switch above.
 
-## Style fields
+## Attributes
 
-The tooltip's look comes from the theme, so this tag accepts no style fields.
+Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-if`, `e-else` and `e-for`; see [Syntax](syntax.md). Each attribute also takes a colon expression, such as `:size`, unless marked otherwise.
+
+### Properties
+
+| Attribute | Values | Default | Description |
+| --- | --- | --- | --- |
+| `text` | text, interpolated | required | Shown while the wrapped element is hovered or focused. |
+
+

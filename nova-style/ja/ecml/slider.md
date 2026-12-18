@@ -25,21 +25,40 @@
 
 定数の `max` が `min` より大きくない場合は読み込み時のエラーになります。binding の範囲がそうなった場合は描画時に報告され、スライダーは反応しなくなります。
 
-## スタイルフィールド
+## 属性
 
-コンポーネントの Rust `Style` の各フィールドは、フィールドのパスを名前とする属性になり、`size`、`variant`、`color` が作るプリセットの上に適用されます。
+これらのほか、要素は `id`、`visible` とディレクティブ `e-if`、`e-else-if`、`e-else`、`e-for` を受け付ける。[構文](syntax.md)を参照。特に記載がなければ、どの属性も `:size` のようなコロン式を受け付ける。
 
-`Stroke` は `.width` と `.color`、`corner_radius` と余白は全体または一部（`.nw` や `.left` など）で書き、一部の指定が全体より優先されます。色は `$theme` の色、長さは `f32`、角丸は `u8`、余白は `i8` です。どのフィールドもコロンを付けて式を書けます。
+### 基本の属性
 
-`focus_ring` はテーマに任せます。このタグが受け付けるもの:
+| 属性 | 値 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `min` | `f32` | 必須 | 最小値。 |
+| `max` | `f32` | 必須 | 最大値。`min` より大きくする。 |
+| `step` | 0 より大きい `f32` | なし | 矢印キー 1 回で動く量。ドラッグはステップに揃えない。 |
+| `width` | 長さ（`f32`） | `160.0` | 幅。 |
+| `disabled` | `bool` | `false` | 入力を受け付けず、薄く描く。 |
+| `aria_label` | 文字、補間可 | なし | スクリーンリーダー用の名前。描画はされない。 |
 
-```text
-height
-track_height
-thumb_radius
-track_color
-fill_color
-thumb_color
-thumb_stroke.width
-thumb_stroke.color
-```
+### バインディング
+
+| 属性 | 型 | 説明 |
+| --- | --- | --- |
+| `e-model` | `f32` | 値。ユーザーがドラッグすると書き込まれる。 |
+
+### スタイルフィールド
+
+コンポーネントの Rust `Style` の各フィールドは、そのパスを名前とする属性になる。`size`、`variant`、`color` が作るプリセットの上に適用され、コロン式も使える。`corner_radius` や余白は全体を指定すると全辺に、`.nw` や `.left` のような部分を指定するとその辺だけに効く。`focus_ring` はテーマに任せる。
+
+| フィールド | 型 |
+| --- | --- |
+| `height` | 長さ（`f32`） |
+| `track_height` | 長さ（`f32`） |
+| `thumb_radius` | 長さ（`f32`） |
+| `track_color` | `$theme` の色 |
+| `fill_color` | `$theme` の色 |
+| `thumb_color` | `$theme` の色 |
+| `thumb_stroke.width` | 長さ（`f32`） |
+| `thumb_stroke.color` | `$theme` の色 |
+
+

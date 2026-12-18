@@ -31,3 +31,60 @@ pub fn buttons(ui: &mut egui::Ui, theme: &Theme) {
     });
 }
 ```
+
+## API
+
+```rust
+pub fn render(ui: &mut Ui, text: &str, href: &str, style: Style, options: Options<'_>) -> Response
+```
+
+Parameters of `render`:
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | The `Ui` to draw in. |
+| `text` | `&str` | The link's text. |
+| `href` | `&str` | The URL it opens. |
+| `style` | `Style` | How it looks; start from a preset. |
+| `options` | `Options<'_>` | What it does besides its look; `Default::default()` for the defaults. |
+
+A minimal example:
+
+```rust
+pub fn link(ui: &mut Ui, theme: &Theme) {
+    let href = "https://github.com/emilk/egui";
+    link::render(
+        ui,
+        "egui on GitHub",
+        href,
+        link::Style::new(theme),
+        link::Options::default(),
+    );
+}
+```
+
+## Style
+
+Presets: `new` `new_subtle`. Every field is public, so a preset can be changed before it is passed in.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `color` | `Color32` | Text color. |
+| `hover_color` | `Color32` | Text color under the pointer. |
+| `size` | `f32` | Text size. |
+| `font_family` | `String` | Font family registered with `FontManager`. |
+| `font_weight` | `FontWeight` | Weight of the text. |
+| `underline` | `Underline` | When to underline the text. |
+| `icon_right` | `Option<ImageSource<'static>>` | Icon after the text. |
+| `gap` | `f32` | Space between the text and the icon. |
+| `focus_ring` | `FocusRing` | The ring drawn while it has keyboard focus. |
+| `button` | `Option<button::Style>` | Draws the link as a button with this style. |
+
+## Options
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `open` | `Option<Target>` | `Some(Target::SameTab)` | Where the URL opens; `None` opens nothing, for a link handled in the app. |
+| `aria_label` | `Option<&'a str>` | `None` | Screen reader name, like `aria-label`; never drawn. |
+
+

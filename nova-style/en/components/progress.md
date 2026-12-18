@@ -24,3 +24,46 @@ pub fn indeterminate(ui: &mut egui::Ui, theme: &Theme) {
     progress::render(ui, None, progress::Style::new(theme), options);
 }
 ```
+
+## API
+
+```rust
+pub fn render(ui: &mut Ui, value: Option<f32>, style: Style, options: Options<'_>) -> Response
+```
+
+Parameters of `render`:
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | The `Ui` to draw in. |
+| `value` | `Option<f32>` | From `0.0` to `1.0`; `None` animates an unknown amount. |
+| `style` | `Style` | How it looks; start from a preset. |
+| `options` | `Options<'_>` | What it does besides its look; `Default::default()` for the defaults. |
+
+A minimal example:
+
+```rust
+pub fn progress(ui: &mut Ui, theme: &Theme) {
+    let options = progress::Options::default().aria_label("Upload");
+    progress::render(ui, Some(0.4), progress::Style::new(theme), options);
+}
+```
+
+## Style
+
+Presets: `new`. Every field is public, so a preset can be changed before it is passed in.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `width` | `f32` | Width; capped by the space available. |
+| `height` | `f32` | Thickness. |
+| `track_color` | `Color32` | Color of the empty track. |
+| `fill_color` | `Color32` | Color of the filled part. |
+
+## Options
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `aria_label` | `Option<&'a str>` | `None` | Screen reader name, like `aria-label`; never drawn. |
+
+

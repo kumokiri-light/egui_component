@@ -46,19 +46,21 @@ egui の Frame：子要素の周りの余白、塗り、線、角丸。
 
 `id` を付けた `frame` は `response` を Rust 側の `View::response` に渡し、その `rect` は外側の余白を含むフレーム全体です。
 
-## スタイルフィールド
+## 属性
 
-コンポーネントの Rust `Style` の各フィールドは、フィールドのパスを名前とする属性になり、`size`、`variant`、`color` が作るプリセットの上に適用されます。
+これらのほか、要素は `id`、`visible` とディレクティブ `e-if`、`e-else-if`、`e-else`、`e-for` を受け付ける。[構文](syntax.md)を参照。特に記載がなければ、どの属性も `:size` のようなコロン式を受け付ける。
 
-`Stroke` は `.width` と `.color`、`corner_radius` と余白は全体または一部（`.nw` や `.left` など）で書き、一部の指定が全体より優先されます。色は `$theme` の色、長さは `f32`、角丸は `u8`、余白は `i8` です。どのフィールドもコロンを付けて式を書けます。
+### スタイルフィールド
 
-`focus_ring` はテーマに任せます。このタグが受け付けるもの:
+コンポーネントの Rust `Style` の各フィールドは、そのパスを名前とする属性になる。`size`、`variant`、`color` が作るプリセットの上に適用され、コロン式も使える。`corner_radius` や余白は全体を指定すると全辺に、`.nw` や `.left` のような部分を指定するとその辺だけに効く。`focus_ring` はテーマに任せる。
 
-```text
-inner_margin (.left, .right, .top, .bottom)
-outer_margin (.left, .right, .top, .bottom)
-fill
-stroke.width
-stroke.color
-corner_radius (.nw, .ne, .sw, .se)
-```
+| フィールド | 型 |
+| --- | --- |
+| `inner_margin` (`.left` `.right` `.top` `.bottom`) | 余白（`i8`、-128〜127） |
+| `outer_margin` (`.left` `.right` `.top` `.bottom`) | 余白（`i8`、-128〜127） |
+| `fill` | `$theme` の色 |
+| `stroke.width` | 長さ（`f32`） |
+| `stroke.color` | `$theme` の色 |
+| `corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
+
+

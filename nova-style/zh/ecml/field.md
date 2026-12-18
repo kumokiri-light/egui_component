@@ -35,17 +35,37 @@
 
 控件每次都会绘制，所以 `e-if` 要写在 `field` 上，而不是控件上。ECML 没有 `class`：要复用带样式的 `field`，就把它封装成组件。
 
-## 样式字段
+## 属性
 
-组件 Rust `Style` 的每个字段都是一个属性，属性名就是字段路径，在 `size`、`variant` 和 `color` 构造的预设之上生效。`Stroke` 写成 `.width` 和 `.color`；`corner_radius` 和边距可以写整体，也可以写单个部分（如 `.nw`、`.left`），单个部分优先于整体。
+除了下面这些，元素还接受 `id`、`visible` 以及指令 `e-if`、`e-else-if`、`e-else` 和 `e-for`，见[语法](syntax.md)。除非另有标注，每个属性也接受冒号表达式，例如 `:size`。
 
-颜色是 `$theme` 颜色，长度为 `f32`，圆角为 `u8`，边距为 `i8`。每个字段也都可以加冒号写表达式。`focus_ring` 交给主题设置。这个标签接受：
+### 基本属性
 
-```text
-frame.inner_margin (.left, .right, .top, .bottom)
-frame.outer_margin (.left, .right, .top, .bottom)
-frame.fill
-frame.stroke.width
-frame.stroke.color
-frame.corner_radius (.nw, .ne, .sw, .se)
-```
+| 属性 | 取值 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `validate` | 校验函数名，循环内可写 `alias.name` | 无 | 在 Rust 注册的校验函数，字段显示它返回的错误。 不支持 `:` 写法。 |
+| `label` | 文字，可插值 | 必填 | 控件的名称；点击时聚焦控件。 |
+| `direction` | `horizontal`、`vertical` | `horizontal` | 标签在左侧还是上方。 |
+| `label_width` | 长度（`f32`） | `120.0` | 左侧标签的宽度。 |
+| `label_style.size` | 字号，同 `text` | `md` | 标签文字大小。 |
+| `label_style.font_weight` | `thin` 到 `black` | 随字号 | 标签字重。 |
+| `label_style.color` | `$theme` 颜色 | 文字颜色 | 标签颜色。 |
+| `label_style.underline` | `bool` | `false` | 标签下划线。 |
+| `label_style.strikethrough` | `bool` | `false` | 标签删除线。 |
+| `label_style.truncate` | `bool` | `false` | 标签过长时以省略号结尾。 |
+| `label_style.font_family` | 在 `FontManager` 注册的字体族 | 默认字体 | 标签字体。 |
+
+### 样式字段
+
+组件 Rust `Style` 的每个字段都是一个属性，名称就是字段路径。它覆盖在 `size`、`variant` 和 `color` 生成的预设之上，也接受冒号表达式。`corner_radius` 或边距写整体时设置所有边，写 `.nw`、`.left` 这样的部分时只覆盖那一边。`focus_ring` 交给主题。
+
+| 字段 | 类型 |
+| --- | --- |
+| `frame.inner_margin` (`.left` `.right` `.top` `.bottom`) | 边距（`i8`，-128 到 127） |
+| `frame.outer_margin` (`.left` `.right` `.top` `.bottom`) | 边距（`i8`，-128 到 127） |
+| `frame.fill` | `$theme` 颜色 |
+| `frame.stroke.width` | 长度（`f32`） |
+| `frame.stroke.color` | `$theme` 颜色 |
+| `frame.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |
+
+

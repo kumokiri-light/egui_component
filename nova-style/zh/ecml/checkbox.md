@@ -24,17 +24,43 @@
 
 `label_style.size`、`font_weight`、`color`、`underline`、`strikethrough` 和 `font_family` 用 `text` 的取值设置文字样式。
 
-## 样式字段
+## 属性
 
-组件 Rust `Style` 的每个字段都是一个属性，属性名就是字段路径，在 `size`、`variant` 和 `color` 构造的预设之上生效。`Stroke` 写成 `.width` 和 `.color`；`corner_radius` 和边距可以写整体，也可以写单个部分（如 `.nw`、`.left`），单个部分优先于整体。
+除了下面这些，元素还接受 `id`、`visible` 以及指令 `e-if`、`e-else-if`、`e-else` 和 `e-for`，见[语法](syntax.md)。除非另有标注，每个属性也接受冒号表达式，例如 `:size`。
 
-颜色是 `$theme` 颜色，长度为 `f32`，圆角为 `u8`，边距为 `i8`。每个字段也都可以加冒号写表达式。`focus_ring` 交给主题设置。这个标签接受：
+### 基本属性
 
-```text
-box_size
-corner_radius (.nw, .ne, .sw, .se)
-checked_bg
-border_color
-check_color
-gap
-```
+| 属性 | 取值 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `size` | `sm`、`md`、`lg` | `md` | 尺寸预设。 |
+| `color` | 色阶 | `primary` | 选中时方框的颜色。 |
+| `disabled` | `bool` | `false` | 不响应输入，并画成变暗的样子。 |
+| `indeterminate` | `bool` | `false` | 为部分选中的分组显示横线；点击后变为选中。 |
+| `aria_label` | 文字，可插值 | 标签文字 | 代替文字给屏幕阅读器读出的名称。 |
+| `label_style.size` | 字号，同 `text` | `md` | 标签文字大小。 |
+| `label_style.font_weight` | `thin` 到 `black` | 随字号 | 标签字重。 |
+| `label_style.color` | `$theme` 颜色 | 文字颜色 | 标签颜色。 |
+| `label_style.underline` | `bool` | `false` | 标签下划线。 |
+| `label_style.strikethrough` | `bool` | `false` | 标签删除线。 |
+| `label_style.font_family` | 在 `FontManager` 注册的字体族 | 默认字体 | 标签字体。 |
+
+### 绑定
+
+| 属性 | 类型 | 说明 |
+| --- | --- | --- |
+| `e-model` | `bool` | 是否选中。 |
+
+### 样式字段
+
+组件 Rust `Style` 的每个字段都是一个属性，名称就是字段路径。它覆盖在 `size`、`variant` 和 `color` 生成的预设之上，也接受冒号表达式。`corner_radius` 或边距写整体时设置所有边，写 `.nw`、`.left` 这样的部分时只覆盖那一边。`focus_ring` 交给主题。
+
+| 字段 | 类型 |
+| --- | --- |
+| `box_size` | 长度（`f32`） |
+| `corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |
+| `checked_bg` | `$theme` 颜色 |
+| `border_color` | `$theme` 颜色 |
+| `check_color` | `$theme` 颜色 |
+| `gap` | 长度（`f32`） |
+
+

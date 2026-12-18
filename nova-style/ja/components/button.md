@@ -76,10 +76,69 @@ let quiet = button::Style::new_ghost_sm(theme);
 > [!TIP]
 > `Style` が決めるのは見た目だけです。状態とスクリーンリーダーが読み上げる名前は `Options` に入れるので、読み込み中・無効・通常のどれでも同じ `Style` を使えます。
 
-## Options
+## API
+
+```rust
+pub fn render(ui: &mut Ui, text: &str, style: Style, options: Options<'_>) -> egui::Response
+
+pub fn match_button_palette(
+    theme: &Theme,
+    color: Option<Color>,
+    variant: ButtonVariant,
+) -> ButtonPalette
+```
+
+| 関数 | 説明 |
+| --- | --- |
+| `render` | ボタンを描く。 |
+| `match_button_palette` | バリアントとカラースケールに対応する色。 |
+
+``render`` の引数：
+
+| 引数 | 型 | 説明 |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | 描画先の `Ui`。 |
+| `text` | `&str` | ボタンの文字。アイコンだけのボタンでは空にする。 |
+| `style` | `Style` | 見た目。プリセットから始める。 |
+| `options` | `Options<'_>` | 見た目以外の動作。既定値は `Default::default()`。 |
+
+最小の例：
+
+```rust
+pub fn button(ui: &mut Ui, theme: &Theme) {
+    let style = button::Style::new_solid_md(theme);
+    if button::render(ui, "Save", style, button::Options::default()).clicked() {
+        // Save.
+    }
+}
+```
+
+## Style
+
+プリセット：`new` `new_solid_xs` `new_solid_sm` `new_solid_md` `new_solid_lg` `new_surface_xs` `new_surface_sm` `new_surface_md` `new_surface_lg` `new_outline_xs` `new_outline_sm` `new_outline_md` `new_outline_lg` `new_ghost_xs` `new_ghost_sm` `new_ghost_md` `new_ghost_lg`。フィールドはすべて公開されているので、渡す前にプリセットを変更できる。 多くは `new_solid_xs_color` のような `_color` 付きの版もあり、テーマのカラースケールで色を付ける。
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `state` | `ButtonState` | `None`、`Disable`、`Loading` のいずれか |
-| `spinner_side` | `Side` | `Start`（既定）または `End`：読み込みスピナーが置き換えるアイコンの側 |
-| `aria_label` | `Option<&str>` | スクリーンリーダーが読み上げる名前。既定はボタンの文字 |
+| `focus_ring` | `FocusRing` | キーボードフォーカス中に描くリング。 |
+| `padding_x` | `f32` | 内容の左右の余白。 |
+| `height` | `f32` | 高さ。 |
+| `corner_radius` | `CornerRadius` | 角丸。 |
+| `text_size` | `f32` | 文字サイズ。 |
+| `font_weight` | `FontWeight` | 文字の太さ。 |
+| `icon_size` | `f32` | アイコンのサイズ。 |
+| `palette` | `ButtonPalette` | 状態ごとの背景、文字、枠線の色。 |
+| `icon_left` | `ButtonIcon` | 文字の前のアイコン。 |
+| `icon_right` | `ButtonIcon` | 文字の後のアイコン。 |
+| `gap` | `f32` | アイコンと文字の間隔。 |
+| `width` | `Option<f32>` | 固定幅。`None` なら内容に合わせる。 |
+| `content_align` | `egui::Align` | ボタンが内容より広いときのアイコンと文字の位置。 |
+
+## Options
+
+| フィールド | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `state` | `ButtonState` | `ButtonState::None` | `Disable` または `Loading`。`None` ならクリックできる。 |
+| `spinner_side` | `Side` | `Side::Start` | 読み込みスピナーが置き換えるアイコンの側。 |
+| `aria_label` | `Option<&'a str>` | `None` | 文字の代わりにスクリーンリーダーが読む名前。アイコンだけのときは必須。 |
+
+

@@ -38,3 +38,27 @@
 `variant` 为 `text`（默认）、`subtle`（更安静，悬停时才显示下划线），或按钮的 `solid`、`surface`、`outline`、`ghost`，按钮样式还接受 `size`；`color` 接受主题色阶，例如 `$theme.colors.green`，对所有 `variant` 都有效。
 
 `:icon_right` 在文字后加一个图标，`aria_label` 为读屏器命名，没有文字时必填。无论是否打开链接，`@click` 都会运行。
+
+## 属性
+
+除了下面这些，元素还接受 `id`、`visible` 以及指令 `e-if`、`e-else-if`、`e-else` 和 `e-for`，见[语法](syntax.md)。除非另有标注，每个属性也接受冒号表达式，例如 `:size`。
+
+### 基本属性
+
+| 属性 | 取值 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `href` | 文字，可插值 | 必填 | 打开的 URL。 |
+| `open` | `same_tab`、`new_tab`、`none` | `same_tab` | 在哪里打开；`none` 不打开，交给 `@click` 处理。 |
+| `variant` | `text`、`subtle`、`solid`、`surface`、`outline`、`ghost` | `text` | 外观；后四种画成按钮。 |
+| `size` | `xs`、`sm`、`md`、`lg` | `md` | 按钮样式链接的尺寸。 |
+| `color` | 色阶，例如 `$theme.colors.green` | `primary` | 上色。 |
+| `icon_right` | 用 `.bind` 绑定的图标，或 `cond ? a : b` | 无 | 文字后的图标。 |
+| `aria_label` | 文字，可插值 | 链接文字 | 屏幕阅读器读出的名称；没有文字时必须设置。 |
+
+### 事件
+
+| 事件 | 触发时机 |
+| --- | --- |
+| `@click` | 被点击，无论是否打开 URL。 |
+
+

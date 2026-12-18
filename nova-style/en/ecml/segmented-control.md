@@ -32,45 +32,77 @@ A choice may show an icon. `:icon` takes an icon registered with `.bind`, such a
 
 `color` takes the indicator's color scale, such as `$theme.colors.red` (default: primary). `animation` sets how the indicator slides to a new choice: `smooth`, `snappy` (the default), `bouncy`, or `none` to move it at once. Both also work with a colon. The choices sit on a track, styled by the `track_*` fields below.
 
-## Style fields
+## Attributes
 
-Each field of the component's Rust `Style` is an attribute named by its field path, applied over the preset that `color` builds. A `Stroke` is `.width` and `.color`; a `corner_radius` or margin is the whole value or one part, such as `.nw` or `.left`, and a part wins over the whole. Colors are `$theme` colors, lengths `f32`, radii `u8`, margins `i8`, and a font weight is a name as on `<text>`, such as `medium` or `bold`.
+Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-if`, `e-else` and `e-for`; see [Syntax](syntax.md). Each attribute also takes a colon expression, such as `:size`, unless marked otherwise.
 
-Every field also takes a colon expression. `focus_ring` is left to the theme. This tag takes:
+### Properties
 
-```text
-selected.padding_x
-selected.height
-selected.corner_radius (.nw, .ne, .sw, .se)
-selected.text_size
-selected.font_weight
-selected.icon_size
-selected.gap
-selected.content_align
-selected.palette.normal_bg
-selected.palette.hover_bg
-selected.palette.active_bg
-selected.palette.text_color
-selected.palette.stroke.width
-selected.palette.stroke.color
-unselected.padding_x
-unselected.height
-unselected.corner_radius (.nw, .ne, .sw, .se)
-unselected.text_size
-unselected.font_weight
-unselected.icon_size
-unselected.gap
-unselected.content_align
-unselected.palette.normal_bg
-unselected.palette.hover_bg
-unselected.palette.active_bg
-unselected.palette.text_color
-unselected.palette.stroke.width
-unselected.palette.stroke.color
-track_fill
-track_stroke.width
-track_stroke.color
-track_corner_radius (.nw, .ne, .sw, .se)
-track_padding
-gap
-```
+| Attribute | Values | Default | Description |
+| --- | --- | --- | --- |
+| `color` | color scale, such as `$theme.colors.red` | `primary` | Color of the indicator. |
+| `animation` | `smooth`, `snappy`, `bouncy`, `none` | `snappy` | How the indicator slides to a new choice. |
+| `disabled` | `bool` | `false` | Ignores input and draws dimmed. |
+
+### Binding
+
+| Attribute | Type | Description |
+| --- | --- | --- |
+| `e-model` | `String` | The picked choice's `value`. |
+
+### Style fields
+
+Each field of the component's Rust `Style` is an attribute named by its path. It applies over the preset that `size`, `variant` and `color` build, and also takes a colon expression. A `corner_radius` or margin sets every side, and a part such as `.nw` or `.left` overrides one. `focus_ring` is left to the theme.
+
+| Field | Type |
+| --- | --- |
+| `selected.padding_x` | length (`f32`) |
+| `selected.height` | length (`f32`) |
+| `selected.corner_radius` (`.nw` `.ne` `.sw` `.se`) | radius (`u8`, 0 to 255) |
+| `selected.text_size` | length (`f32`) |
+| `selected.font_weight` | font weight, such as `medium` |
+| `selected.icon_size` | length (`f32`) |
+| `selected.gap` | length (`f32`) |
+| `selected.content_align` | `min`, `center` or `max` |
+| `selected.palette.normal_bg` | `$theme` color |
+| `selected.palette.hover_bg` | `$theme` color |
+| `selected.palette.active_bg` | `$theme` color |
+| `selected.palette.text_color` | `$theme` color |
+| `selected.palette.stroke.width` | length (`f32`) |
+| `selected.palette.stroke.color` | `$theme` color |
+| `unselected.padding_x` | length (`f32`) |
+| `unselected.height` | length (`f32`) |
+| `unselected.corner_radius` (`.nw` `.ne` `.sw` `.se`) | radius (`u8`, 0 to 255) |
+| `unselected.text_size` | length (`f32`) |
+| `unselected.font_weight` | font weight, such as `medium` |
+| `unselected.icon_size` | length (`f32`) |
+| `unselected.gap` | length (`f32`) |
+| `unselected.content_align` | `min`, `center` or `max` |
+| `unselected.palette.normal_bg` | `$theme` color |
+| `unselected.palette.hover_bg` | `$theme` color |
+| `unselected.palette.active_bg` | `$theme` color |
+| `unselected.palette.text_color` | `$theme` color |
+| `unselected.palette.stroke.width` | length (`f32`) |
+| `unselected.palette.stroke.color` | `$theme` color |
+| `track_fill` | `$theme` color |
+| `track_stroke.width` | length (`f32`) |
+| `track_stroke.color` | `$theme` color |
+| `track_corner_radius` (`.nw` `.ne` `.sw` `.se`) | radius (`u8`, 0 to 255) |
+| `track_padding` | length (`f32`) |
+| `gap` | length (`f32`) |
+
+
+
+## Attributes of `<choice>`
+
+Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-if`, `e-else` and `e-for`; see [Syntax](syntax.md). Each attribute also takes a colon expression, such as `:size`, unless marked otherwise.
+
+### Properties
+
+| Attribute | Values | Default | Description |
+| --- | --- | --- | --- |
+| `value` | text | required | What the model takes when it is picked; unique in its group. |
+| `icon` | icon bound with `.bind`, or `cond ? a : b` | none | Icon before the text; not in a `select`. |
+| `aria_label` | text, interpolated | none | Screen reader name of a choice that shows only an icon. |
+
+

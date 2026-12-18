@@ -15,3 +15,52 @@ pub fn preview(ui: &mut egui::Ui, theme: &Theme) {
     });
 }
 ```
+
+## API
+
+```rust
+pub fn render(
+    ui: &mut Ui,
+    icon: egui::ImageSource,
+    style: Style,
+    options: Options<'_>,
+) -> Response
+```
+
+``render`` 的参数：
+
+| 参数 | 类型 | 说明 |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | 绘制所在的 `Ui`。 |
+| `icon` | `egui::ImageSource` | 图像，例如 `lucide::HEART`。 |
+| `style` | `Style` | 外观；从预设开始。 |
+| `options` | `Options<'_>` | 外观以外的行为；用 `Default::default()` 取默认值。 |
+
+最小示例：
+
+```rust
+pub fn icon(ui: &mut Ui, theme: &Theme) {
+    let options = icon::Options::default().aria_label("Favorite");
+    icon::render(ui, lucide::HEART, icon::Style::new(theme), options);
+}
+```
+
+## Style
+
+预设：`new`。所有字段都是公开的，传入前可以修改预设。
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `focus_ring` | `FocusRing` | 获得键盘焦点时画的焦点环。 |
+| `box_size` | `f32` | 占用的空间。 |
+| `icon_size` | `f32` | 绘制的图像大小。 |
+| `color` | `egui::Color32` | 图像的着色。 |
+
+## Options
+
+| 字段 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `aria_label` | `Option<&'a str>` | `None` | 屏幕阅读器读出的名称；不设置时图标被当作装饰跳过。 |
+| `sense` | `egui::Sense` | `Sense::hover()` | 响应哪些输入，例如点击。 |
+
+

@@ -47,4 +47,55 @@ pub fn horizontal(ui: &mut egui::Ui, theme: &Theme) {
 }
 ```
 
+## API
+
+```rust
+pub fn render(
+    ui: &mut Ui,
+    label: &str,
+    input_content: impl FnOnce(&mut Ui) -> Response,
+    style: Style,
+) -> InnerResponse<Response>
+```
+
+Parameters of `render`:
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | The `Ui` to draw in. |
+| `label` | `&str` | The label; it names the control for screen readers. |
+| `input_content` | `impl FnOnce(&mut Ui) -> Response` | Draws the control and returns its `Response`. |
+| `style` | `Style` | How it looks; start from a preset. |
+
+A minimal example:
+
+```rust
+pub fn field(ui: &mut Ui, theme: &Theme, name: &mut String) {
+    field::render(
+        ui,
+        "Name",
+        |ui| {
+            text_edit::render(
+                ui,
+                name,
+                text_edit::Style::new_outline_md(theme),
+                Default::default(),
+            )
+        },
+        field::Style::new(theme),
+    );
+}
+```
+
+## Style
+
+Presets: `new`. Every field is public, so a preset can be changed before it is passed in.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `direction` | `FieldDirection` | Label on the left or above. |
+| `label_width` | `f32` | Width of a label on the left. |
+| `label_style` | `text::Style` | Style of the label text. |
+| `frame` | `Frame` | Fill, border, margins and shadow. |
+
 > `with_state` in these examples is the gallery's helper: it keeps a value between frames, as your app would keep it in its own state.

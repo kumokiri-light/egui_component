@@ -57,3 +57,63 @@ pub fn icon(ui: &mut egui::Ui, theme: &Theme) {
     );
 }
 ```
+
+## API
+
+```rust
+pub fn render(
+    ui: &mut Ui,
+    id: egui::Id,
+    button_render: impl FnOnce(&mut Ui) -> Response,
+    menu_render: impl FnOnce(&mut Ui),
+    style: Style,
+    options: Options,
+)
+```
+
+``render`` 的参数：
+
+| 参数 | 类型 | 说明 |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | 绘制所在的 `Ui`。 |
+| `id` | `egui::Id` | 保存菜单是否打开。 |
+| `button_render` | `impl FnOnce(&mut Ui) -> Response` | 绘制打开菜单的按钮。 |
+| `menu_render` | `impl FnOnce(&mut Ui)` | 绘制菜单内容。 |
+| `style` | `Style` | 外观；从预设开始。 |
+| `options` | `Options` | 外观以外的行为；用 `Default::default()` 取默认值。 |
+
+最小示例：
+
+```rust
+pub fn menu_button(ui: &mut Ui, theme: &Theme) {
+    menu_button::render(
+        ui,
+        ui.scope_id().with("actions"),
+        |ui| {
+            button::render(
+                ui,
+                "Actions",
+                button::Style::new_outline_md(theme),
+                Default::default(),
+            )
+        },
+        |ui| {
+            ui.label("Menu items");
+        },
+        menu_button::Style::new(theme),
+        menu_button::Options::default(),
+    );
+}
+```
+
+## Style
+
+预设：`new`。所有字段都是公开的，传入前可以修改预设。
+
+## Options
+
+| 字段 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `close_behavior` | `egui::PopupCloseBehavior` | `PopupCloseBehavior::CloseOnClick` | 弹出层何时关闭。 |
+
+

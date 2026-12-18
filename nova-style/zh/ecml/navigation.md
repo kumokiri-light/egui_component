@@ -33,18 +33,51 @@
 
 `<nav_item>` 遵循和 [select 的选项](select.md)相同的规则：`value` 或 `:value`，文字是标签，可以写 `e-for` 和 `e-if`，也可以用 `<template>` 分组；导航项必须有文字。分组标题不是导航项：像示例那样，标题写成 `<text>`，每组写一个 `navigation`，几组共用同一个 model。
 
-## 样式字段
+## 属性
 
-组件 Rust `Style` 的每个字段都是一个属性，属性名就是字段路径。颜色是 `$theme` 颜色，长度为 `f32`，`radius` 为 `u8`。导航项的文字在 `text.` 下接受 `<text>` 的属性：`text.size`、`text.font_weight`、`text.color` 和 `text.font_family`。
+除了下面这些，元素还接受 `id`、`visible` 以及指令 `e-if`、`e-else-if`、`e-else` 和 `e-for`，见[语法](syntax.md)。除非另有标注，每个属性也接受冒号表达式，例如 `:size`。
 
-每个字段也都可以加冒号写表达式。`focus_ring` 交给主题设置。这个标签接受：
+### 基本属性
 
-```text
-height
-padding
-radius
-selected_background
-hover_background
-selected_hover_background
-selected_color
-```
+| 属性 | 取值 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `aria_label` | 文字，可插值 | 必填 | 导航地标的名称。 |
+| `current_kind` | `page`、`location`、`step` | `page` | 屏幕阅读器如何读出当前项。 |
+| `text.size` | 字号，同 `text` | `md` | 导航项的文字大小。 |
+| `text.font_weight` | `thin` 到 `black` | 随字号 | 导航项文字的字重。 |
+| `text.color` | `$theme` 颜色 | 文字颜色 | 导航项文字的颜色。 |
+| `text.font_family` | 在 `FontManager` 注册的字体族 | 默认字体 | 导航项的字体。 |
+
+### 绑定
+
+| 属性 | 类型 | 说明 |
+| --- | --- | --- |
+| `e-model` | `String` | 当前项的 `value`；点击某项时写入它的值。 |
+
+### 样式字段
+
+组件 Rust `Style` 的每个字段都是一个属性，名称就是字段路径。它覆盖在 `size`、`variant` 和 `color` 生成的预设之上，也接受冒号表达式。`corner_radius` 或边距写整体时设置所有边，写 `.nw`、`.left` 这样的部分时只覆盖那一边。`focus_ring` 交给主题。
+
+| 字段 | 类型 |
+| --- | --- |
+| `height` | 长度（`f32`） |
+| `padding` | 长度（`f32`） |
+| `radius` | 圆角（`u8`，0 到 255） |
+| `selected_background` | `$theme` 颜色 |
+| `hover_background` | `$theme` 颜色 |
+| `selected_hover_background` | `$theme` 颜色 |
+| `selected_color` | `$theme` 颜色 |
+
+
+
+## `<nav_item>` 的属性
+
+除了下面这些，元素还接受 `id`、`visible` 以及指令 `e-if`、`e-else-if`、`e-else` 和 `e-for`，见[语法](syntax.md)。除非另有标注，每个属性也接受冒号表达式，例如 `:size`。
+
+### 基本属性
+
+| 属性 | 取值 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `value` | 文字 | 必填 | 点击时 model 取的值。 |
+
+

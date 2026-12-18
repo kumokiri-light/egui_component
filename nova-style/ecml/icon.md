@@ -25,3 +25,19 @@ A Lucide icon or any image, sized and colored by the theme.
 `icon` draws an image with the Rust icon component. `:icon` is required and takes an icon registered with `.bind`, or `cond ? a : b`. `box_size` is the space it takes and `icon_size` the drawn image, both `f32` (default: the theme's `md` text `size`); `color` takes a theme `color` such as `$theme.colors.fg.subtle`. An icon is decorative and skipped by screen readers unless `aria_label` names it.
 
 To give it a background, wrap it in a frame.
+
+## Attributes
+
+Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-if`, `e-else` and `e-for`; see [Syntax](syntax.md). Each attribute also takes a colon expression, such as `:size`, unless marked otherwise.
+
+### Properties
+
+| Attribute | Values | Default | Description |
+| --- | --- | --- | --- |
+| `icon` | icon bound with `.bind`, or `cond ? a : b` | required | The image. |
+| `box_size` | length (`f32`) | the theme's `md` text size | Space it takes. |
+| `icon_size` | length (`f32`) | the theme's `md` text size | Size of the drawn image. |
+| `color` | `$theme` color | the text color | Tint of the image. |
+| `aria_label` | text, interpolated | none | Screen reader name; without it the icon is skipped as decoration. |
+
+

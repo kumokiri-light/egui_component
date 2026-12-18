@@ -19,16 +19,35 @@
 
 `switch` 不绘制文字，请用 `aria_label` 为读屏器命名，它支持插值。
 
-## 样式字段
+## 属性
 
-组件 Rust `Style` 的每个字段都是一个属性，属性名就是字段路径，在 `size`、`variant` 和 `color` 构造的预设之上生效。`Stroke` 写成 `.width` 和 `.color`；`corner_radius` 和边距可以写整体，也可以写单个部分（如 `.nw`、`.left`），单个部分优先于整体。
+除了下面这些，元素还接受 `id`、`visible` 以及指令 `e-if`、`e-else-if`、`e-else` 和 `e-for`，见[语法](syntax.md)。除非另有标注，每个属性也接受冒号表达式，例如 `:size`。
 
-颜色是 `$theme` 颜色，长度为 `f32`，圆角为 `u8`，边距为 `i8`。每个字段也都可以加冒号写表达式。`focus_ring` 交给主题设置。这个标签接受：
+### 基本属性
 
-```text
-height
-width
-on_bg
-off_bg
-knob_color
-```
+| 属性 | 取值 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `size` | `sm`、`md`、`lg` | `md` | 尺寸预设。 |
+| `color` | 色阶，例如 `$theme.colors.green` | `primary` | 打开时轨道的颜色。 |
+| `disabled` | `bool` | `false` | 不响应输入，并画成变暗的样子。 |
+| `aria_label` | 文字，可插值 | 无 | 屏幕阅读器读出的名称；switch 不画文字，请设置它。 |
+
+### 绑定
+
+| 属性 | 类型 | 说明 |
+| --- | --- | --- |
+| `e-model` | `bool` | 是否打开。 |
+
+### 样式字段
+
+组件 Rust `Style` 的每个字段都是一个属性，名称就是字段路径。它覆盖在 `size`、`variant` 和 `color` 生成的预设之上，也接受冒号表达式。`corner_radius` 或边距写整体时设置所有边，写 `.nw`、`.left` 这样的部分时只覆盖那一边。`focus_ring` 交给主题。
+
+| 字段 | 类型 |
+| --- | --- |
+| `height` | 长度（`f32`） |
+| `width` | 长度（`f32`） |
+| `on_bg` | `$theme` 颜色 |
+| `off_bg` | `$theme` 颜色 |
+| `knob_color` | `$theme` 颜色 |
+
+

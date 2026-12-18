@@ -57,4 +57,42 @@ pub fn sizes(ui: &mut egui::Ui, theme: &Theme) {
 }
 ```
 
+## API
+
+```rust
+pub fn render<R>(
+    ui: &mut Ui,
+    renderer: impl FnOnce(&mut Ui) -> R,
+    style: Style,
+) -> egui::InnerResponse<R>
+```
+
+Parameters of `render`:
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | The `Ui` to draw in. |
+| `renderer` | `impl FnOnce(&mut Ui) -> R` | Draws the card's content. |
+| `style` | `Style` | How it looks; start from a preset. |
+
+A minimal example:
+
+```rust
+pub fn card(ui: &mut Ui, theme: &Theme) {
+    card::render(
+        ui,
+        |ui| ui.label("Inside a card"),
+        card::Style::new(theme, CardSize::Md),
+    );
+}
+```
+
+## Style
+
+Presets: `new` `new_sm` `new_md` `new_lg`. Every field is public, so a preset can be changed before it is passed in.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `frame` | `egui::Frame` | The card's frame: padding, fill, border and rounding. |
+
 > `with_state` in these examples is the gallery's helper: it keeps a value between frames, as your app would keep it in its own state.

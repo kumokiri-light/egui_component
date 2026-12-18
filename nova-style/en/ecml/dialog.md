@@ -28,17 +28,40 @@ title draws the standard header and names the dialog for screen readers; `close_
 
 `@click="$close"` (or any handler attribute) closes the dialog it is drawn in, and `$close` can be passed to a `fn()` prop. `width` and `height` set its `size` (`none` fits the content), `close_on_escape` and `close_on_backdrop` (default `true`) turn those off, and `backdrop_color` and frame.* (frame's attributes) style it. It takes no space where it is written.
 
-## Style fields
+## Attributes
 
-Each field of the component's Rust `Style` is an attribute named by its field path, applied over the preset that `size`, `variant` and `color` build. A `Stroke` is `.width` and `.color`; a `corner_radius` or margin is the whole value or one part, such as `.nw` or `.left`, and a part wins over the whole. Colors are `$theme` colors, lengths `f32`, radii `u8` and margins `i8`.
+Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-if`, `e-else` and `e-for`; see [Syntax](syntax.md). Each attribute also takes a colon expression, such as `:size`, unless marked otherwise.
 
-Every field also takes a colon expression. `focus_ring` is left to the theme. This tag takes:
+### Properties
 
-```text
-frame.inner_margin (.left, .right, .top, .bottom)
-frame.outer_margin (.left, .right, .top, .bottom)
-frame.fill
-frame.stroke.width
-frame.stroke.color
-frame.corner_radius (.nw, .ne, .sw, .se)
-```
+| Attribute | Values | Default | Description |
+| --- | --- | --- | --- |
+| `title` | text, interpolated | none | Draws the standard header and names it for screen readers. |
+| `aria_label` | text, interpolated | none | Screen reader name when `<template #header>` replaces the title. |
+| `close_aria_label` | text | `Close` | Screen reader name of the close button. |
+| `close_on_escape` | `bool` | `true` | Escape closes it. |
+| `close_on_backdrop` | `bool` | `true` | A click on the backdrop closes it. |
+| `backdrop_color` | `$theme` color | dim black | Color laid over the page behind it. |
+| `width` | length (`f32`), or `none` | `400.0` | Width; `none` fits the content. |
+| `height` | length (`f32`), or `none` | fits the content | Height. |
+
+### Binding
+
+| Attribute | Type | Description |
+| --- | --- | --- |
+| `e-model` | `bool` | Whether it is open; every close request writes `false`. |
+
+### Style fields
+
+Each field of the component's Rust `Style` is an attribute named by its path. It applies over the preset that `size`, `variant` and `color` build, and also takes a colon expression. A `corner_radius` or margin sets every side, and a part such as `.nw` or `.left` overrides one. `focus_ring` is left to the theme.
+
+| Field | Type |
+| --- | --- |
+| `frame.inner_margin` (`.left` `.right` `.top` `.bottom`) | margin (`i8`, -128 to 127) |
+| `frame.outer_margin` (`.left` `.right` `.top` `.bottom`) | margin (`i8`, -128 to 127) |
+| `frame.fill` | `$theme` color |
+| `frame.stroke.width` | length (`f32`) |
+| `frame.stroke.color` | `$theme` color |
+| `frame.corner_radius` (`.nw` `.ne` `.sw` `.se`) | radius (`u8`, 0 to 255) |
+
+

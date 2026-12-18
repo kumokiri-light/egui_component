@@ -32,39 +32,76 @@
 
 `size`、`color`、`width` 和 `popup_max_height` 设置样式，`disabled` 和 `is_invalid` 设置状态，`aria_label` 为它提供读屏器读出的名称。常量 `value` 重复会在加载时报错；循环产生的重复在绘制时报告，只保留第一个。
 
-## 样式字段
+## 属性
 
-组件 Rust `Style` 的每个字段都是一个属性，属性名就是字段路径，在 `size`、`variant` 和 `color` 构造的预设之上生效。`Stroke` 写成 `.width` 和 `.color`；`corner_radius` 和边距可以写整体，也可以写单个部分（如 `.nw`、`.left`），单个部分优先于整体。
+除了下面这些，元素还接受 `id`、`visible` 以及指令 `e-if`、`e-else-if`、`e-else` 和 `e-for`，见[语法](syntax.md)。除非另有标注，每个属性也接受冒号表达式，例如 `:size`。
 
-颜色是 `$theme` 颜色，长度为 `f32`，圆角为 `u8`，边距为 `i8`。每个字段也都可以加冒号写表达式。`focus_ring` 交给主题设置。这个标签接受：
+### 基本属性
 
-```text
-height
-padding_x
-corner_radius (.nw, .ne, .sw, .se)
-text_size
-icon_size
-gap
-palette.normal_bg
-palette.hover_bg
-palette.focus_bg
-palette.text_color
-palette.placeholder_color
-palette.border_stroke.width
-palette.border_stroke.color
-palette.hover_stroke.width
-palette.hover_stroke.color
-palette.focus_stroke.width
-palette.focus_stroke.color
-palette.invalid_stroke.width
-palette.invalid_stroke.color
-arrow_icon_size
-arrow_icon_color
-popup_gap
-popup_frame.inner_margin (.left, .right, .top, .bottom)
-popup_frame.outer_margin (.left, .right, .top, .bottom)
-popup_frame.fill
-popup_frame.stroke.width
-popup_frame.stroke.color
-popup_frame.corner_radius (.nw, .ne, .sw, .se)
-```
+| 属性 | 取值 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `size` | `xs`、`sm`、`md`、`lg` | `md` | 尺寸预设。 |
+| `color` | 色阶，例如 `$theme.colors.green` | `primary` | 上色。 |
+| `width` | 长度（`f32`） | 按内容决定 | 固定宽度。 |
+| `popup_max_height` | 长度（`f32`） | `200.0` | 超过这个高度时弹出层滚动。 |
+| `placeholder` | 文字，可插值 | 无 | 没有内容时显示。 |
+| `disabled` | `bool` | `false` | 不响应输入，并画成变暗的样子。 |
+| `is_invalid` | `bool` | `false` | 画出无效边框，并告诉屏幕阅读器值无效。 |
+| `aria_label` | 文字，可插值 | 无 | 屏幕阅读器读出的名称；不会画出来。 |
+
+### 绑定
+
+| 属性 | 类型 | 说明 |
+| --- | --- | --- |
+| `e-model` | `String` 或 `Option<String>` | 选中项的 `value`。 |
+
+### 样式字段
+
+组件 Rust `Style` 的每个字段都是一个属性，名称就是字段路径。它覆盖在 `size`、`variant` 和 `color` 生成的预设之上，也接受冒号表达式。`corner_radius` 或边距写整体时设置所有边，写 `.nw`、`.left` 这样的部分时只覆盖那一边。`focus_ring` 交给主题。
+
+| 字段 | 类型 |
+| --- | --- |
+| `height` | 长度（`f32`） |
+| `padding_x` | 长度（`f32`） |
+| `corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |
+| `text_size` | 长度（`f32`） |
+| `icon_size` | 长度（`f32`） |
+| `gap` | 长度（`f32`） |
+| `palette.normal_bg` | `$theme` 颜色 |
+| `palette.hover_bg` | `$theme` 颜色 |
+| `palette.focus_bg` | `$theme` 颜色 |
+| `palette.text_color` | `$theme` 颜色 |
+| `palette.placeholder_color` | `$theme` 颜色 |
+| `palette.border_stroke.width` | 长度（`f32`） |
+| `palette.border_stroke.color` | `$theme` 颜色 |
+| `palette.hover_stroke.width` | 长度（`f32`） |
+| `palette.hover_stroke.color` | `$theme` 颜色 |
+| `palette.focus_stroke.width` | 长度（`f32`） |
+| `palette.focus_stroke.color` | `$theme` 颜色 |
+| `palette.invalid_stroke.width` | 长度（`f32`） |
+| `palette.invalid_stroke.color` | `$theme` 颜色 |
+| `arrow_icon_size` | 长度（`f32`） |
+| `arrow_icon_color` | `$theme` 颜色 |
+| `popup_gap` | 长度（`f32`） |
+| `popup_frame.inner_margin` (`.left` `.right` `.top` `.bottom`) | 边距（`i8`，-128 到 127） |
+| `popup_frame.outer_margin` (`.left` `.right` `.top` `.bottom`) | 边距（`i8`，-128 到 127） |
+| `popup_frame.fill` | `$theme` 颜色 |
+| `popup_frame.stroke.width` | 长度（`f32`） |
+| `popup_frame.stroke.color` | `$theme` 颜色 |
+| `popup_frame.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |
+
+
+
+## `<choice>` 的属性
+
+除了下面这些，元素还接受 `id`、`visible` 以及指令 `e-if`、`e-else-if`、`e-else` 和 `e-for`，见[语法](syntax.md)。除非另有标注，每个属性也接受冒号表达式，例如 `:size`。
+
+### 基本属性
+
+| 属性 | 取值 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `value` | 文字 | 必填 | 选中时 model 取的值；在同组内唯一。 |
+| `icon` | 用 `.bind` 绑定的图标，或 `cond ? a : b` | 无 | 文字前的图标；在 `select` 里不可用。 |
+| `aria_label` | 文字，可插值 | 无 | 只显示图标的选项给屏幕阅读器读出的名称。 |
+
+

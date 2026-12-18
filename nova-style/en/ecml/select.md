@@ -30,39 +30,76 @@ Picks one option from a list that opens below the control.
 
 The trigger shows the chosen label, or `placeholder` when the model matches no `choice` or is `None`. `size`, `color`, `width` and `popup_max_height` style it; `disabled` and `is_invalid` set its state, and `aria_label` names it for screen readers. Constant duplicate values are load errors; duplicates from loops are reported while drawing, and only the first is kept.
 
-## Style fields
+## Attributes
 
-Each field of the component's Rust `Style` is an attribute named by its field path, applied over the preset that `size`, `variant` and `color` build. A `Stroke` is `.width` and `.color`; a `corner_radius` or margin is the whole value or one part, such as `.nw` or `.left`, and a part wins over the whole. Colors are `$theme` colors, lengths `f32`, radii `u8` and margins `i8`.
+Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-if`, `e-else` and `e-for`; see [Syntax](syntax.md). Each attribute also takes a colon expression, such as `:size`, unless marked otherwise.
 
-Every field also takes a colon expression. `focus_ring` is left to the theme. This tag takes:
+### Properties
 
-```text
-height
-padding_x
-corner_radius (.nw, .ne, .sw, .se)
-text_size
-icon_size
-gap
-palette.normal_bg
-palette.hover_bg
-palette.focus_bg
-palette.text_color
-palette.placeholder_color
-palette.border_stroke.width
-palette.border_stroke.color
-palette.hover_stroke.width
-palette.hover_stroke.color
-palette.focus_stroke.width
-palette.focus_stroke.color
-palette.invalid_stroke.width
-palette.invalid_stroke.color
-arrow_icon_size
-arrow_icon_color
-popup_gap
-popup_frame.inner_margin (.left, .right, .top, .bottom)
-popup_frame.outer_margin (.left, .right, .top, .bottom)
-popup_frame.fill
-popup_frame.stroke.width
-popup_frame.stroke.color
-popup_frame.corner_radius (.nw, .ne, .sw, .se)
-```
+| Attribute | Values | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `xs`, `sm`, `md`, `lg` | `md` | Size preset. |
+| `color` | color scale, such as `$theme.colors.green` | `primary` | Colors it. |
+| `width` | length (`f32`) | fits the content | Fixed width. |
+| `popup_max_height` | length (`f32`) | `200.0` | The popup scrolls past this height. |
+| `placeholder` | text, interpolated | none | Shown while it holds nothing. |
+| `disabled` | `bool` | `false` | Ignores input and draws dimmed. |
+| `is_invalid` | `bool` | `false` | Draws the invalid border and tells screen readers the value is invalid. |
+| `aria_label` | text, interpolated | none | Screen reader name; never drawn. |
+
+### Binding
+
+| Attribute | Type | Description |
+| --- | --- | --- |
+| `e-model` | `String` or `Option<String>` | The picked choice's `value`. |
+
+### Style fields
+
+Each field of the component's Rust `Style` is an attribute named by its path. It applies over the preset that `size`, `variant` and `color` build, and also takes a colon expression. A `corner_radius` or margin sets every side, and a part such as `.nw` or `.left` overrides one. `focus_ring` is left to the theme.
+
+| Field | Type |
+| --- | --- |
+| `height` | length (`f32`) |
+| `padding_x` | length (`f32`) |
+| `corner_radius` (`.nw` `.ne` `.sw` `.se`) | radius (`u8`, 0 to 255) |
+| `text_size` | length (`f32`) |
+| `icon_size` | length (`f32`) |
+| `gap` | length (`f32`) |
+| `palette.normal_bg` | `$theme` color |
+| `palette.hover_bg` | `$theme` color |
+| `palette.focus_bg` | `$theme` color |
+| `palette.text_color` | `$theme` color |
+| `palette.placeholder_color` | `$theme` color |
+| `palette.border_stroke.width` | length (`f32`) |
+| `palette.border_stroke.color` | `$theme` color |
+| `palette.hover_stroke.width` | length (`f32`) |
+| `palette.hover_stroke.color` | `$theme` color |
+| `palette.focus_stroke.width` | length (`f32`) |
+| `palette.focus_stroke.color` | `$theme` color |
+| `palette.invalid_stroke.width` | length (`f32`) |
+| `palette.invalid_stroke.color` | `$theme` color |
+| `arrow_icon_size` | length (`f32`) |
+| `arrow_icon_color` | `$theme` color |
+| `popup_gap` | length (`f32`) |
+| `popup_frame.inner_margin` (`.left` `.right` `.top` `.bottom`) | margin (`i8`, -128 to 127) |
+| `popup_frame.outer_margin` (`.left` `.right` `.top` `.bottom`) | margin (`i8`, -128 to 127) |
+| `popup_frame.fill` | `$theme` color |
+| `popup_frame.stroke.width` | length (`f32`) |
+| `popup_frame.stroke.color` | `$theme` color |
+| `popup_frame.corner_radius` (`.nw` `.ne` `.sw` `.se`) | radius (`u8`, 0 to 255) |
+
+
+
+## Attributes of `<choice>`
+
+Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-if`, `e-else` and `e-for`; see [Syntax](syntax.md). Each attribute also takes a colon expression, such as `:size`, unless marked otherwise.
+
+### Properties
+
+| Attribute | Values | Default | Description |
+| --- | --- | --- | --- |
+| `value` | text | required | What the model takes when it is picked; unique in its group. |
+| `icon` | icon bound with `.bind`, or `cond ? a : b` | none | Icon before the text; not in a `select`. |
+| `aria_label` | text, interpolated | none | Screen reader name of a choice that shows only an icon. |
+
+

@@ -28,17 +28,27 @@ A surface that groups related content.
 
 Like a block element, a card in a vertical parent spans the available `width`, and in a row it fits its content. With an `id`, a card reports its response to `View::response` in Rust; its rect covers the whole card.
 
-## Style fields
+## Attributes
 
-Each field of the component's Rust `Style` is an attribute named by its field path, applied over the preset that `size`, `variant` and `color` build. A `Stroke` is `.width` and `.color`; a `corner_radius` or margin is the whole value or one part, such as `.nw` or `.left`, and a part wins over the whole. Colors are `$theme` colors, lengths `f32`, radii `u8` and margins `i8`.
+Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-if`, `e-else` and `e-for`; see [Syntax](syntax.md). Each attribute also takes a colon expression, such as `:size`, unless marked otherwise.
 
-Every field also takes a colon expression. `focus_ring` is left to the theme. This tag takes:
+### Properties
 
-```text
-frame.inner_margin (.left, .right, .top, .bottom)
-frame.outer_margin (.left, .right, .top, .bottom)
-frame.fill
-frame.stroke.width
-frame.stroke.color
-frame.corner_radius (.nw, .ne, .sw, .se)
-```
+| Attribute | Values | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `sm`, `md`, `lg` | `md` | Padding and rounding preset. |
+
+### Style fields
+
+Each field of the component's Rust `Style` is an attribute named by its path. It applies over the preset that `size`, `variant` and `color` build, and also takes a colon expression. A `corner_radius` or margin sets every side, and a part such as `.nw` or `.left` overrides one. `focus_ring` is left to the theme.
+
+| Field | Type |
+| --- | --- |
+| `frame.inner_margin` (`.left` `.right` `.top` `.bottom`) | margin (`i8`, -128 to 127) |
+| `frame.outer_margin` (`.left` `.right` `.top` `.bottom`) | margin (`i8`, -128 to 127) |
+| `frame.fill` | `$theme` color |
+| `frame.stroke.width` | length (`f32`) |
+| `frame.stroke.color` | `$theme` color |
+| `frame.corner_radius` (`.nw` `.ne` `.sw` `.se`) | radius (`u8`, 0 to 255) |
+
+

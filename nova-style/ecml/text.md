@@ -25,3 +25,29 @@ Double-brace interpolation displays any registered model or binding. Leading and
 Text is selectable by default; `selectable="false"` turns that off. All of these also work with a colon, such as `:size` or `:truncate`; see [Dynamic styling](dynamic-styling.md). `@click` and `@double_click` run a handler, following egui's `clicked()` and `double_clicked()`; the second click of a double click also fires `@click`, as in browsers, before `@double_click`.
 
 Text with an event is clickable and never selectable, so it rejects selectable. Tab can focus it so Space or Enter fires `@click`; a double click has no keyboard equivalent, so offer another way, such as a button.
+
+## Attributes
+
+Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-if`, `e-else` and `e-for`; see [Syntax](syntax.md). Each attribute also takes a colon expression, such as `:size`, unless marked otherwise.
+
+### Properties
+
+| Attribute | Values | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `xxs`, `xs`, `sm`, `md`, `lg`, `xl`, `heading` | `md` | Text size; `heading` is the large bold preset. |
+| `font_weight` | `thin` to `black`, such as `medium` | the size's | Weight of the text. |
+| `color` | `$theme` color | the text color | Text color. |
+| `underline` | `bool` | `false` | Line under the text. |
+| `strikethrough` | `bool` | `false` | Line through the text. |
+| `truncate` | `bool` | `false` | Keeps it on one line and ends it with an ellipsis. |
+| `font_family` | family registered with `FontManager` | the default | Font family. |
+| `selectable` | `bool` | `true` | Can be selected and copied; text with an event never is. |
+
+### Events
+
+| Event | Fires when |
+| --- | --- |
+| `@click` | It is clicked, or Space or Enter is pressed while it has focus. |
+| `@double_click` | It is double-clicked, after `@click` for the second click. |
+
+

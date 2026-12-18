@@ -18,3 +18,65 @@ pub fn preview(ui: &mut egui::Ui, theme: &Theme) {
     });
 }
 ```
+
+## API
+
+```rust
+pub fn set_position(ctx: &Context, position: ToastPosition)
+
+pub fn create(ctx: &Context, message: impl Into<String>, kind: ToastKind)
+
+pub fn custom(
+    ctx: &Context,
+    kind: ToastKind,
+    duration: Option<Duration>,
+    announcement: Option<&str>,
+    content: impl Fn(&mut Ui, &Theme) + Send + Sync + 'static,
+) -> u64
+
+pub fn dismiss(ctx: &Context, id: u64)
+
+pub fn info(ctx: &Context, message: impl Into<String>)
+
+pub fn success(ctx: &Context, message: impl Into<String>)
+
+pub fn warning(ctx: &Context, message: impl Into<String>)
+
+pub fn error(ctx: &Context, message: impl Into<String>)
+
+pub fn renderer(ui: &mut Ui, theme: &Theme)
+```
+
+| Function | Description |
+| --- | --- |
+| `set_position` | Where toasts show. |
+| `create` | Shows a message of a kind. |
+| `custom` | Shows any content; returns its id. |
+| `dismiss` | Closes a toast by its id. |
+| `info` | Shows an info message. |
+| `success` | Shows a success message. |
+| `warning` | Shows a warning. |
+| `error` | Shows an error. |
+| `renderer` | Draws the toasts; call it once per frame, after the rest of the UI. |
+
+A minimal example:
+
+```rust
+pub fn toast(ui: &mut Ui) {
+    if ui.button("Save").clicked() {
+        toast::success(ui.ctx(), "Changes saved");
+    }
+}
+```
+
+### `Toast`
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `id` | `u64` | Its id, for `dismiss`. |
+| `kind` | `ToastKind` | Info, success, warning or error. |
+| `message` | `String` | The message. |
+| `created_at` | `Instant` | When it was shown. |
+| `duration` | `Duration` | How long it stays. |
+
+

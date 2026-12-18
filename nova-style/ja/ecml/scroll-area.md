@@ -44,25 +44,40 @@
 
 たとえばボタンのハンドラから呼びます。スクロール位置は要素の `id` に従うので、`id` を付けるとテンプレートを変更しても位置が保たれます。
 
-## スタイルフィールド
+## 属性
 
-コンポーネントの Rust `Style` の各フィールドは、フィールドのパスを名前とする属性になり、`size`、`variant`、`color` が作るプリセットの上に適用されます。
+これらのほか、要素は `id`、`visible` とディレクティブ `e-if`、`e-else-if`、`e-else`、`e-for` を受け付ける。[構文](syntax.md)を参照。特に記載がなければ、どの属性も `:size` のようなコロン式を受け付ける。
 
-`Stroke` は `.width` と `.color`、`corner_radius` と余白は全体または一部（`.nw` や `.left` など）で書き、一部の指定が全体より優先されます。色は `$theme` の色、長さは `f32`、角丸は `u8`、余白は `i8` です。どのフィールドもコロンを付けて式を書けます。
+### 基本の属性
 
-`focus_ring` はテーマに任せます。このタグが受け付けるもの:
+| 属性 | 値 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `with_frame` | `true`、`false` | `false` | 周りにカードの枠を描く。 `:` 形式は使えない。 |
+| `scroll_axes` | `vertical`、`horizontal`、`both` | `vertical` | スクロールする方向。 `:` 形式は使えない。 |
+| `max_height` | 長さ（`f32`）、または `none` | 残りの高さ | この高さまで伸びる。 |
+| `min_height` | 長さ（`f32`）、または `none` | なし | 最小の高さ。 |
+| `auto_shrink` | `bool` | `true` | 内容が少ないときに両方向を縮める。 |
+| `auto_shrink.x` | `bool` | `true` | 内容が少ないときに幅を縮める。 |
+| `auto_shrink.y` | `bool` | `true` | 内容が少ないときに高さを縮める。 |
+| `stick_to_bottom` | `bool` | `false` | 内容が増えても、ユーザーが上にスクロールするまで一番下に留まる。 |
 
-```text
-outer_frame.inner_margin (.left, .right, .top, .bottom)
-outer_frame.outer_margin (.left, .right, .top, .bottom)
-outer_frame.fill
-outer_frame.stroke.width
-outer_frame.stroke.color
-outer_frame.corner_radius (.nw, .ne, .sw, .se)
-inner_frame.inner_margin (.left, .right, .top, .bottom)
-inner_frame.outer_margin (.left, .right, .top, .bottom)
-inner_frame.fill
-inner_frame.stroke.width
-inner_frame.stroke.color
-inner_frame.corner_radius (.nw, .ne, .sw, .se)
-```
+### スタイルフィールド
+
+コンポーネントの Rust `Style` の各フィールドは、そのパスを名前とする属性になる。`size`、`variant`、`color` が作るプリセットの上に適用され、コロン式も使える。`corner_radius` や余白は全体を指定すると全辺に、`.nw` や `.left` のような部分を指定するとその辺だけに効く。`focus_ring` はテーマに任せる。
+
+| フィールド | 型 |
+| --- | --- |
+| `outer_frame.inner_margin` (`.left` `.right` `.top` `.bottom`) | 余白（`i8`、-128〜127） |
+| `outer_frame.outer_margin` (`.left` `.right` `.top` `.bottom`) | 余白（`i8`、-128〜127） |
+| `outer_frame.fill` | `$theme` の色 |
+| `outer_frame.stroke.width` | 長さ（`f32`） |
+| `outer_frame.stroke.color` | `$theme` の色 |
+| `outer_frame.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
+| `inner_frame.inner_margin` (`.left` `.right` `.top` `.bottom`) | 余白（`i8`、-128〜127） |
+| `inner_frame.outer_margin` (`.left` `.right` `.top` `.bottom`) | 余白（`i8`、-128〜127） |
+| `inner_frame.fill` | `$theme` の色 |
+| `inner_frame.stroke.width` | 長さ（`f32`） |
+| `inner_frame.stroke.color` | `$theme` の色 |
+| `inner_frame.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
+
+

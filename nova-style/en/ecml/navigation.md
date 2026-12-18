@@ -33,18 +33,51 @@ Sidebar and outline links, with the current one marked.
 
 `<nav_item>` follows the same rules as [select's choices](select.md): `value` or `:value`, its text as the label, `e-for` and `e-if`, and `<template>` to group items; an item needs text. Section headings are not items: write a `<text>` heading and one `navigation` per section, all on the same model, as in the example.
 
-## Style fields
+## Attributes
 
-Each field of the component's Rust `Style` is an attribute named by its field path. Colors are `$theme` colors, lengths `f32` and `radius` a `u8`. The item text takes `<text>`'s attributes under `text.`: `text.size`, `text.font_weight`, `text.color` and `text.font_family`.
+Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-if`, `e-else` and `e-for`; see [Syntax](syntax.md). Each attribute also takes a colon expression, such as `:size`, unless marked otherwise.
 
-Every field also takes a colon expression. `focus_ring` is left to the theme. This tag takes:
+### Properties
 
-```text
-height
-padding
-radius
-selected_background
-hover_background
-selected_hover_background
-selected_color
-```
+| Attribute | Values | Default | Description |
+| --- | --- | --- | --- |
+| `aria_label` | text, interpolated | required | Name of the navigation landmark. |
+| `current_kind` | `page`, `location`, `step` | `page` | How screen readers announce the current item. |
+| `text.size` | text sizes, as on `text` | `md` | Text size of the items. |
+| `text.font_weight` | `thin` to `black` | the size's | Weight of the items' text. |
+| `text.color` | `$theme` color | the text color | Color of the items' text. |
+| `text.font_family` | family registered with `FontManager` | the default | Font of the items. |
+
+### Binding
+
+| Attribute | Type | Description |
+| --- | --- | --- |
+| `e-model` | `String` | The current item's `value`; clicking an item writes its value. |
+
+### Style fields
+
+Each field of the component's Rust `Style` is an attribute named by its path. It applies over the preset that `size`, `variant` and `color` build, and also takes a colon expression. A `corner_radius` or margin sets every side, and a part such as `.nw` or `.left` overrides one. `focus_ring` is left to the theme.
+
+| Field | Type |
+| --- | --- |
+| `height` | length (`f32`) |
+| `padding` | length (`f32`) |
+| `radius` | radius (`u8`, 0 to 255) |
+| `selected_background` | `$theme` color |
+| `hover_background` | `$theme` color |
+| `selected_hover_background` | `$theme` color |
+| `selected_color` | `$theme` color |
+
+
+
+## Attributes of `<nav_item>`
+
+Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-if`, `e-else` and `e-for`; see [Syntax](syntax.md). Each attribute also takes a colon expression, such as `:size`, unless marked otherwise.
+
+### Properties
+
+| Attribute | Values | Default | Description |
+| --- | --- | --- | --- |
+| `value` | text | required | What the model takes when the item is clicked. |
+
+

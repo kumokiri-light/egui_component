@@ -42,3 +42,49 @@ pub fn sizes(ui: &mut egui::Ui, theme: &Theme) {
     });
 }
 ```
+
+## API
+
+```rust
+pub fn render(
+    ui: &mut Ui,
+    icon: egui::ImageSource,
+    aria_label: &str,
+    style: Style,
+) -> egui::Response
+```
+
+``render`` 的参数：
+
+| 参数 | 类型 | 说明 |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | 绘制所在的 `Ui`。 |
+| `icon` | `egui::ImageSource` | 图标，例如 `lucide::TRASH`。 |
+| `aria_label` | `&str` | 屏幕阅读器读出的名称；按钮没有文字，所以必填。 |
+| `style` | `Style` | 外观；从预设开始。 |
+
+最小示例：
+
+```rust
+pub fn icon_button(ui: &mut Ui, theme: &Theme) {
+    let style = icon_button::Style::new_ghost_md(theme);
+    if icon_button::render(ui, lucide::TRASH, "Delete", style).clicked() {
+        // Delete.
+    }
+}
+```
+
+## Style
+
+预设：`new` `new_solid_xs` `new_solid_sm` `new_solid_md` `new_solid_lg` `new_surface_xs` `new_surface_sm` `new_surface_md` `new_surface_lg` `new_outline_xs` `new_outline_sm` `new_outline_md` `new_outline_lg` `new_ghost_xs` `new_ghost_sm` `new_ghost_md` `new_ghost_lg`。所有字段都是公开的，传入前可以修改预设。 多数预设还有带 `_color` 后缀的版本，例如 `new_solid_xs_color`，用主题里的色阶上色。
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `focus_ring` | `FocusRing` | 获得键盘焦点时画的焦点环。 |
+| `width` | `f32` | 宽度。 |
+| `height` | `f32` | 高度。 |
+| `icon_size` | `f32` | 图标大小。 |
+| `corner_radius` | `CornerRadius` | 圆角。 |
+| `palette` | `ButtonPalette` | 各状态下的背景、文字和边框颜色。 |
+
+

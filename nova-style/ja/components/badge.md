@@ -66,11 +66,66 @@ pub fn colors(ui: &mut egui::Ui, theme: &Theme) {
 > Badge のサイズは 1 つだけです。別のサイズが必要なときはフィールドを変えます。例：
 > `badge::Style::new_outline(theme).height(24.0).text_size(14.0)`。
 
-## Options
+## API
+
+```rust
+pub fn match_badge_palette(
+    theme: &Theme,
+    color: Option<Color>,
+    variant: BadgeVariant,
+) -> BadgePalette
+
+pub fn render(ui: &mut Ui, text: &str, style: Style, options: Options<'_>) -> egui::Response
+```
+
+| 関数 | 説明 |
+| --- | --- |
+| `match_badge_palette` | バリアントとカラースケールに対応する色。 |
+| `render` | badge を描く。 |
+
+``render`` の引数：
+
+| 引数 | 型 | 説明 |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | 描画先の `Ui`。 |
+| `text` | `&str` | badge の文字。 |
+| `style` | `Style` | 見た目。プリセットから始める。 |
+| `options` | `Options<'_>` | 見た目以外の動作。既定値は `Default::default()`。 |
+
+最小の例：
+
+```rust
+pub fn badge(ui: &mut Ui, theme: &Theme) {
+    let style = badge::Style::new_solid_color(theme, theme.colors.green);
+    badge::render(ui, "Active", style, badge::Options::default());
+}
+```
+
+## Style
+
+プリセット：`new` `new_solid` `new_surface` `new_outline`。フィールドはすべて公開されているので、渡す前にプリセットを変更できる。 多くは `new_solid_color` のような `_color` 付きの版もあり、テーマのカラースケールで色を付ける。
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `loading` | `bool` | スピナーを表示する |
-| `spinner_side` | `Side` | `Start`（既定）または `End`：スピナーが置き換えるアイコンの側 |
-| `sense` | `Sense` | 既定は `Sense::hover()`。`Sense::click()` でボタンになる |
-| `aria_label` | `Option<&str>` | スクリーンリーダーが読み上げる名前。既定は badge のテキスト |
+| `focus_ring` | `FocusRing` | キーボードフォーカス中に描くリング。 |
+| `height` | `f32` | 高さ。 |
+| `padding_x` | `f32` | 内容の左右の余白。 |
+| `text_size` | `f32` | 文字サイズ。 |
+| `font_weight` | `FontWeight` | 文字の太さ。 |
+| `icon_size` | `f32` | アイコンのサイズ。 |
+| `gap` | `f32` | アイコンと文字の間隔。 |
+| `corner_radius` | `CornerRadius` | 角丸。 |
+| `palette` | `BadgePalette` | 状態ごとの背景、文字、枠線の色。 |
+| `icon_left` | `ButtonIcon` | 文字の前のアイコン。 |
+| `icon_right` | `ButtonIcon` | 文字の後のアイコン。 |
+
+## Options
+
+| フィールド | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `loading` | `bool` | `false` | アイコンの代わりにスピナーを表示する。 |
+| `spinner_side` | `Side` | `Side::Start` | 読み込みスピナーが置き換えるアイコンの側。 |
+| `sense` | `Sense` | `Sense::hover()` | `Sense::click()` で Tab で移動できるボタンになる。 |
+| `aria_label` | `Option<&'a str>` | `None` | 文字の代わりにスクリーンリーダーが読む名前。アイコンだけのときは必須。 |
+
+

@@ -42,4 +42,48 @@ pub fn sizes(ui: &mut egui::Ui, theme: &Theme) {
 }
 ```
 
+## API
+
+```rust
+pub fn render(ui: &mut Ui, on: &mut bool, style: Style, options: Options<'_>) -> Response
+```
+
+Parameters of `render`:
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | The `Ui` to draw in. |
+| `on` | `&mut bool` | The value, flipped when clicked. |
+| `style` | `Style` | How it looks; start from a preset. |
+| `options` | `Options<'_>` | What it does besides its look; `Default::default()` for the defaults. |
+
+A minimal example:
+
+```rust
+pub fn switch(ui: &mut Ui, theme: &Theme, dark_mode: &mut bool) {
+    let options = switch::Options::default().aria_label("Dark mode");
+    switch::render(ui, dark_mode, switch::Style::new_md(theme), options);
+}
+```
+
+## Style
+
+Presets: `new` `new_sm` `new_md` `new_lg`. Every field is public, so a preset can be changed before it is passed in. Most also come with a `_color` suffix, such as `new_sm_color`, to take a color scale from the theme.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `focus_ring` | `FocusRing` | The ring drawn while it has keyboard focus. |
+| `height` | `f32` | Height of the track. |
+| `width` | `f32` | Width of the track. |
+| `on_bg` | `Color32` | Track color while on. |
+| `off_bg` | `Color32` | Track color while off. |
+| `knob_color` | `Color32` | Color of the knob. |
+
+## Options
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `disabled` | `bool` | `false` | Ignores input and draws dimmed. |
+| `aria_label` | `Option<&'a str>` | `None` | Screen reader name, like `aria-label`; never drawn. |
+
 > `with_state` in these examples is the gallery's helper: it keeps a value between frames, as your app would keep it in its own state.

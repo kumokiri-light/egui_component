@@ -66,11 +66,66 @@ pub fn colors(ui: &mut egui::Ui, theme: &Theme) {
 > Badge 只有一个尺寸。需要别的尺寸时改字段即可，比如
 > `badge::Style::new_outline(theme).height(24.0).text_size(14.0)`。
 
-## Options
+## API
+
+```rust
+pub fn match_badge_palette(
+    theme: &Theme,
+    color: Option<Color>,
+    variant: BadgeVariant,
+) -> BadgePalette
+
+pub fn render(ui: &mut Ui, text: &str, style: Style, options: Options<'_>) -> egui::Response
+```
+
+| 函数 | 说明 |
+| --- | --- |
+| `match_badge_palette` | 某个变体和色阶对应的颜色。 |
+| `render` | 绘制一个 badge。 |
+
+``render`` 的参数：
+
+| 参数 | 类型 | 说明 |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | 绘制所在的 `Ui`。 |
+| `text` | `&str` | badge 的文字。 |
+| `style` | `Style` | 外观；从预设开始。 |
+| `options` | `Options<'_>` | 外观以外的行为；用 `Default::default()` 取默认值。 |
+
+最小示例：
+
+```rust
+pub fn badge(ui: &mut Ui, theme: &Theme) {
+    let style = badge::Style::new_solid_color(theme, theme.colors.green);
+    badge::render(ui, "Active", style, badge::Options::default());
+}
+```
+
+## Style
+
+预设：`new` `new_solid` `new_surface` `new_outline`。所有字段都是公开的，传入前可以修改预设。 多数预设还有带 `_color` 后缀的版本，例如 `new_solid_color`，用主题里的色阶上色。
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `loading` | `bool` | 显示转圈 |
-| `spinner_side` | `Side` | `Start`（默认）或 `End`：转圈替换哪一侧的图标 |
-| `sense` | `Sense` | 默认 `Sense::hover()`；`Sense::click()` 让它成为按钮 |
-| `aria_label` | `Option<&str>` | 屏幕阅读器读出的名称，默认用 badge 的文字 |
+| `focus_ring` | `FocusRing` | 获得键盘焦点时画的焦点环。 |
+| `height` | `f32` | 高度。 |
+| `padding_x` | `f32` | 内容左右的留白。 |
+| `text_size` | `f32` | 文字大小。 |
+| `font_weight` | `FontWeight` | 文字字重。 |
+| `icon_size` | `f32` | 图标大小。 |
+| `gap` | `f32` | 图标和文字之间的间距。 |
+| `corner_radius` | `CornerRadius` | 圆角。 |
+| `palette` | `BadgePalette` | 各状态下的背景、文字和边框颜色。 |
+| `icon_left` | `ButtonIcon` | 文字前的图标。 |
+| `icon_right` | `ButtonIcon` | 文字后的图标。 |
+
+## Options
+
+| 字段 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `loading` | `bool` | `false` | 显示转圈代替图标。 |
+| `spinner_side` | `Side` | `Side::Start` | 加载转圈替换哪一侧的图标。 |
+| `sense` | `Sense` | `Sense::hover()` | `Sense::click()` 让它成为 Tab 能聚焦的按钮。 |
+| `aria_label` | `Option<&'a str>` | `None` | 代替文字给屏幕阅读器读出的名称；只显示图标时必须设置。 |
+
+

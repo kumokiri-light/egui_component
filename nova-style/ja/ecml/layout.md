@@ -83,3 +83,32 @@ egui の `Button` と同じく、ボタンは `justify` された枠いっぱい
 どの設定もそのレイアウトと子孫にだけ影響し、`bool`、サイズ、間隔、`opacity` はコロン付きの式も受け付けます。横方向のレイアウトはコントロール 1 つ分の高さから始まり、内容に合わせて伸びます。`layout` は子要素をスクロールやクリップしません。
 
 子要素を持てるのは `layout`、`frame`、`template`、`card`、`slot`、読み込んだコンポーネントだけです。`id` を付けた `layout` は、`response`（割り当てられた領域を含む）を Rust 側の `View::response` に渡します。
+
+## 属性
+
+これらのほか、要素は `id`、`visible` とディレクティブ `e-if`、`e-else-if`、`e-else`、`e-for` を受け付ける。[構文](syntax.md)を参照。特に記載がなければ、どの属性も `:size` のようなコロン式を受け付ける。
+
+### 基本の属性
+
+| 属性 | 値 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `main_dir` | `top_down`、`bottom_up`、`left_to_right`、`right_to_left` | `top_down` | 子を並べる方向。 `:` 形式は使えない。 |
+| `main_wrap` | `bool` | `false` | 次の子が入らないときに折り返す。 |
+| `main_align` | `min`、`center`、`max` | `min` | 主軸での子の位置。 `:` 形式は使えない。 |
+| `main_justify` | `bool` | `false` | 各子の枠を主軸いっぱいにする。 |
+| `cross_align` | `min`、`center`、`max` | `min` | 交差軸での子の位置。 `:` 形式は使えない。 |
+| `cross_justify` | `bool` | `false` | 各子の枠を交差軸いっぱいにする。 |
+| `width` | 長さ（`f32`） | 内容に合わせる | 最小と最大の幅を両方設定する。 |
+| `min_width` | 長さ（`f32`） | なし | 最小の幅。 |
+| `max_width` | 長さ（`f32`） | なし | 最大の幅。 |
+| `height` | 長さ（`f32`） | 内容に合わせる | 最小と最大の高さを両方設定する。 |
+| `min_height` | 長さ（`f32`） | なし | 最小の高さ。 |
+| `max_height` | 長さ（`f32`） | なし | 最大の高さ。 |
+| `take_available_width` | `bool` | `false` | 残りの幅いっぱいに広がる。 |
+| `take_available_height` | `bool` | `false` | 残りの高さいっぱいに広がる。 |
+| `item_spacing.x` | 長さ（`f32`） | 親から継承 | 横に並ぶ子の間隔。 |
+| `item_spacing.y` | 長さ（`f32`） | 親から継承 | 縦に並ぶ子の間隔。 |
+| `disabled` | `bool` | `false` | すべての子を無効にする。 |
+| `opacity` | `0.0`〜`1.0` | `1.0` | 子の不透明度。 |
+
+

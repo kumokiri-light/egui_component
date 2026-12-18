@@ -37,22 +37,44 @@
 
 `loading` 会在徽章里显示加载动画，默认在开头，写 `spinner_side="end"` 时在末尾。`aria_label` 会替代文字作为读屏器读出的名称，支持插值。`variant`、`color`、`loading`、`spinner_side` 和 `aria_label` 也可以加冒号写成表达式，见[动态样式](dynamic-styling.md)。
 
-## 样式字段
+## 属性
 
-组件 Rust `Style` 的每个字段都是一个属性，属性名就是字段路径，在 `variant` 和 `color` 构造的预设之上生效。`Stroke` 写成 `.width` 和 `.color`；`corner_radius` 可以写整体，也可以写单个部分（如 `.nw`），单个部分优先于整体。
+除了下面这些，元素还接受 `id`、`visible` 以及指令 `e-if`、`e-else-if`、`e-else` 和 `e-for`，见[语法](syntax.md)。除非另有标注，每个属性也接受冒号表达式，例如 `:size`。
 
-颜色是 `$theme` 颜色，长度为 `f32`，圆角为 `u8`，字重和 `<text>` 一样写名字，如 `medium`、`bold`。每个字段也都可以加冒号写表达式。这个标签接受：
+### 基本属性
 
-```text
-height
-padding_x
-text_size
-font_weight
-icon_size
-gap
-corner_radius (.nw, .ne, .sw, .se)
-palette.fill
-palette.text_color
-palette.stroke.width
-palette.stroke.color
-```
+| 属性 | 取值 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `variant` | `solid`、`surface`、`outline` | `solid` | 外观预设。 |
+| `color` | 色阶，例如 `$theme.colors.green` | `primary` | 上色。 |
+| `icon_left` | 用 `.bind` 绑定的图标，或 `cond ? a : b` | 无 | 文字前的图标。 |
+| `icon_right` | 用 `.bind` 绑定的图标，或 `cond ? a : b` | 无 | 文字后的图标。 |
+| `loading` | `bool` | `false` | 显示转圈。 |
+| `spinner_side` | `start`、`end` | `start` | 加载转圈替换哪一侧的图标。 |
+| `aria_label` | 文字，可插值 | badge 文字 | 代替文字给屏幕阅读器读出的名称；只显示图标时必须设置。 |
+
+### 事件
+
+| 事件 | 触发时机 |
+| --- | --- |
+| `@click` | 被点击；有它时 badge 成为 Tab 能聚焦的按钮。 |
+
+### 样式字段
+
+组件 Rust `Style` 的每个字段都是一个属性，名称就是字段路径。它覆盖在 `size`、`variant` 和 `color` 生成的预设之上，也接受冒号表达式。`corner_radius` 或边距写整体时设置所有边，写 `.nw`、`.left` 这样的部分时只覆盖那一边。`focus_ring` 交给主题。
+
+| 字段 | 类型 |
+| --- | --- |
+| `height` | 长度（`f32`） |
+| `padding_x` | 长度（`f32`） |
+| `text_size` | 长度（`f32`） |
+| `font_weight` | 字重，例如 `medium` |
+| `icon_size` | 长度（`f32`） |
+| `gap` | 长度（`f32`） |
+| `corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |
+| `palette.fill` | `$theme` 颜色 |
+| `palette.text_color` | `$theme` 颜色 |
+| `palette.stroke.width` | 长度（`f32`） |
+| `palette.stroke.color` | `$theme` 颜色 |
+
+

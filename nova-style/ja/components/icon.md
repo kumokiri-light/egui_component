@@ -15,3 +15,52 @@ pub fn preview(ui: &mut egui::Ui, theme: &Theme) {
     });
 }
 ```
+
+## API
+
+```rust
+pub fn render(
+    ui: &mut Ui,
+    icon: egui::ImageSource,
+    style: Style,
+    options: Options<'_>,
+) -> Response
+```
+
+``render`` の引数：
+
+| 引数 | 型 | 説明 |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | 描画先の `Ui`。 |
+| `icon` | `egui::ImageSource` | 画像。`lucide::HEART` など。 |
+| `style` | `Style` | 見た目。プリセットから始める。 |
+| `options` | `Options<'_>` | 見た目以外の動作。既定値は `Default::default()`。 |
+
+最小の例：
+
+```rust
+pub fn icon(ui: &mut Ui, theme: &Theme) {
+    let options = icon::Options::default().aria_label("Favorite");
+    icon::render(ui, lucide::HEART, icon::Style::new(theme), options);
+}
+```
+
+## Style
+
+プリセット：`new`。フィールドはすべて公開されているので、渡す前にプリセットを変更できる。
+
+| フィールド | 型 | 説明 |
+| --- | --- | --- |
+| `focus_ring` | `FocusRing` | キーボードフォーカス中に描くリング。 |
+| `box_size` | `f32` | 占める大きさ。 |
+| `icon_size` | `f32` | 描く画像のサイズ。 |
+| `color` | `egui::Color32` | 画像の色。 |
+
+## Options
+
+| フィールド | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `aria_label` | `Option<&'a str>` | `None` | スクリーンリーダー用の名前。なければ装飾として読み飛ばされる。 |
+| `sense` | `egui::Sense` | `Sense::hover()` | クリックなど、どの入力に反応するか。 |
+
+

@@ -15,3 +15,36 @@ pub fn preview(ui: &mut egui::Ui, theme: &Theme) {
     ui.label("Sign in with a passkey.");
 }
 ```
+
+## API
+
+```rust
+pub fn render(ui: &mut Ui, content: impl FnOnce(&mut Ui) -> egui::Response, style: Style)
+```
+
+``render`` の引数：
+
+| 引数 | 型 | 説明 |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | 描画先の `Ui`。 |
+| `content` | `impl FnOnce(&mut Ui) -> egui::Response` | 線の中央に置く内容を描く。ラベルなど。 |
+| `style` | `Style` | 見た目。プリセットから始める。 |
+
+最小の例：
+
+```rust
+pub fn divider(ui: &mut Ui) {
+    divider::render(ui, |ui| ui.label("or"), divider::Style::new());
+}
+```
+
+## Style
+
+プリセット：`new`。フィールドはすべて公開されているので、渡す前にプリセットを変更できる。
+
+| フィールド | 型 | 説明 |
+| --- | --- | --- |
+| `ratio` | `f32` | 幅に対する線の長さの割合。 |
+| `content_padding` | `f32` | 内容の両側の余白。 |
+
+

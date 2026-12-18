@@ -66,11 +66,66 @@ pub fn colors(ui: &mut egui::Ui, theme: &Theme) {
 > Badges come in one size. For another, change the fields, as in
 > `badge::Style::new_outline(theme).height(24.0).text_size(14.0)`.
 
-## Options
+## API
+
+```rust
+pub fn match_badge_palette(
+    theme: &Theme,
+    color: Option<Color>,
+    variant: BadgeVariant,
+) -> BadgePalette
+
+pub fn render(ui: &mut Ui, text: &str, style: Style, options: Options<'_>) -> egui::Response
+```
+
+| Function | Description |
+| --- | --- |
+| `match_badge_palette` | The colors a variant and color scale give. |
+| `render` | Draws a badge. |
+
+Parameters of `render`:
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | The `Ui` to draw in. |
+| `text` | `&str` | The badge's text. |
+| `style` | `Style` | How it looks; start from a preset. |
+| `options` | `Options<'_>` | What it does besides its look; `Default::default()` for the defaults. |
+
+A minimal example:
+
+```rust
+pub fn badge(ui: &mut Ui, theme: &Theme) {
+    let style = badge::Style::new_solid_color(theme, theme.colors.green);
+    badge::render(ui, "Active", style, badge::Options::default());
+}
+```
+
+## Style
+
+Presets: `new` `new_solid` `new_surface` `new_outline`. Every field is public, so a preset can be changed before it is passed in. Most also come with a `_color` suffix, such as `new_solid_color`, to take a color scale from the theme.
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `loading` | `bool` | Shows a spinner |
-| `spinner_side` | `Side` | `Start` (default) or `End`: the side whose icon the spinner replaces |
-| `sense` | `Sense` | `Sense::hover()` by default; `Sense::click()` makes it a button |
-| `aria_label` | `Option<&str>` | The name screen readers announce; the badge's text by default |
+| `focus_ring` | `FocusRing` | The ring drawn while it has keyboard focus. |
+| `height` | `f32` | Height. |
+| `padding_x` | `f32` | Space left and right of the content. |
+| `text_size` | `f32` | Text size. |
+| `font_weight` | `FontWeight` | Weight of the text. |
+| `icon_size` | `f32` | Size of the icons. |
+| `gap` | `f32` | Space between the icon and the text. |
+| `corner_radius` | `CornerRadius` | Corner rounding. |
+| `palette` | `BadgePalette` | Background, text and border colors for each state. |
+| `icon_left` | `ButtonIcon` | Icon before the text. |
+| `icon_right` | `ButtonIcon` | Icon after the text. |
+
+## Options
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `loading` | `bool` | `false` | Shows a spinner in place of an icon. |
+| `spinner_side` | `Side` | `Side::Start` | Which icon the loading spinner replaces. |
+| `sense` | `Sense` | `Sense::hover()` | `Sense::click()` makes it a button that Tab reaches. |
+| `aria_label` | `Option<&'a str>` | `None` | Screen reader name in place of the text; needed when it shows only an icon. |
+
+

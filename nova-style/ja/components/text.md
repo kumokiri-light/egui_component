@@ -35,3 +35,54 @@ pub fn sizes(ui: &mut egui::Ui, theme: &Theme) {
     }
 }
 ```
+
+## API
+
+```rust
+pub fn render(ui: &mut Ui, text: &str, style: Style, options: Options) -> Response
+```
+
+``render`` の引数：
+
+| 引数 | 型 | 説明 |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | 描画先の `Ui`。 |
+| `text` | `&str` | 文字。 |
+| `style` | `Style` | 見た目。プリセットから始める。 |
+| `options` | `Options` | 見た目以外の動作。既定値は `Default::default()`。 |
+
+最小の例：
+
+```rust
+pub fn text(ui: &mut Ui, theme: &Theme) {
+    text::render(
+        ui,
+        "Hello",
+        text::Style::new(theme),
+        text::Options::default(),
+    );
+}
+```
+
+## Style
+
+プリセット：`new` `new_heading`。フィールドはすべて公開されているので、渡す前にプリセットを変更できる。
+
+| フィールド | 型 | 説明 |
+| --- | --- | --- |
+| `truncate` | `bool` | 1 行に収め、末尾を省略記号にする。 |
+| `color` | `Color32` | 文字色。 |
+| `size` | `f32` | 文字サイズ。 |
+| `font_family` | `String` | `FontManager` に登録したフォントファミリー。 |
+| `font_weight` | `FontWeight` | 文字の太さ。 |
+| `underline` | `Stroke` | 文字の下線。 |
+| `strikethrough` | `Stroke` | 文字の取り消し線。 |
+
+## Options
+
+| フィールド | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `selectable` | `bool` | `true` | 選択してコピーできる。 |
+| `sense` | `Sense` | `Sense::hover()` | 反応する入力。クリックに反応するとフォーカスできる。 |
+
+

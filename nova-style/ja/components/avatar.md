@@ -20,3 +20,59 @@ pub fn preview(ui: &mut egui::Ui, theme: &Theme) {
     });
 }
 ```
+
+## API
+
+```rust
+pub fn render(
+    ui: &mut Ui,
+    url: impl Into<String>,
+    name: impl Into<String>,
+    style: Style,
+    options: Options,
+) -> Response
+```
+
+``render`` の引数：
+
+| 引数 | 型 | 説明 |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | 描画先の `Ui`。 |
+| `url` | `impl Into<String>` | 画像の URI。読み込みには対応する `egui_extras` のローダーが必要。 |
+| `name` | `impl Into<String>` | スクリーンリーダーが読む名前。画像が読み込まれるまで頭文字を描く。 |
+| `style` | `Style` | 見た目。プリセットから始める。 |
+| `options` | `Options` | 見た目以外の動作。既定値は `Default::default()`。 |
+
+最小の例：
+
+```rust
+pub fn avatar(ui: &mut Ui, theme: &Theme) {
+    let url = "https://example.com/ada.png";
+    avatar::render(
+        ui,
+        url,
+        "Ada Lovelace",
+        avatar::Style::new_md(theme),
+        avatar::Options::default(),
+    );
+}
+```
+
+## Style
+
+プリセット：`new` `new_sm` `new_md` `new_lg`。フィールドはすべて公開されているので、渡す前にプリセットを変更できる。
+
+| フィールド | 型 | 説明 |
+| --- | --- | --- |
+| `focus_ring` | `FocusRing` | キーボードフォーカス中に描くリング。 |
+| `size` | `f32` | 直径。 |
+| `bg_color` | `Color32` | 頭文字の背景。 |
+| `text_color` | `Color32` | 頭文字の色。 |
+
+## Options
+
+| フィールド | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `sense` | `Sense` | `Sense::hover()` | `Sense::click()` で Tab で移動できるボタンになる。 |
+
+

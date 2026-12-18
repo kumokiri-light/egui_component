@@ -61,38 +61,76 @@
 </layout>
 ```
 
-## 样式字段
+## 属性
 
-组件 Rust `Style` 的每个字段都是一个属性，属性名就是字段路径，在 `size`、`variant` 和 `color` 构造的预设之上生效。`Stroke` 写成 `.width` 和 `.color`；`corner_radius` 和边距可以写整体，也可以写单个部分（如 `.nw`、`.left`），单个部分优先于整体。
+除了下面这些，元素还接受 `id`、`visible` 以及指令 `e-if`、`e-else-if`、`e-else` 和 `e-for`，见[语法](syntax.md)。除非另有标注，每个属性也接受冒号表达式，例如 `:size`。
 
-颜色是 `$theme` 颜色，长度为 `f32`，圆角为 `u8`，边距为 `i8`。每个字段也都可以加冒号写表达式。`focus_ring` 交给主题设置。这个标签接受：
+### 基本属性
 
-```text
-padding_x
-height
-corner_radius (.nw, .ne, .sw, .se)
-text_size
-palette.normal_bg
-palette.hover_bg
-palette.focus_bg
-palette.text_color
-palette.placeholder_color
-palette.border_stroke.width
-palette.border_stroke.color
-palette.hover_stroke.width
-palette.hover_stroke.color
-palette.focus_stroke.width
-palette.focus_stroke.color
-palette.invalid_stroke.width
-palette.invalid_stroke.color
-password_toggle_style.width
-password_toggle_style.height
-password_toggle_style.icon_size
-password_toggle_style.corner_radius (.nw, .ne, .sw, .se)
-password_toggle_style.palette.normal_bg
-password_toggle_style.palette.hover_bg
-password_toggle_style.palette.active_bg
-password_toggle_style.palette.text_color
-password_toggle_style.palette.stroke.width
-password_toggle_style.palette.stroke.color
-```
+| 属性 | 取值 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `size` | `xs`、`sm`、`md`、`lg` | `md` | 尺寸预设。 |
+| `variant` | `subtle`、`outline`、`flushed` | `outline` | 外观预设。 |
+| `color` | 色阶，例如 `$theme.colors.green` | `primary` | 上色。 |
+| `width` | 长度（`f32`） | 可用宽度 | 固定宽度。 |
+| `placeholder` | 文字，可插值 | 无 | 没有内容时显示。 |
+| `disabled` | `bool` | `false` | 不响应输入，并画成变暗的样子。 |
+| `read_only` | `bool` | `false` | 可以聚焦、选中和复制，但不能编辑；不触发事件。 |
+| `is_invalid` | `bool` | `false` | 画出无效边框，并告诉屏幕阅读器值无效。 |
+| `input_type` | `text`、`password` | `text` | `password` 隐藏文字并加上显示按钮；仅单行。 |
+| `password_toggle_aria_label` | 文字，可插值 | `Show password` | 显示按钮给屏幕阅读器读出的名称。 |
+| `aria_label` | 文字，可插值 | 无 | 屏幕阅读器读出的名称；不会画出来。 |
+| `multiline` | 只写属性名，或 `true`、`false` | `false` | 多行；Enter 换行。 不支持 `:` 写法。 |
+| `rows` | 从 1 起的整数 | `4` | 多行输入框至少显示的行数。 |
+| `max_rows` | 整数，或 `none` | `5` | 多行输入框开始滚动前最多长到的行数。 |
+| `autofocus` | `true`、`false` | `false` | 出现时获得焦点。 不支持 `:` 写法。 |
+
+### 绑定
+
+| 属性 | 类型 | 说明 |
+| --- | --- | --- |
+| `e-model` | `String` | 文字，原地编辑。 |
+
+### 事件
+
+| 事件 | 触发时机 |
+| --- | --- |
+| `@submit` | 按下 Enter；输入框保持焦点。仅单行。 |
+| `@cancel` | 按下 Escape。 |
+| `@blur` | 以其他方式失去焦点，或按下的键没有对应的处理函数。 |
+
+### 样式字段
+
+组件 Rust `Style` 的每个字段都是一个属性，名称就是字段路径。它覆盖在 `size`、`variant` 和 `color` 生成的预设之上，也接受冒号表达式。`corner_radius` 或边距写整体时设置所有边，写 `.nw`、`.left` 这样的部分时只覆盖那一边。`focus_ring` 交给主题。
+
+| 字段 | 类型 |
+| --- | --- |
+| `padding_x` | 长度（`f32`） |
+| `height` | 长度（`f32`） |
+| `corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |
+| `text_size` | 长度（`f32`） |
+| `palette.normal_bg` | `$theme` 颜色 |
+| `palette.hover_bg` | `$theme` 颜色 |
+| `palette.focus_bg` | `$theme` 颜色 |
+| `palette.text_color` | `$theme` 颜色 |
+| `palette.placeholder_color` | `$theme` 颜色 |
+| `palette.border_stroke.width` | 长度（`f32`） |
+| `palette.border_stroke.color` | `$theme` 颜色 |
+| `palette.hover_stroke.width` | 长度（`f32`） |
+| `palette.hover_stroke.color` | `$theme` 颜色 |
+| `palette.focus_stroke.width` | 长度（`f32`） |
+| `palette.focus_stroke.color` | `$theme` 颜色 |
+| `palette.invalid_stroke.width` | 长度（`f32`） |
+| `palette.invalid_stroke.color` | `$theme` 颜色 |
+| `password_toggle_style.width` | 长度（`f32`） |
+| `password_toggle_style.height` | 长度（`f32`） |
+| `password_toggle_style.icon_size` | 长度（`f32`） |
+| `password_toggle_style.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |
+| `password_toggle_style.palette.normal_bg` | `$theme` 颜色 |
+| `password_toggle_style.palette.hover_bg` | `$theme` 颜色 |
+| `password_toggle_style.palette.active_bg` | `$theme` 颜色 |
+| `password_toggle_style.palette.text_color` | `$theme` 颜色 |
+| `password_toggle_style.palette.stroke.width` | 长度（`f32`） |
+| `password_toggle_style.palette.stroke.color` | `$theme` 颜色 |
+
+

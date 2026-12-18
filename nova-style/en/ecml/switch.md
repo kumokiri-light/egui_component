@@ -17,16 +17,35 @@ Turns a setting on or off at once.
 
 `switch` edits a `bool` model through `e-model` and accepts `size` (`sm`, `md`, `lg`), `color` (a color scale such as `$theme.colors.green`; default primary), `disabled`, and the same with a colon. A switch draws no text, so name it for screen readers with `aria_label`, which supports interpolation.
 
-## Style fields
+## Attributes
 
-Each field of the component's Rust `Style` is an attribute named by its field path, applied over the preset that `size`, `variant` and `color` build. A `Stroke` is `.width` and `.color`; a `corner_radius` or margin is the whole value or one part, such as `.nw` or `.left`, and a part wins over the whole. Colors are `$theme` colors, lengths `f32`, radii `u8` and margins `i8`.
+Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-if`, `e-else` and `e-for`; see [Syntax](syntax.md). Each attribute also takes a colon expression, such as `:size`, unless marked otherwise.
 
-Every field also takes a colon expression. `focus_ring` is left to the theme. This tag takes:
+### Properties
 
-```text
-height
-width
-on_bg
-off_bg
-knob_color
-```
+| Attribute | Values | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `sm`, `md`, `lg` | `md` | Size preset. |
+| `color` | color scale, such as `$theme.colors.green` | `primary` | Track color while on. |
+| `disabled` | `bool` | `false` | Ignores input and draws dimmed. |
+| `aria_label` | text, interpolated | none | Screen reader name; a switch draws no text, so give it one. |
+
+### Binding
+
+| Attribute | Type | Description |
+| --- | --- | --- |
+| `e-model` | `bool` | Whether it is on. |
+
+### Style fields
+
+Each field of the component's Rust `Style` is an attribute named by its path. It applies over the preset that `size`, `variant` and `color` build, and also takes a colon expression. A `corner_radius` or margin sets every side, and a part such as `.nw` or `.left` overrides one. `focus_ring` is left to the theme.
+
+| Field | Type |
+| --- | --- |
+| `height` | length (`f32`) |
+| `width` | length (`f32`) |
+| `on_bg` | `$theme` color |
+| `off_bg` | `$theme` color |
+| `knob_color` | `$theme` color |
+
+

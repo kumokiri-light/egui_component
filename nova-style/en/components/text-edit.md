@@ -41,4 +41,73 @@ pub fn states(ui: &mut egui::Ui, theme: &Theme) {
 }
 ```
 
+## API
+
+```rust
+pub fn render(
+    ui: &mut Ui,
+    text: &mut String,
+    style: Style,
+    options: Options<'_>,
+) -> egui::Response
+
+pub fn match_text_edit_palette(
+    theme: &Theme,
+    color: Option<Color>,
+    variant: &TextEditVariant,
+) -> InputPalette
+```
+
+| Function | Description |
+| --- | --- |
+| `render` | Draws the field. |
+| `match_text_edit_palette` | The colors a variant and color scale give. |
+
+Parameters of `render`:
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | The `Ui` to draw in. |
+| `text` | `&mut String` | The text, edited in place. |
+| `style` | `Style` | How it looks; start from a preset. |
+| `options` | `Options<'_>` | What it does besides its look; `Default::default()` for the defaults. |
+
+A minimal example:
+
+```rust
+pub fn text_edit(ui: &mut Ui, theme: &Theme, email: &mut String) {
+    let options = text_edit::Options::default().placeholder("you@example.com");
+    text_edit::render(ui, email, text_edit::Style::new_outline_md(theme), options);
+}
+```
+
+## Style
+
+Presets: `new` `new_subtle_xs` `new_subtle_sm` `new_subtle_md` `new_subtle_lg` `new_outline_xs` `new_outline_sm` `new_outline_md` `new_outline_lg` `new_flushed_xs` `new_flushed_sm` `new_flushed_md` `new_flushed_lg`. Every field is public, so a preset can be changed before it is passed in. Most also come with a `_color` suffix, such as `new_subtle_xs_color`, to take a color scale from the theme.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `padding_x` | `f32` | Space left and right of the content. |
+| `height` | `f32` | Height. |
+| `corner_radius` | `CornerRadius` | Corner rounding. |
+| `text_size` | `f32` | Text size. |
+| `palette` | `InputPalette` | Background, text and border colors for each state. |
+| `width` | `Option<f32>` | Fixed width; `None` takes the width available. |
+| `variant` | `TextEditVariant` | Subtle, outline or flushed. |
+| `password_toggle_style` | `icon_button::Style` | Style of the show-password button. |
+| `max_rows` | `Option<usize>` | Rows a multiline field grows to before it scrolls. |
+
+## Options
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `placeholder` | `&'a str` | `""` | Shown while it holds nothing. |
+| `input_type` | `InputType` | `InputType::Text` | `Password` hides the text and adds a show button. |
+| `disabled` | `bool` | `false` | Ignores input and draws dimmed. |
+| `read_only` | `bool` | `false` | Can be focused, selected and copied, not edited. |
+| `is_invalid` | `bool` | `false` | Draws the invalid border and tells screen readers the value is invalid. |
+| `password_toggle_aria_label` | `&'a str` | `"Show password"` | Screen reader name of the show-password button. |
+| `aria_label` | `Option<&'a str>` | `None` | Screen reader name, like `aria-label`; never drawn. |
+| `multiline` | `Option<usize>` | `None` | Rows shown at least; `None` is a single-line field. |
+
 > `with_state` in these examples is the gallery's helper: it keeps a value between frames, as your app would keep it in its own state.

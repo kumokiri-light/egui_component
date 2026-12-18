@@ -33,18 +33,51 @@
 
 `<nav_item>` は [select の選択肢](select.md)と同じ規則に従います。`value` または `:value`、テキストがラベル、`e-for` と `e-if`、項目をまとめる `<template>` が使えます。項目にはテキストが必要です。セクションの見出しは項目ではありません。例のように、見出しを `<text>` で書き、セクションごとに `navigation` を 1 つずつ置いて、同じ model を共有します。
 
-## スタイルフィールド
+## 属性
 
-コンポーネントの Rust `Style` の各フィールドは、フィールドのパスを名前とする属性になります。色は `$theme` の色、長さは `f32`、`radius` は `u8` です。項目のテキストは `text.` の下で `<text>` の属性を受け付けます: `text.size`、`text.font_weight`、`text.color`、`text.font_family`。
+これらのほか、要素は `id`、`visible` とディレクティブ `e-if`、`e-else-if`、`e-else`、`e-for` を受け付ける。[構文](syntax.md)を参照。特に記載がなければ、どの属性も `:size` のようなコロン式を受け付ける。
 
-どのフィールドもコロンを付けて式を書けます。`focus_ring` はテーマに任せます。このタグが受け付けるもの:
+### 基本の属性
 
-```text
-height
-padding
-radius
-selected_background
-hover_background
-selected_hover_background
-selected_color
-```
+| 属性 | 値 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `aria_label` | 文字、補間可 | 必須 | ナビゲーションランドマークの名前。 |
+| `current_kind` | `page`、`location`、`step` | `page` | スクリーンリーダーが現在の項目をどう読むか。 |
+| `text.size` | `text` と同じ文字サイズ | `md` | 項目の文字サイズ。 |
+| `text.font_weight` | `thin`〜`black` | サイズによる | 項目の文字の太さ。 |
+| `text.color` | `$theme` の色 | 文字色 | 項目の文字色。 |
+| `text.font_family` | `FontManager` に登録したファミリー | 既定のフォント | 項目のフォント。 |
+
+### バインディング
+
+| 属性 | 型 | 説明 |
+| --- | --- | --- |
+| `e-model` | `String` | 現在の項目の `value`。項目をクリックするとその値が書き込まれる。 |
+
+### スタイルフィールド
+
+コンポーネントの Rust `Style` の各フィールドは、そのパスを名前とする属性になる。`size`、`variant`、`color` が作るプリセットの上に適用され、コロン式も使える。`corner_radius` や余白は全体を指定すると全辺に、`.nw` や `.left` のような部分を指定するとその辺だけに効く。`focus_ring` はテーマに任せる。
+
+| フィールド | 型 |
+| --- | --- |
+| `height` | 長さ（`f32`） |
+| `padding` | 長さ（`f32`） |
+| `radius` | 角丸（`u8`、0〜255） |
+| `selected_background` | `$theme` の色 |
+| `hover_background` | `$theme` の色 |
+| `selected_hover_background` | `$theme` の色 |
+| `selected_color` | `$theme` の色 |
+
+
+
+## `<nav_item>` の属性
+
+これらのほか、要素は `id`、`visible` とディレクティブ `e-if`、`e-else-if`、`e-else`、`e-for` を受け付ける。[構文](syntax.md)を参照。特に記載がなければ、どの属性も `:size` のようなコロン式を受け付ける。
+
+### 基本の属性
+
+| 属性 | 値 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `value` | 文字 | 必須 | クリックされたときにモデルが取る値。 |
+
+

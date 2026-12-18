@@ -32,4 +32,77 @@ pub fn alpha(ui: &mut egui::Ui, theme: &Theme) {
 }
 ```
 
+## API
+
+```rust
+pub fn hex_to_rgba(hex: &str) -> Result<[u8; 4], ColorInputError>
+
+pub fn rgba_to_hex([r, g, b, a]: [u8; 4]) -> String
+
+pub fn render(
+    ui: &mut Ui,
+    id: Id,
+    color: &mut Color32,
+    style: Style,
+    options: Options<'_>,
+) -> Response
+```
+
+| 函数 | 说明 |
+| --- | --- |
+| `hex_to_rgba` | 解析 `#rgb`、`#rgba`、`#rrggbb` 或 `#rrggbbaa`。 |
+| `rgba_to_hex` | 输出 `#rrggbbaa`。 |
+| `render` | 绘制打开取色器的色块。 |
+
+``render`` 的参数：
+
+| 参数 | 类型 | 说明 |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | 绘制所在的 `Ui`。 |
+| `id` | `Id` | 在帧之间保存状态；在同级之间唯一。 |
+| `color` | `&mut Color32` | 颜色，用户选择时写入。 |
+| `style` | `Style` | 外观；从预设开始。 |
+| `options` | `Options<'_>` | 外观以外的行为；用 `Default::default()` 取默认值。 |
+
+最小示例：
+
+```rust
+pub fn color_picker(ui: &mut Ui, theme: &Theme, color: &mut Color32) {
+    let id = ui.scope_id().with("brand");
+    let style = color_picker::Style::new(theme);
+    color_picker::render(ui, id, color, style, color_picker::Options::default());
+}
+```
+
+### `AriaLabels`
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `plane` | `&'a str` | 饱和度和亮度平面的名称。 |
+| `saturation` | `&'a str` | 平面读出饱和度数值前的词。 |
+| `brightness` | `&'a str` | 平面读出亮度数值前的词。 |
+| `hue` | `&'a str` | 色相滑块的名称。 |
+| `alpha` | `&'a str` | 透明度滑块的名称。 |
+
+## Style
+
+预设：`new`。所有字段都是公开的，传入前可以修改预设。
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `width` | `f32` | 宽度。 |
+| `height` | `f32` | 高度。 |
+| `border_stroke` | `Stroke` | 色块的边框。 |
+| `corner_radius` | `CornerRadius` | 圆角。 |
+| `theme` | `Theme` | 弹出层各部分使用的主题。 |
+
+## Options
+
+| 字段 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `alpha` | `bool` | `false` | 编辑并显示透明度通道。 |
+| `disabled` | `bool` | `false` | 不响应输入，并画成变暗的样子。 |
+| `error_message` | `Option<&'a dyn Fn(&ColorInputError) -> String>` | `None` | 输入无效时的提示；不设置时只显示红色边框。 |
+| `aria_labels` | `AriaLabels<'a>` | `AriaLabels::default()` | 弹出层里滑块给屏幕阅读器读出的名称。 |
+
 > 示例里的 `with_state` 是 gallery 的辅助函数，用来在帧之间保存一个值，实际应用里这个值放在你自己的状态里。

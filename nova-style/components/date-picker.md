@@ -57,4 +57,91 @@ pub fn range(ui: &mut egui::Ui, theme: &Theme) {
 }
 ```
 
+## API
+
+```rust
+pub fn default_format(selection: &Selection) -> String
+
+pub fn render(
+    ui: &mut Ui,
+    id: Id,
+    selection: &mut Selection,
+    state: &mut State,
+    style: Style,
+    options: Options<'_>,
+) -> DatePickerResponse
+```
+
+| Function | Description |
+| --- | --- |
+| `default_format` | The trigger text for a selection when `format_selection` is not set. |
+| `render` | Draws the trigger and its calendar popup. |
+
+Parameters of `render`:
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | The `Ui` to draw in. |
+| `id` | `Id` | Keeps its state between frames; unique among its siblings. |
+| `selection` | `&mut Selection` | The picked date or range. |
+| `state` | `&mut State` | Whether the popup is open, and its calendar's month. |
+| `style` | `Style` | How it looks; start from a preset. |
+| `options` | `Options<'_>` | What it does besides its look; `Default::default()` for the defaults. |
+
+A minimal example:
+
+```rust
+pub fn date_picker(
+    ui: &mut Ui,
+    theme: &Theme,
+    selection: &mut calendar::Selection,
+    state: &mut date_picker::State,
+) {
+    let id = ui.scope_id().with("due");
+    let options = date_picker::Options::default().placeholder("Pick a date");
+    date_picker::render(
+        ui,
+        id,
+        selection,
+        state,
+        date_picker::Style::new(theme),
+        options,
+    );
+}
+```
+
+### `State`
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `open` | `bool` | Whether the popup is open. |
+| `calendar` | `calendar::State` | The calendar's month. |
+
+### `DatePickerResponse`
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `response` | `Response` | The `Response` of the whole component. |
+| `selection_finished` | `bool` | A date, or both ends of a range, was picked this frame. |
+| `open_changed` | `bool` | The popup opened or closed this frame. |
+
+## Style
+
+Presets: `new`. Every field is public, so a preset can be changed before it is passed in.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `trigger` | `select::Style` | Style of the trigger, a select. |
+| `calendar` | `calendar::Style` | Style of the calendar in the popup. |
+
+## Options
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `calendar` | `calendar::Options<'a>` | `calendar::Options::default()` | Options of the calendar in the popup. |
+| `placeholder` | `&'a str` | `"Select date"` | Shown while it holds nothing. |
+| `format_selection` | `Option<&'a dyn Fn(&Selection) -> String>` | `None` | Text the trigger shows for a selection. |
+| `close_on_selection` | `bool` | `true` | Closes the popup once a date or a range is picked. |
+| `disabled` | `bool` | `false` | Ignores input and draws dimmed. |
+
 > `with_state` in these examples is the gallery's helper: it keeps a value between frames, as your app would keep it in its own state.

@@ -65,4 +65,57 @@ pub fn icons(ui: &mut egui::Ui, theme: &Theme) {
 }
 ```
 
+## API
+
+```rust
+pub fn render<'a, T: Copy + PartialEq + 'a, C: Clone + Into<Choice<'a, T>>>(
+    ui: &mut egui::Ui,
+    value: &mut T,
+    choices: &[C],
+    style: Style,
+    options: Options,
+) -> egui::Response
+```
+
+``render`` の引数：
+
+| 引数 | 型 | 説明 |
+| --- | --- | --- |
+| `ui` | `&mut egui::Ui` | 描画先の `Ui`。 |
+| `value` | `&mut T` | 選んだ値。ユーザーが選ぶと書き込まれる。 |
+| `choices` | `&[C]` | 選択肢。`(value, label)` の組か `Choice`。 |
+| `style` | `Style` | 見た目。プリセットから始める。 |
+| `options` | `Options` | 見た目以外の動作。既定値は `Default::default()`。 |
+
+最小の例：
+
+```rust
+pub fn segmented_control(ui: &mut Ui, theme: &Theme, view: &mut u8) {
+    let choices = [(0, "List"), (1, "Board")];
+    let style = segmented_control::Style::new(theme);
+    segmented_control::render(ui, view, &choices, style, Default::default());
+}
+```
+
+## Style
+
+プリセット：`new`。フィールドはすべて公開されているので、渡す前にプリセットを変更できる。 多くは `new_color` のような `_color` 付きの版もあり、テーマのカラースケールで色を付ける。
+
+| フィールド | 型 | 説明 |
+| --- | --- | --- |
+| `selected` | `button::Style` | 選んだ選択肢のスタイル。その背景がスライドするインジケーターになる。 |
+| `unselected` | `button::Style` | 他の選択肢のスタイル。 |
+| `track_fill` | `Color32` | 選択肢の後ろのトラックの背景。 |
+| `track_stroke` | `Stroke` | トラックの枠線。 |
+| `track_corner_radius` | `CornerRadius` | トラックの角丸。 |
+| `track_padding` | `f32` | トラックの端と選択肢の間隔。 |
+| `gap` | `f32` | 選択肢どうしの間隔。 |
+| `animation` | `Option<Spring>` | インジケーターが新しい選択肢へ動く方法。`None` ならすぐに動く。 |
+
+## Options
+
+| フィールド | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `disabled` | `bool` | `false` | 入力を受け付けず、薄く描く。 |
+
 > 例の `with_state` はギャラリーの補助関数で、フレーム間で値を保持します。実際のアプリでは、その値を自分の状態に持ちます。

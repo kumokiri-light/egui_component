@@ -49,27 +49,50 @@
 
 補間とコロンにも対応しています。
 
-## スタイルフィールド
+## 属性
 
-コンポーネントの Rust `Style` の各フィールドは、フィールドのパスを名前とする属性になり、`size`、`variant`、`color` が作るプリセットの上に適用されます。
+これらのほか、要素は `id`、`visible` とディレクティブ `e-if`、`e-else-if`、`e-else`、`e-for` を受け付ける。[構文](syntax.md)を参照。特に記載がなければ、どの属性も `:size` のようなコロン式を受け付ける。
 
-`Stroke` は `.width` と `.color`、`corner_radius` と余白は全体または一部（`.nw` や `.left` など）で書き、一部の指定が全体より優先されます。色は `$theme` の色、長さは `f32`、角丸は `u8`、余白は `i8`、フォントの太さは `<text>` と同じく `medium` や `bold` などの名前です。どのフィールドもコロンを付けて式を書けます。
+### 基本の属性
 
-`focus_ring` はテーマに任せます。このタグが受け付けるもの:
+| 属性 | 値 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `size` | `xs`、`sm`、`md`、`lg` | `md` | サイズのプリセット。 |
+| `variant` | `solid`、`surface`、`outline`、`ghost` | `solid` | 見た目のプリセット。 |
+| `color` | `$theme.colors.green` などのカラースケール | `primary` | 色を付ける。 |
+| `icon_left` | `.bind` したアイコン、または `cond ? a : b` | なし | 文字の前のアイコン。 |
+| `icon_right` | `.bind` したアイコン、または `cond ? a : b` | なし | 文字の後のアイコン。 |
+| `width` | 長さ（`f32`） | 内容に合わせる | 固定幅。 |
+| `disabled` | `bool` | `false` | 入力を受け付けず、薄く描く。 |
+| `loading` | `bool` | `false` | スピナーを表示してクリックを受け付けない。フォーカスは保つ。 |
+| `spinner_side` | `start`、`end` | `start` | 読み込みスピナーが置き換えるアイコンの側。 |
+| `aria_label` | 文字、補間可 | ボタンの文字 | 文字の代わりにスクリーンリーダーが読む名前。アイコンだけのときは必須。 |
 
-```text
-padding_x
-height
-corner_radius (.nw, .ne, .sw, .se)
-text_size
-font_weight
-icon_size
-gap
-content_align
-palette.normal_bg
-palette.hover_bg
-palette.active_bg
-palette.text_color
-palette.stroke.width
-palette.stroke.color
-```
+### イベント
+
+| イベント | 発生するタイミング |
+| --- | --- |
+| `@click` | クリックされたとき、またはフォーカス中に Space か Enter が押されたとき。 |
+
+### スタイルフィールド
+
+コンポーネントの Rust `Style` の各フィールドは、そのパスを名前とする属性になる。`size`、`variant`、`color` が作るプリセットの上に適用され、コロン式も使える。`corner_radius` や余白は全体を指定すると全辺に、`.nw` や `.left` のような部分を指定するとその辺だけに効く。`focus_ring` はテーマに任せる。
+
+| フィールド | 型 |
+| --- | --- |
+| `padding_x` | 長さ（`f32`） |
+| `height` | 長さ（`f32`） |
+| `corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
+| `text_size` | 長さ（`f32`） |
+| `font_weight` | `medium` などのフォントウェイト |
+| `icon_size` | 長さ（`f32`） |
+| `gap` | 長さ（`f32`） |
+| `content_align` | `min`、`center`、`max` |
+| `palette.normal_bg` | `$theme` の色 |
+| `palette.hover_bg` | `$theme` の色 |
+| `palette.active_bg` | `$theme` の色 |
+| `palette.text_color` | `$theme` の色 |
+| `palette.stroke.width` | 長さ（`f32`） |
+| `palette.stroke.color` | `$theme` の色 |
+
+

@@ -65,4 +65,57 @@ pub fn icons(ui: &mut egui::Ui, theme: &Theme) {
 }
 ```
 
+## API
+
+```rust
+pub fn render<'a, T: Copy + PartialEq + 'a, C: Clone + Into<Choice<'a, T>>>(
+    ui: &mut egui::Ui,
+    value: &mut T,
+    choices: &[C],
+    style: Style,
+    options: Options,
+) -> egui::Response
+```
+
+Parameters of `render`:
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `ui` | `&mut egui::Ui` | The `Ui` to draw in. |
+| `value` | `&mut T` | The picked value, written when the user picks. |
+| `choices` | `&[C]` | The choices, as `(value, label)` pairs or `Choice`. |
+| `style` | `Style` | How it looks; start from a preset. |
+| `options` | `Options` | What it does besides its look; `Default::default()` for the defaults. |
+
+A minimal example:
+
+```rust
+pub fn segmented_control(ui: &mut Ui, theme: &Theme, view: &mut u8) {
+    let choices = [(0, "List"), (1, "Board")];
+    let style = segmented_control::Style::new(theme);
+    segmented_control::render(ui, view, &choices, style, Default::default());
+}
+```
+
+## Style
+
+Presets: `new`. Every field is public, so a preset can be changed before it is passed in. Most also come with a `_color` suffix, such as `new_color`, to take a color scale from the theme.
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `selected` | `button::Style` | Style of the picked choice; its background is the sliding indicator. |
+| `unselected` | `button::Style` | Style of the other choices. |
+| `track_fill` | `Color32` | Background of the track behind the choices. |
+| `track_stroke` | `Stroke` | Border of the track. |
+| `track_corner_radius` | `CornerRadius` | Corner rounding of the track. |
+| `track_padding` | `f32` | Space between the track's edge and the choices. |
+| `gap` | `f32` | Space between two choices. |
+| `animation` | `Option<Spring>` | How the indicator slides to a new choice; `None` moves it at once. |
+
+## Options
+
+| Field | Type | Default | Description |
+| --- | --- | --- | --- |
+| `disabled` | `bool` | `false` | Ignores input and draws dimmed. |
+
 > `with_state` in these examples is the gallery's helper: it keeps a value between frames, as your app would keep it in its own state.

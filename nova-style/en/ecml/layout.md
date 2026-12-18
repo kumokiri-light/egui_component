@@ -75,3 +75,32 @@ Like egui's Button, a button fills its justified slot, while text keeps its `siz
 Every setting affects only the layout and its descendants; the bools, sizes, spacing and opacity also take a colon expression. Horizontal layouts start at one control's `height` and grow with content. Layout does not scroll or clip children. Only layout, frame, template, card, slot and imported components accept child elements.
 
 With an `id`, a layout reports its response, and so the region it allocated, to `View::response` in Rust.
+
+## Attributes
+
+Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-if`, `e-else` and `e-for`; see [Syntax](syntax.md). Each attribute also takes a colon expression, such as `:size`, unless marked otherwise.
+
+### Properties
+
+| Attribute | Values | Default | Description |
+| --- | --- | --- | --- |
+| `main_dir` | `top_down`, `bottom_up`, `left_to_right`, `right_to_left` | `top_down` | Direction children are placed in. Takes no `:` form. |
+| `main_wrap` | `bool` | `false` | Starts a new row when the next child does not fit. |
+| `main_align` | `min`, `center`, `max` | `min` | Where children sit along the main axis. Takes no `:` form. |
+| `main_justify` | `bool` | `false` | Gives each child's slot the whole main axis. |
+| `cross_align` | `min`, `center`, `max` | `min` | Where children sit across the main axis. Takes no `:` form. |
+| `cross_justify` | `bool` | `false` | Gives each child's slot the whole cross axis. |
+| `width` | length (`f32`) | fits the content | Sets both the smallest and largest width. |
+| `min_width` | length (`f32`) | none | Smallest width. |
+| `max_width` | length (`f32`) | none | Largest width. |
+| `height` | length (`f32`) | fits the content | Sets both the smallest and largest height. |
+| `min_height` | length (`f32`) | none | Smallest height. |
+| `max_height` | length (`f32`) | none | Largest height. |
+| `take_available_width` | `bool` | `false` | Fills the rest of the width. |
+| `take_available_height` | `bool` | `false` | Fills the rest of the height. |
+| `item_spacing.x` | length (`f32`) | the parent's | Space between children side by side. |
+| `item_spacing.y` | length (`f32`) | the parent's | Space between children one above another. |
+| `disabled` | `bool` | `false` | Disables every child. |
+| `opacity` | `0.0` to `1.0` | `1.0` | Fades the children. |
+
+

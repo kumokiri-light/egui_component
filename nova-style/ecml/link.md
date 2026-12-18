@@ -36,3 +36,27 @@ Text that opens an address or runs a handler.
 On the Web, `same_tab` replaces the page and with it the running app, so use `new_tab` for links that leave it; native apps open every link in the system browser, so both work the same there, and a click with Cmd or Ctrl held always opens a new tab. `none` opens nothing: handle `@click` instead, for a route inside the app.
 
 `variant` is text (default) or subtle, quieter and underlined only on hover, or a button's `solid`, `surface`, `outline` or `ghost`, which also take `size`; `color` takes a theme scale such as `$theme.colors.green` for every `variant`. `:icon_right` adds an icon after the text, and `aria_label` names the link for screen readers, required when it has no text. `@click` runs whether or not the link opens.
+
+## Attributes
+
+Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-if`, `e-else` and `e-for`; see [Syntax](syntax.md). Each attribute also takes a colon expression, such as `:size`, unless marked otherwise.
+
+### Properties
+
+| Attribute | Values | Default | Description |
+| --- | --- | --- | --- |
+| `href` | text, interpolated | required | The URL it opens. |
+| `open` | `same_tab`, `new_tab`, `none` | `same_tab` | Where it opens; `none` opens nothing, for `@click` to handle. |
+| `variant` | `text`, `subtle`, `solid`, `surface`, `outline`, `ghost` | `text` | Look; the last four draw a button. |
+| `size` | `xs`, `sm`, `md`, `lg` | `md` | Size of a button link. |
+| `color` | color scale, such as `$theme.colors.green` | `primary` | Colors it. |
+| `icon_right` | icon bound with `.bind`, or `cond ? a : b` | none | Icon after the text. |
+| `aria_label` | text, interpolated | the text | Screen reader name; needed when it has no text. |
+
+### Events
+
+| Event | Fires when |
+| --- | --- |
+| `@click` | It is clicked, whether or not it opens. |
+
+

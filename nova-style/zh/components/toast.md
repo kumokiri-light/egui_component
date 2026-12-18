@@ -18,3 +18,65 @@ pub fn preview(ui: &mut egui::Ui, theme: &Theme) {
     });
 }
 ```
+
+## API
+
+```rust
+pub fn set_position(ctx: &Context, position: ToastPosition)
+
+pub fn create(ctx: &Context, message: impl Into<String>, kind: ToastKind)
+
+pub fn custom(
+    ctx: &Context,
+    kind: ToastKind,
+    duration: Option<Duration>,
+    announcement: Option<&str>,
+    content: impl Fn(&mut Ui, &Theme) + Send + Sync + 'static,
+) -> u64
+
+pub fn dismiss(ctx: &Context, id: u64)
+
+pub fn info(ctx: &Context, message: impl Into<String>)
+
+pub fn success(ctx: &Context, message: impl Into<String>)
+
+pub fn warning(ctx: &Context, message: impl Into<String>)
+
+pub fn error(ctx: &Context, message: impl Into<String>)
+
+pub fn renderer(ui: &mut Ui, theme: &Theme)
+```
+
+| 函数 | 说明 |
+| --- | --- |
+| `set_position` | toast 显示的位置。 |
+| `create` | 显示某种类型的消息。 |
+| `custom` | 显示任意内容；返回它的 id。 |
+| `dismiss` | 按 id 关闭一个 toast。 |
+| `info` | 显示一条提示消息。 |
+| `success` | 显示一条成功消息。 |
+| `warning` | 显示一条警告。 |
+| `error` | 显示一条错误。 |
+| `renderer` | 绘制 toast；每帧在其余界面之后调用一次。 |
+
+最小示例：
+
+```rust
+pub fn toast(ui: &mut Ui) {
+    if ui.button("Save").clicked() {
+        toast::success(ui.ctx(), "Changes saved");
+    }
+}
+```
+
+### `Toast`
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `id` | `u64` | 它的 id，用于 `dismiss`。 |
+| `kind` | `ToastKind` | info、success、warning 或 error。 |
+| `message` | `String` | 消息。 |
+| `created_at` | `Instant` | 显示的时间。 |
+| `duration` | `Duration` | 持续多久。 |
+
+

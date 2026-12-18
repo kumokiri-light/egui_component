@@ -38,47 +38,77 @@
 
 `color` はインジケーターの色スケール（`$theme.colors.red` など、既定は primary）です。`animation` はインジケーターが新しい選択肢へ動く方法で、`smooth`、`snappy`（既定）、`bouncy`、またはすぐに移動する `none` です。どちらもコロンを付けて式を書けます。選択肢は溝の上に並び、溝は下の `track_*` フィールドで設定します。
 
-## スタイルフィールド
+## 属性
 
-コンポーネントの Rust `Style` の各フィールドは、フィールドのパスを名前とする属性になり、`color` が作るプリセットの上に適用されます。
+これらのほか、要素は `id`、`visible` とディレクティブ `e-if`、`e-else-if`、`e-else`、`e-for` を受け付ける。[構文](syntax.md)を参照。特に記載がなければ、どの属性も `:size` のようなコロン式を受け付ける。
 
-`Stroke` は `.width` と `.color`、`corner_radius` と余白は全体または一部（`.nw` や `.left` など）で書き、一部の指定が全体より優先されます。色は `$theme` の色、長さは `f32`、角丸は `u8`、余白は `i8`、フォントの太さは `<text>` と同じく `medium` や `bold` などの名前です。どのフィールドもコロンを付けて式を書けます。
+### 基本の属性
 
-`focus_ring` はテーマに任せます。このタグが受け付けるもの:
+| 属性 | 値 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `color` | `$theme.colors.red` などのカラースケール | `primary` | インジケーターの色。 |
+| `animation` | `smooth`、`snappy`、`bouncy`、`none` | `snappy` | インジケーターが新しい選択肢へ動く方法。 |
+| `disabled` | `bool` | `false` | 入力を受け付けず、薄く描く。 |
 
-```text
-selected.padding_x
-selected.height
-selected.corner_radius (.nw, .ne, .sw, .se)
-selected.text_size
-selected.font_weight
-selected.icon_size
-selected.gap
-selected.content_align
-selected.palette.normal_bg
-selected.palette.hover_bg
-selected.palette.active_bg
-selected.palette.text_color
-selected.palette.stroke.width
-selected.palette.stroke.color
-unselected.padding_x
-unselected.height
-unselected.corner_radius (.nw, .ne, .sw, .se)
-unselected.text_size
-unselected.font_weight
-unselected.icon_size
-unselected.gap
-unselected.content_align
-unselected.palette.normal_bg
-unselected.palette.hover_bg
-unselected.palette.active_bg
-unselected.palette.text_color
-unselected.palette.stroke.width
-unselected.palette.stroke.color
-track_fill
-track_stroke.width
-track_stroke.color
-track_corner_radius (.nw, .ne, .sw, .se)
-track_padding
-gap
-```
+### バインディング
+
+| 属性 | 型 | 説明 |
+| --- | --- | --- |
+| `e-model` | `String` | 選んだ選択肢の `value`。 |
+
+### スタイルフィールド
+
+コンポーネントの Rust `Style` の各フィールドは、そのパスを名前とする属性になる。`size`、`variant`、`color` が作るプリセットの上に適用され、コロン式も使える。`corner_radius` や余白は全体を指定すると全辺に、`.nw` や `.left` のような部分を指定するとその辺だけに効く。`focus_ring` はテーマに任せる。
+
+| フィールド | 型 |
+| --- | --- |
+| `selected.padding_x` | 長さ（`f32`） |
+| `selected.height` | 長さ（`f32`） |
+| `selected.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
+| `selected.text_size` | 長さ（`f32`） |
+| `selected.font_weight` | `medium` などのフォントウェイト |
+| `selected.icon_size` | 長さ（`f32`） |
+| `selected.gap` | 長さ（`f32`） |
+| `selected.content_align` | `min`、`center`、`max` |
+| `selected.palette.normal_bg` | `$theme` の色 |
+| `selected.palette.hover_bg` | `$theme` の色 |
+| `selected.palette.active_bg` | `$theme` の色 |
+| `selected.palette.text_color` | `$theme` の色 |
+| `selected.palette.stroke.width` | 長さ（`f32`） |
+| `selected.palette.stroke.color` | `$theme` の色 |
+| `unselected.padding_x` | 長さ（`f32`） |
+| `unselected.height` | 長さ（`f32`） |
+| `unselected.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
+| `unselected.text_size` | 長さ（`f32`） |
+| `unselected.font_weight` | `medium` などのフォントウェイト |
+| `unselected.icon_size` | 長さ（`f32`） |
+| `unselected.gap` | 長さ（`f32`） |
+| `unselected.content_align` | `min`、`center`、`max` |
+| `unselected.palette.normal_bg` | `$theme` の色 |
+| `unselected.palette.hover_bg` | `$theme` の色 |
+| `unselected.palette.active_bg` | `$theme` の色 |
+| `unselected.palette.text_color` | `$theme` の色 |
+| `unselected.palette.stroke.width` | 長さ（`f32`） |
+| `unselected.palette.stroke.color` | `$theme` の色 |
+| `track_fill` | `$theme` の色 |
+| `track_stroke.width` | 長さ（`f32`） |
+| `track_stroke.color` | `$theme` の色 |
+| `track_corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
+| `track_padding` | 長さ（`f32`） |
+| `gap` | 長さ（`f32`） |
+
+
+
+## `<choice>` の属性
+
+これらのほか、要素は `id`、`visible` とディレクティブ `e-if`、`e-else-if`、`e-else`、`e-for` を受け付ける。[構文](syntax.md)を参照。特に記載がなければ、どの属性も `:size` のようなコロン式を受け付ける。
+
+### 基本の属性
+
+| 属性 | 値 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `value` | 文字 | 必須 | 選ばれたときにモデルが取る値。グループ内で一意にする。 |
+| `icon` | `.bind` したアイコン、または `cond ? a : b` | なし | 文字の前のアイコン。`select` では使えない。 |
+| `aria_label` | 文字、補間可 | なし | アイコンだけの選択肢のスクリーンリーダー用の名前。 |
+
+

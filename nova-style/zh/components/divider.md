@@ -15,3 +15,36 @@ pub fn preview(ui: &mut egui::Ui, theme: &Theme) {
     ui.label("Sign in with a passkey.");
 }
 ```
+
+## API
+
+```rust
+pub fn render(ui: &mut Ui, content: impl FnOnce(&mut Ui) -> egui::Response, style: Style)
+```
+
+``render`` 的参数：
+
+| 参数 | 类型 | 说明 |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | 绘制所在的 `Ui`。 |
+| `content` | `impl FnOnce(&mut Ui) -> egui::Response` | 绘制线条中间的内容，例如一个标签。 |
+| `style` | `Style` | 外观；从预设开始。 |
+
+最小示例：
+
+```rust
+pub fn divider(ui: &mut Ui) {
+    divider::render(ui, |ui| ui.label("or"), divider::Style::new());
+}
+```
+
+## Style
+
+预设：`new`。所有字段都是公开的，传入前可以修改预设。
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `ratio` | `f32` | 线条长度占宽度的比例。 |
+| `content_padding` | `f32` | 内容两侧的留白。 |
+
+

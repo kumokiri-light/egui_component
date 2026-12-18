@@ -61,40 +61,76 @@ String の model にバインドする 1 行または複数行の入力欄。
 </layout>
 ```
 
-## スタイルフィールド
+## 属性
 
-コンポーネントの Rust `Style` の各フィールドは、フィールドのパスを名前とする属性になり、`size`、`variant`、`color` が作るプリセットの上に適用されます。
+これらのほか、要素は `id`、`visible` とディレクティブ `e-if`、`e-else-if`、`e-else`、`e-for` を受け付ける。[構文](syntax.md)を参照。特に記載がなければ、どの属性も `:size` のようなコロン式を受け付ける。
 
-`Stroke` は `.width` と `.color`、`corner_radius` と余白は全体または一部（`.nw` や `.left` など）で書き、一部の指定が全体より優先されます。色は `$theme` の色、長さは `f32`、角丸は `u8`、余白は `i8` です。どのフィールドもコロンを付けて式を書けます。
+### 基本の属性
 
-`focus_ring` はテーマに任せます。このタグが受け付けるもの:
+| 属性 | 値 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `size` | `xs`、`sm`、`md`、`lg` | `md` | サイズのプリセット。 |
+| `variant` | `subtle`、`outline`、`flushed` | `outline` | 見た目のプリセット。 |
+| `color` | `$theme.colors.green` などのカラースケール | `primary` | 色を付ける。 |
+| `width` | 長さ（`f32`） | 使える幅 | 固定幅。 |
+| `placeholder` | 文字、補間可 | なし | 何も入っていないときに表示する。 |
+| `disabled` | `bool` | `false` | 入力を受け付けず、薄く描く。 |
+| `read_only` | `bool` | `false` | フォーカス、選択、コピーはできるが編集はできない。イベントは発生しない。 |
+| `is_invalid` | `bool` | `false` | 無効な値の枠線を描き、スクリーンリーダーに値が無効だと伝える。 |
+| `input_type` | `text`、`password` | `text` | `password` は文字を隠し、表示ボタンを付ける。1 行のみ。 |
+| `password_toggle_aria_label` | 文字、補間可 | `Show password` | 表示ボタンのスクリーンリーダー用の名前。 |
+| `aria_label` | 文字、補間可 | なし | スクリーンリーダー用の名前。描画はされない。 |
+| `multiline` | 属性名だけ、または `true`、`false` | `false` | 複数行。Enter で改行する。 `:` 形式は使えない。 |
+| `rows` | 1 以上の整数 | `4` | 複数行の入力欄が最低限表示する行数。 |
+| `max_rows` | 整数、または `none` | `5` | 複数行の入力欄がスクロールし始めるまでに伸びる行数。 |
+| `autofocus` | `true`、`false` | `false` | 表示されたときにフォーカスを取る。 `:` 形式は使えない。 |
 
-```text
-padding_x
-height
-corner_radius (.nw, .ne, .sw, .se)
-text_size
-palette.normal_bg
-palette.hover_bg
-palette.focus_bg
-palette.text_color
-palette.placeholder_color
-palette.border_stroke.width
-palette.border_stroke.color
-palette.hover_stroke.width
-palette.hover_stroke.color
-palette.focus_stroke.width
-palette.focus_stroke.color
-palette.invalid_stroke.width
-palette.invalid_stroke.color
-password_toggle_style.width
-password_toggle_style.height
-password_toggle_style.icon_size
-password_toggle_style.corner_radius (.nw, .ne, .sw, .se)
-password_toggle_style.palette.normal_bg
-password_toggle_style.palette.hover_bg
-password_toggle_style.palette.active_bg
-password_toggle_style.palette.text_color
-password_toggle_style.palette.stroke.width
-password_toggle_style.palette.stroke.color
-```
+### バインディング
+
+| 属性 | 型 | 説明 |
+| --- | --- | --- |
+| `e-model` | `String` | 文字。その場で編集される。 |
+
+### イベント
+
+| イベント | 発生するタイミング |
+| --- | --- |
+| `@submit` | Enter が押されたとき。入力欄はフォーカスを保つ。1 行のみ。 |
+| `@cancel` | Escape が押されたとき。 |
+| `@blur` | それ以外の方法でフォーカスを失ったとき、または押されたキーのハンドラーがないとき。 |
+
+### スタイルフィールド
+
+コンポーネントの Rust `Style` の各フィールドは、そのパスを名前とする属性になる。`size`、`variant`、`color` が作るプリセットの上に適用され、コロン式も使える。`corner_radius` や余白は全体を指定すると全辺に、`.nw` や `.left` のような部分を指定するとその辺だけに効く。`focus_ring` はテーマに任せる。
+
+| フィールド | 型 |
+| --- | --- |
+| `padding_x` | 長さ（`f32`） |
+| `height` | 長さ（`f32`） |
+| `corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
+| `text_size` | 長さ（`f32`） |
+| `palette.normal_bg` | `$theme` の色 |
+| `palette.hover_bg` | `$theme` の色 |
+| `palette.focus_bg` | `$theme` の色 |
+| `palette.text_color` | `$theme` の色 |
+| `palette.placeholder_color` | `$theme` の色 |
+| `palette.border_stroke.width` | 長さ（`f32`） |
+| `palette.border_stroke.color` | `$theme` の色 |
+| `palette.hover_stroke.width` | 長さ（`f32`） |
+| `palette.hover_stroke.color` | `$theme` の色 |
+| `palette.focus_stroke.width` | 長さ（`f32`） |
+| `palette.focus_stroke.color` | `$theme` の色 |
+| `palette.invalid_stroke.width` | 長さ（`f32`） |
+| `palette.invalid_stroke.color` | `$theme` の色 |
+| `password_toggle_style.width` | 長さ（`f32`） |
+| `password_toggle_style.height` | 長さ（`f32`） |
+| `password_toggle_style.icon_size` | 長さ（`f32`） |
+| `password_toggle_style.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
+| `password_toggle_style.palette.normal_bg` | `$theme` の色 |
+| `password_toggle_style.palette.hover_bg` | `$theme` の色 |
+| `password_toggle_style.palette.active_bg` | `$theme` の色 |
+| `password_toggle_style.palette.text_color` | `$theme` の色 |
+| `password_toggle_style.palette.stroke.width` | 長さ（`f32`） |
+| `password_toggle_style.palette.stroke.color` | `$theme` の色 |
+
+

@@ -34,45 +34,77 @@
 
 `color` 设置指示块的颜色色阶，如 `$theme.colors.red`（默认 primary）。`animation` 设置指示块滑到新选项的方式：`smooth`、`snappy`（默认）、`bouncy`，或 `none` 直接跳过去。两者都可以加冒号写表达式。选项排在一条底槽上，底槽由下面的 `track_*` 字段设置。
 
-## 样式字段
+## 属性
 
-组件 Rust `Style` 的每个字段都是一个属性，属性名就是字段路径，在 `color` 构造的预设之上生效。`Stroke` 写成 `.width` 和 `.color`；`corner_radius` 和边距可以写整体，也可以写单个部分（如 `.nw`、`.left`），单个部分优先于整体。
+除了下面这些，元素还接受 `id`、`visible` 以及指令 `e-if`、`e-else-if`、`e-else` 和 `e-for`，见[语法](syntax.md)。除非另有标注，每个属性也接受冒号表达式，例如 `:size`。
 
-颜色是 `$theme` 颜色，长度为 `f32`，圆角为 `u8`，边距为 `i8`，字重和 `<text>` 一样写名字，如 `medium`、`bold`。每个字段也都可以加冒号写表达式。`focus_ring` 交给主题设置。这个标签接受：
+### 基本属性
 
-```text
-selected.padding_x
-selected.height
-selected.corner_radius (.nw, .ne, .sw, .se)
-selected.text_size
-selected.font_weight
-selected.icon_size
-selected.gap
-selected.content_align
-selected.palette.normal_bg
-selected.palette.hover_bg
-selected.palette.active_bg
-selected.palette.text_color
-selected.palette.stroke.width
-selected.palette.stroke.color
-unselected.padding_x
-unselected.height
-unselected.corner_radius (.nw, .ne, .sw, .se)
-unselected.text_size
-unselected.font_weight
-unselected.icon_size
-unselected.gap
-unselected.content_align
-unselected.palette.normal_bg
-unselected.palette.hover_bg
-unselected.palette.active_bg
-unselected.palette.text_color
-unselected.palette.stroke.width
-unselected.palette.stroke.color
-track_fill
-track_stroke.width
-track_stroke.color
-track_corner_radius (.nw, .ne, .sw, .se)
-track_padding
-gap
-```
+| 属性 | 取值 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `color` | 色阶，例如 `$theme.colors.red` | `primary` | 指示块的颜色。 |
+| `animation` | `smooth`、`snappy`、`bouncy`、`none` | `snappy` | 指示块如何滑到新选项。 |
+| `disabled` | `bool` | `false` | 不响应输入，并画成变暗的样子。 |
+
+### 绑定
+
+| 属性 | 类型 | 说明 |
+| --- | --- | --- |
+| `e-model` | `String` | 选中项的 `value`。 |
+
+### 样式字段
+
+组件 Rust `Style` 的每个字段都是一个属性，名称就是字段路径。它覆盖在 `size`、`variant` 和 `color` 生成的预设之上，也接受冒号表达式。`corner_radius` 或边距写整体时设置所有边，写 `.nw`、`.left` 这样的部分时只覆盖那一边。`focus_ring` 交给主题。
+
+| 字段 | 类型 |
+| --- | --- |
+| `selected.padding_x` | 长度（`f32`） |
+| `selected.height` | 长度（`f32`） |
+| `selected.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |
+| `selected.text_size` | 长度（`f32`） |
+| `selected.font_weight` | 字重，例如 `medium` |
+| `selected.icon_size` | 长度（`f32`） |
+| `selected.gap` | 长度（`f32`） |
+| `selected.content_align` | `min`、`center` 或 `max` |
+| `selected.palette.normal_bg` | `$theme` 颜色 |
+| `selected.palette.hover_bg` | `$theme` 颜色 |
+| `selected.palette.active_bg` | `$theme` 颜色 |
+| `selected.palette.text_color` | `$theme` 颜色 |
+| `selected.palette.stroke.width` | 长度（`f32`） |
+| `selected.palette.stroke.color` | `$theme` 颜色 |
+| `unselected.padding_x` | 长度（`f32`） |
+| `unselected.height` | 长度（`f32`） |
+| `unselected.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |
+| `unselected.text_size` | 长度（`f32`） |
+| `unselected.font_weight` | 字重，例如 `medium` |
+| `unselected.icon_size` | 长度（`f32`） |
+| `unselected.gap` | 长度（`f32`） |
+| `unselected.content_align` | `min`、`center` 或 `max` |
+| `unselected.palette.normal_bg` | `$theme` 颜色 |
+| `unselected.palette.hover_bg` | `$theme` 颜色 |
+| `unselected.palette.active_bg` | `$theme` 颜色 |
+| `unselected.palette.text_color` | `$theme` 颜色 |
+| `unselected.palette.stroke.width` | 长度（`f32`） |
+| `unselected.palette.stroke.color` | `$theme` 颜色 |
+| `track_fill` | `$theme` 颜色 |
+| `track_stroke.width` | 长度（`f32`） |
+| `track_stroke.color` | `$theme` 颜色 |
+| `track_corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |
+| `track_padding` | 长度（`f32`） |
+| `gap` | 长度（`f32`） |
+
+
+
+## `<choice>` 的属性
+
+除了下面这些，元素还接受 `id`、`visible` 以及指令 `e-if`、`e-else-if`、`e-else` 和 `e-for`，见[语法](syntax.md)。除非另有标注，每个属性也接受冒号表达式，例如 `:size`。
+
+### 基本属性
+
+| 属性 | 取值 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `value` | 文字 | 必填 | 选中时 model 取的值；在同组内唯一。 |
+| `icon` | 用 `.bind` 绑定的图标，或 `cond ? a : b` | 无 | 文字前的图标；在 `select` 里不可用。 |
+| `aria_label` | 文字，可插值 | 无 | 只显示图标的选项给屏幕阅读器读出的名称。 |
+
+

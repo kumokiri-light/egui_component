@@ -47,4 +47,52 @@ pub fn select_all(ui: &mut egui::Ui, theme: &Theme) {
 }
 ```
 
+## API
+
+```rust
+pub fn render(ui: &mut Ui, checked: &mut bool, style: Style, options: Options<'_>) -> Response
+```
+
+``render`` の引数：
+
+| 引数 | 型 | 説明 |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | 描画先の `Ui`。 |
+| `checked` | `&mut bool` | 値。クリックで反転する。 |
+| `style` | `Style` | 見た目。プリセットから始める。 |
+| `options` | `Options<'_>` | 見た目以外の動作。既定値は `Default::default()`。 |
+
+最小の例：
+
+```rust
+pub fn checkbox(ui: &mut Ui, theme: &Theme, agreed: &mut bool) {
+    let options = checkbox::Options::default().label("I agree to the terms");
+    checkbox::render(ui, agreed, checkbox::Style::new_md(theme), options);
+}
+```
+
+## Style
+
+プリセット：`new` `new_sm` `new_md` `new_lg`。フィールドはすべて公開されているので、渡す前にプリセットを変更できる。 多くは `new_sm_color` のような `_color` 付きの版もあり、テーマのカラースケールで色を付ける。
+
+| フィールド | 型 | 説明 |
+| --- | --- | --- |
+| `box_size` | `f32` | ボックスのサイズ。 |
+| `corner_radius` | `CornerRadius` | 角丸。 |
+| `checked_bg` | `Color32` | チェック中のボックスの色。 |
+| `border_color` | `Color32` | 未チェックのボックスの枠線。 |
+| `check_color` | `Color32` | チェックマークの色。 |
+| `label_style` | `text::Style` | ラベルの文字のスタイル。 |
+| `gap` | `f32` | ボックスとラベルの間隔。 |
+| `focus_ring` | `FocusRing` | キーボードフォーカス中に描くリング。 |
+
+## Options
+
+| フィールド | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `disabled` | `bool` | `false` | 入力を受け付けず、薄く描く。 |
+| `indeterminate` | `bool` | `false` | 一部だけチェックされたグループに横線を表示する。クリックでチェックになる。 |
+| `label` | `Option<&'a str>` | `None` | ボックスの横の文字。文字をクリックしても切り替わる。 |
+| `aria_label` | `Option<&'a str>` | `None` | `aria-label` にあたるスクリーンリーダー用の名前。描画はされない。 |
+
 > 例の `with_state` はギャラリーの補助関数で、フレーム間で値を保持します。実際のアプリでは、その値を自分の状態に持ちます。

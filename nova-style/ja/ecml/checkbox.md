@@ -26,19 +26,43 @@
 
 `label_style.size`、`font_weight`、`color`、`underline`、`strikethrough`、`font_family` は `text` と同じ値でテキストのスタイルを設定します。
 
-## スタイルフィールド
+## 属性
 
-コンポーネントの Rust `Style` の各フィールドは、フィールドのパスを名前とする属性になり、`size`、`variant`、`color` が作るプリセットの上に適用されます。
+これらのほか、要素は `id`、`visible` とディレクティブ `e-if`、`e-else-if`、`e-else`、`e-for` を受け付ける。[構文](syntax.md)を参照。特に記載がなければ、どの属性も `:size` のようなコロン式を受け付ける。
 
-`Stroke` は `.width` と `.color`、`corner_radius` と余白は全体または一部（`.nw` や `.left` など）で書き、一部の指定が全体より優先されます。色は `$theme` の色、長さは `f32`、角丸は `u8`、余白は `i8` です。どのフィールドもコロンを付けて式を書けます。
+### 基本の属性
 
-`focus_ring` はテーマに任せます。このタグが受け付けるもの:
+| 属性 | 値 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `size` | `sm`、`md`、`lg` | `md` | サイズのプリセット。 |
+| `color` | カラースケール | `primary` | チェック中のボックスの色。 |
+| `disabled` | `bool` | `false` | 入力を受け付けず、薄く描く。 |
+| `indeterminate` | `bool` | `false` | 一部だけチェックされたグループに横線を表示する。クリックでチェックになる。 |
+| `aria_label` | 文字、補間可 | ラベルの文字 | 文字の代わりにスクリーンリーダーが読む名前。 |
+| `label_style.size` | `text` と同じ文字サイズ | `md` | ラベルの文字サイズ。 |
+| `label_style.font_weight` | `thin`〜`black` | サイズによる | ラベルの太さ。 |
+| `label_style.color` | `$theme` の色 | 文字色 | ラベルの色。 |
+| `label_style.underline` | `bool` | `false` | ラベルの下線。 |
+| `label_style.strikethrough` | `bool` | `false` | ラベルの取り消し線。 |
+| `label_style.font_family` | `FontManager` に登録したファミリー | 既定のフォント | ラベルのフォント。 |
 
-```text
-box_size
-corner_radius (.nw, .ne, .sw, .se)
-checked_bg
-border_color
-check_color
-gap
-```
+### バインディング
+
+| 属性 | 型 | 説明 |
+| --- | --- | --- |
+| `e-model` | `bool` | チェックされているか。 |
+
+### スタイルフィールド
+
+コンポーネントの Rust `Style` の各フィールドは、そのパスを名前とする属性になる。`size`、`variant`、`color` が作るプリセットの上に適用され、コロン式も使える。`corner_radius` や余白は全体を指定すると全辺に、`.nw` や `.left` のような部分を指定するとその辺だけに効く。`focus_ring` はテーマに任せる。
+
+| フィールド | 型 |
+| --- | --- |
+| `box_size` | 長さ（`f32`） |
+| `corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
+| `checked_bg` | `$theme` の色 |
+| `border_color` | `$theme` の色 |
+| `check_color` | `$theme` の色 |
+| `gap` | 長さ（`f32`） |
+
+

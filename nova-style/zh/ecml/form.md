@@ -54,3 +54,22 @@
 表单里的 `@click="$submit"`（或任何处理器属性）会校验所有字段，全部通过后执行 `@submit`；在单行输入框里按 Enter 也会提交，除非 `submit_on_enter` 为 `false`。`$reset` 会清除提交尝试并执行 `@reset`，由 Rust 恢复草稿。
 
 在表单外面，例如对话框的 `footer` 里，按钮用 `id` 指定表单：`$submit.<id>` 和 `$reset.<id>`。表单不能嵌套。
+
+## 属性
+
+除了下面这些，元素还接受 `id`、`visible` 以及指令 `e-if`、`e-else-if`、`e-else` 和 `e-for`，见[语法](syntax.md)。除非另有标注，每个属性也接受冒号表达式，例如 `:size`。
+
+### 基本属性
+
+| 属性 | 取值 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `submit_on_enter` | `bool` | `true` | 在单行输入框里按 Enter 提交。 |
+
+### 事件
+
+| 事件 | 触发时机 |
+| --- | --- |
+| `@submit` | `$submit` 之后所有字段都通过了校验。 |
+| `@reset` | 执行了 `$reset`，用于恢复草稿。 |
+
+

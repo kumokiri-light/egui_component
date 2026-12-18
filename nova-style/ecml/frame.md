@@ -40,17 +40,21 @@ fill and `stroke.color` take a `$theme` `color` path, or with a colon an express
 
 With an `id`, a frame reports its response to `View::response` in Rust; its rect covers the whole frame, outer margin included.
 
-## Style fields
+## Attributes
 
-Each field of the component's Rust `Style` is an attribute named by its field path, applied over the preset that `size`, `variant` and `color` build. A `Stroke` is `.width` and `.color`; a `corner_radius` or margin is the whole value or one part, such as `.nw` or `.left`, and a part wins over the whole. Colors are `$theme` colors, lengths `f32`, radii `u8` and margins `i8`.
+Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-if`, `e-else` and `e-for`; see [Syntax](syntax.md). Each attribute also takes a colon expression, such as `:size`, unless marked otherwise.
 
-Every field also takes a colon expression. `focus_ring` is left to the theme. This tag takes:
+### Style fields
 
-```text
-inner_margin (.left, .right, .top, .bottom)
-outer_margin (.left, .right, .top, .bottom)
-fill
-stroke.width
-stroke.color
-corner_radius (.nw, .ne, .sw, .se)
-```
+Each field of the component's Rust `Style` is an attribute named by its path. It applies over the preset that `size`, `variant` and `color` build, and also takes a colon expression. A `corner_radius` or margin sets every side, and a part such as `.nw` or `.left` overrides one. `focus_ring` is left to the theme.
+
+| Field | Type |
+| --- | --- |
+| `inner_margin` (`.left` `.right` `.top` `.bottom`) | margin (`i8`, -128 to 127) |
+| `outer_margin` (`.left` `.right` `.top` `.bottom`) | margin (`i8`, -128 to 127) |
+| `fill` | `$theme` color |
+| `stroke.width` | length (`f32`) |
+| `stroke.color` | `$theme` color |
+| `corner_radius` (`.nw` `.ne` `.sw` `.se`) | radius (`u8`, 0 to 255) |
+
+

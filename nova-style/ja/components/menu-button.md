@@ -57,3 +57,63 @@ pub fn icon(ui: &mut egui::Ui, theme: &Theme) {
     );
 }
 ```
+
+## API
+
+```rust
+pub fn render(
+    ui: &mut Ui,
+    id: egui::Id,
+    button_render: impl FnOnce(&mut Ui) -> Response,
+    menu_render: impl FnOnce(&mut Ui),
+    style: Style,
+    options: Options,
+)
+```
+
+``render`` の引数：
+
+| 引数 | 型 | 説明 |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | 描画先の `Ui`。 |
+| `id` | `egui::Id` | メニューが開いているかを保持する。 |
+| `button_render` | `impl FnOnce(&mut Ui) -> Response` | メニューを開くボタンを描く。 |
+| `menu_render` | `impl FnOnce(&mut Ui)` | メニューの内容を描く。 |
+| `style` | `Style` | 見た目。プリセットから始める。 |
+| `options` | `Options` | 見た目以外の動作。既定値は `Default::default()`。 |
+
+最小の例：
+
+```rust
+pub fn menu_button(ui: &mut Ui, theme: &Theme) {
+    menu_button::render(
+        ui,
+        ui.scope_id().with("actions"),
+        |ui| {
+            button::render(
+                ui,
+                "Actions",
+                button::Style::new_outline_md(theme),
+                Default::default(),
+            )
+        },
+        |ui| {
+            ui.label("Menu items");
+        },
+        menu_button::Style::new(theme),
+        menu_button::Options::default(),
+    );
+}
+```
+
+## Style
+
+プリセット：`new`。フィールドはすべて公開されているので、渡す前にプリセットを変更できる。
+
+## Options
+
+| フィールド | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `close_behavior` | `egui::PopupCloseBehavior` | `PopupCloseBehavior::CloseOnClick` | ポップアップを閉じるタイミング。 |
+
+

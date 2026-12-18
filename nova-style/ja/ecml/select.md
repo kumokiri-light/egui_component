@@ -36,41 +36,76 @@
 
 ループで生じた重複は描画時に報告され、最初のものだけが残ります。
 
-## スタイルフィールド
+## 属性
 
-コンポーネントの Rust `Style` の各フィールドは、フィールドのパスを名前とする属性になり、`size`、`variant`、`color` が作るプリセットの上に適用されます。
+これらのほか、要素は `id`、`visible` とディレクティブ `e-if`、`e-else-if`、`e-else`、`e-for` を受け付ける。[構文](syntax.md)を参照。特に記載がなければ、どの属性も `:size` のようなコロン式を受け付ける。
 
-`Stroke` は `.width` と `.color`、`corner_radius` と余白は全体または一部（`.nw` や `.left` など）で書き、一部の指定が全体より優先されます。色は `$theme` の色、長さは `f32`、角丸は `u8`、余白は `i8` です。どのフィールドもコロンを付けて式を書けます。
+### 基本の属性
 
-`focus_ring` はテーマに任せます。このタグが受け付けるもの:
+| 属性 | 値 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `size` | `xs`、`sm`、`md`、`lg` | `md` | サイズのプリセット。 |
+| `color` | `$theme.colors.green` などのカラースケール | `primary` | 色を付ける。 |
+| `width` | 長さ（`f32`） | 内容に合わせる | 固定幅。 |
+| `popup_max_height` | 長さ（`f32`） | `200.0` | この高さを超えるとポップアップがスクロールする。 |
+| `placeholder` | 文字、補間可 | なし | 何も入っていないときに表示する。 |
+| `disabled` | `bool` | `false` | 入力を受け付けず、薄く描く。 |
+| `is_invalid` | `bool` | `false` | 無効な値の枠線を描き、スクリーンリーダーに値が無効だと伝える。 |
+| `aria_label` | 文字、補間可 | なし | スクリーンリーダー用の名前。描画はされない。 |
 
-```text
-height
-padding_x
-corner_radius (.nw, .ne, .sw, .se)
-text_size
-icon_size
-gap
-palette.normal_bg
-palette.hover_bg
-palette.focus_bg
-palette.text_color
-palette.placeholder_color
-palette.border_stroke.width
-palette.border_stroke.color
-palette.hover_stroke.width
-palette.hover_stroke.color
-palette.focus_stroke.width
-palette.focus_stroke.color
-palette.invalid_stroke.width
-palette.invalid_stroke.color
-arrow_icon_size
-arrow_icon_color
-popup_gap
-popup_frame.inner_margin (.left, .right, .top, .bottom)
-popup_frame.outer_margin (.left, .right, .top, .bottom)
-popup_frame.fill
-popup_frame.stroke.width
-popup_frame.stroke.color
-popup_frame.corner_radius (.nw, .ne, .sw, .se)
-```
+### バインディング
+
+| 属性 | 型 | 説明 |
+| --- | --- | --- |
+| `e-model` | `String` または `Option<String>` | 選んだ選択肢の `value`。 |
+
+### スタイルフィールド
+
+コンポーネントの Rust `Style` の各フィールドは、そのパスを名前とする属性になる。`size`、`variant`、`color` が作るプリセットの上に適用され、コロン式も使える。`corner_radius` や余白は全体を指定すると全辺に、`.nw` や `.left` のような部分を指定するとその辺だけに効く。`focus_ring` はテーマに任せる。
+
+| フィールド | 型 |
+| --- | --- |
+| `height` | 長さ（`f32`） |
+| `padding_x` | 長さ（`f32`） |
+| `corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
+| `text_size` | 長さ（`f32`） |
+| `icon_size` | 長さ（`f32`） |
+| `gap` | 長さ（`f32`） |
+| `palette.normal_bg` | `$theme` の色 |
+| `palette.hover_bg` | `$theme` の色 |
+| `palette.focus_bg` | `$theme` の色 |
+| `palette.text_color` | `$theme` の色 |
+| `palette.placeholder_color` | `$theme` の色 |
+| `palette.border_stroke.width` | 長さ（`f32`） |
+| `palette.border_stroke.color` | `$theme` の色 |
+| `palette.hover_stroke.width` | 長さ（`f32`） |
+| `palette.hover_stroke.color` | `$theme` の色 |
+| `palette.focus_stroke.width` | 長さ（`f32`） |
+| `palette.focus_stroke.color` | `$theme` の色 |
+| `palette.invalid_stroke.width` | 長さ（`f32`） |
+| `palette.invalid_stroke.color` | `$theme` の色 |
+| `arrow_icon_size` | 長さ（`f32`） |
+| `arrow_icon_color` | `$theme` の色 |
+| `popup_gap` | 長さ（`f32`） |
+| `popup_frame.inner_margin` (`.left` `.right` `.top` `.bottom`) | 余白（`i8`、-128〜127） |
+| `popup_frame.outer_margin` (`.left` `.right` `.top` `.bottom`) | 余白（`i8`、-128〜127） |
+| `popup_frame.fill` | `$theme` の色 |
+| `popup_frame.stroke.width` | 長さ（`f32`） |
+| `popup_frame.stroke.color` | `$theme` の色 |
+| `popup_frame.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
+
+
+
+## `<choice>` の属性
+
+これらのほか、要素は `id`、`visible` とディレクティブ `e-if`、`e-else-if`、`e-else`、`e-for` を受け付ける。[構文](syntax.md)を参照。特に記載がなければ、どの属性も `:size` のようなコロン式を受け付ける。
+
+### 基本の属性
+
+| 属性 | 値 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `value` | 文字 | 必須 | 選ばれたときにモデルが取る値。グループ内で一意にする。 |
+| `icon` | `.bind` したアイコン、または `cond ? a : b` | なし | 文字の前のアイコン。`select` では使えない。 |
+| `aria_label` | 文字、補間可 | なし | アイコンだけの選択肢のスクリーンリーダー用の名前。 |
+
+

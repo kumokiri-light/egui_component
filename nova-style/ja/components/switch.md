@@ -42,4 +42,48 @@ pub fn sizes(ui: &mut egui::Ui, theme: &Theme) {
 }
 ```
 
+## API
+
+```rust
+pub fn render(ui: &mut Ui, on: &mut bool, style: Style, options: Options<'_>) -> Response
+```
+
+``render`` の引数：
+
+| 引数 | 型 | 説明 |
+| --- | --- | --- |
+| `ui` | `&mut Ui` | 描画先の `Ui`。 |
+| `on` | `&mut bool` | 値。クリックで反転する。 |
+| `style` | `Style` | 見た目。プリセットから始める。 |
+| `options` | `Options<'_>` | 見た目以外の動作。既定値は `Default::default()`。 |
+
+最小の例：
+
+```rust
+pub fn switch(ui: &mut Ui, theme: &Theme, dark_mode: &mut bool) {
+    let options = switch::Options::default().aria_label("Dark mode");
+    switch::render(ui, dark_mode, switch::Style::new_md(theme), options);
+}
+```
+
+## Style
+
+プリセット：`new` `new_sm` `new_md` `new_lg`。フィールドはすべて公開されているので、渡す前にプリセットを変更できる。 多くは `new_sm_color` のような `_color` 付きの版もあり、テーマのカラースケールで色を付ける。
+
+| フィールド | 型 | 説明 |
+| --- | --- | --- |
+| `focus_ring` | `FocusRing` | キーボードフォーカス中に描くリング。 |
+| `height` | `f32` | トラックの高さ。 |
+| `width` | `f32` | トラックの幅。 |
+| `on_bg` | `Color32` | オンのときのトラックの色。 |
+| `off_bg` | `Color32` | オフのときのトラックの色。 |
+| `knob_color` | `Color32` | つまみの色。 |
+
+## Options
+
+| フィールド | 型 | 既定値 | 説明 |
+| --- | --- | --- | --- |
+| `disabled` | `bool` | `false` | 入力を受け付けず、薄く描く。 |
+| `aria_label` | `Option<&'a str>` | `None` | `aria-label` にあたるスクリーンリーダー用の名前。描画はされない。 |
+
 > 例の `with_state` はギャラリーの補助関数で、フレーム間で値を保持します。実際のアプリでは、その値を自分の状態に持ちます。
