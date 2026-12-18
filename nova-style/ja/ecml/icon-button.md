@@ -17,11 +17,12 @@
         <icon_button size="md" variant="outline" :icon="settings" aria_label="Settings, md" />
         <icon_button size="lg" variant="outline" :icon="settings" aria_label="Settings, lg" />
     </layout>
-    <!-- tooltip shows while the pointer is over it or it has keyboard focus. -->
+    <!-- A <tooltip> shows while the pointer is over it or it has keyboard focus. -->
     <layout main_dir="left_to_right" item_spacing.x="8.0" cross_align="center">
-        <icon_button variant="outline" :icon="enabled ? sun : moon"
-                     :aria_label="enabled ? 'Turn off' : 'Turn on'"
-                     :tooltip="enabled ? 'Turn off' : 'Turn on'" @click="toggle_enabled" />
+        <tooltip :text="enabled ? 'Turn off' : 'Turn on'">
+            <icon_button variant="outline" :icon="enabled ? sun : moon"
+                         :aria_label="enabled ? 'Turn off' : 'Turn on'" @click="toggle_enabled" />
+        </tooltip>
         <text>enabled = {{ enabled }}</text>
     </layout>
 </layout>
@@ -33,7 +34,7 @@
 
 ボタンに見えるテキストがないため `aria_label` も必須で、補間も使えます。`size`（`xs`、`sm`、`md`、`lg`）、`variant`（`solid`、`surface`、`outline`、`ghost`）、`color`（`$theme.colors.red` のようなカラースケール。
 
-既定は `primary`）、`tooltip`、`@click` を受け付け、いずれもコロンを付けても使えます。`tooltip` はポインタが乗っているときやキーボードフォーカスがあるときにテキストを表示し、Escape で隠れます。`button` も `tooltip` を受け付けます。
+既定は `primary`）、`@click` を受け付け、いずれもコロンを付けても使えます。ポインタが乗ったときやキーボードフォーカスがあるときに名前を表示するには、[tooltip](tooltip.md) で包みます。
 
 ## スタイルフィールド
 

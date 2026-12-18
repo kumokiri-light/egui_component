@@ -24,11 +24,13 @@
         <!-- Loading ignores clicks but keeps keyboard focus. -->
         <button variant="surface" :loading="enabled">Loading while enabled</button>
     </layout>
-    <!-- Icons come from .bind(); an icon-only button needs aria_label. tooltip shows on
+    <!-- Icons come from .bind(); an icon-only button needs aria_label. A <tooltip> shows on
          hover and keyboard focus. -->
     <layout main_dir="left_to_right" item_spacing.x="8.0" cross_align="center">
         <button variant="outline" :icon_left="enabled ? heart : heart_off">Liked: {{ enabled }}</button>
-        <button variant="ghost" :icon_left="settings" aria_label="Settings" tooltip="Settings" />
+        <tooltip text="Settings">
+            <button variant="ghost" :icon_left="settings" aria_label="Settings" />
+        </tooltip>
     </layout>
 </layout>
 ```
@@ -43,7 +45,7 @@
 
 `:icon_left` と `:icon_right` は、`.bind` で登録したアイコン（`icon::lucide::HEART` など）か、2 つから選ぶ `cond ? a : b` を受け付けます。アイコンだけのボタンには `aria_label` が必要です。
 
-`aria_label` はスクリーンリーダー向けの名前としてラベルを置き換え、補間も使えます。そのため、複数の Delete ボタンに行ごとの名前を付けられます。[動的スタイル](dynamic-styling.md)のデモを参照してください。`tooltip` はポインタが乗っているときやキーボードフォーカスがあるときにテキストを表示します。
+`aria_label` はスクリーンリーダー向けの名前としてラベルを置き換え、補間も使えます。そのため、複数の Delete ボタンに行ごとの名前を付けられます。[動的スタイル](dynamic-styling.md)のデモを参照してください。ポインタが乗ったときやキーボードフォーカスがあるときにツールチップを表示するには、ボタンを [tooltip](tooltip.md) で包みます。
 
 補間とコロンにも対応しています。
 

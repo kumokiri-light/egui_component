@@ -17,11 +17,12 @@
         <icon_button size="md" variant="outline" :icon="settings" aria_label="Settings, md" />
         <icon_button size="lg" variant="outline" :icon="settings" aria_label="Settings, lg" />
     </layout>
-    <!-- tooltip shows while the pointer is over it or it has keyboard focus. -->
+    <!-- A <tooltip> shows while the pointer is over it or it has keyboard focus. -->
     <layout main_dir="left_to_right" item_spacing.x="8.0" cross_align="center">
-        <icon_button variant="outline" :icon="enabled ? sun : moon"
-                     :aria_label="enabled ? 'Turn off' : 'Turn on'"
-                     :tooltip="enabled ? 'Turn off' : 'Turn on'" @click="toggle_enabled" />
+        <tooltip :text="enabled ? 'Turn off' : 'Turn on'">
+            <icon_button variant="outline" :icon="enabled ? sun : moon"
+                         :aria_label="enabled ? 'Turn off' : 'Turn on'" @click="toggle_enabled" />
+        </tooltip>
         <text>enabled = {{ enabled }}</text>
     </layout>
 </layout>
@@ -31,9 +32,9 @@
 
 `icon_button` 使用 Rust `icon_button` 组件，只绘制一个图标。`:icon` 必填，接受用 `.bind` 注册的图标，或在两个图标之间选择的 `cond ? a : b`。`aria_label` 也必填，因为按钮没有可见文字；它支持插值。
 
-支持 `size`（`xs`、`sm`、`md`、`lg`）、`variant`（`solid`、`surface`、`outline`、`ghost`）、`color`（色阶，例如 `$theme.colors.red`，默认 `primary`）、`tooltip` 和 `@click`，也都可以加冒号写成表达式。
+支持 `size`（`xs`、`sm`、`md`、`lg`）、`variant`（`solid`、`surface`、`outline`、`ghost`）、`color`（色阶，例如 `$theme.colors.red`，默认 `primary`）和 `@click`，也都可以加冒号写成表达式。
 
-`tooltip` 会在鼠标悬停或按钮获得键盘焦点时显示文字，按 `Esc` 隐藏；`button` 也支持 `tooltip`。
+把它包在 [tooltip](tooltip.md) 里，就能在悬停和获得键盘焦点时显示提示。
 
 ## 样式字段
 

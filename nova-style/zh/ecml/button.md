@@ -24,11 +24,13 @@
         <!-- Loading ignores clicks but keeps keyboard focus. -->
         <button variant="surface" :loading="enabled">Loading while enabled</button>
     </layout>
-    <!-- Icons come from .bind(); an icon-only button needs aria_label. tooltip shows on
+    <!-- Icons come from .bind(); an icon-only button needs aria_label. A <tooltip> shows on
          hover and keyboard focus. -->
     <layout main_dir="left_to_right" item_spacing.x="8.0" cross_align="center">
         <button variant="outline" :icon_left="enabled ? heart : heart_off">Liked: {{ enabled }}</button>
-        <button variant="ghost" :icon_left="settings" aria_label="Settings" tooltip="Settings" />
+        <tooltip text="Settings">
+            <button variant="ghost" :icon_left="settings" aria_label="Settings" />
+        </tooltip>
     </layout>
 </layout>
 ```
@@ -43,7 +45,7 @@
 
 `:icon_left` 和 `:icon_right` 接受用 `.bind` 注册的图标（例如 `icon::lucide::HEART`），或在两个图标之间选择的 `cond ? a : b`；只有图标的按钮必须写 `aria_label`。
 
-`aria_label` 会替代按钮文字作为读屏器读出的名称，同样支持插值，因此多个 Delete 按钮可以分别按所在行命名，见[动态样式](dynamic-styling.md)的示例。`tooltip` 会在鼠标悬停或按钮获得键盘焦点时显示文字，支持插值，也可以加冒号写成表达式。
+`aria_label` 会替代按钮文字作为读屏器读出的名称，同样支持插值，因此多个 Delete 按钮可以分别按所在行命名，见[动态样式](dynamic-styling.md)的示例。要在悬停和获得键盘焦点时显示提示，把按钮包在 [tooltip](tooltip.md) 里。
 
 ## 样式字段
 

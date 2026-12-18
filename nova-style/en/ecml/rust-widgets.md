@@ -4,9 +4,12 @@ Draw any egui code as a tag, with props and slots of its own.
 
 ```ecml
 <layout item_spacing.y="12.0">
-    <!-- x-volume is egui code registered in Rust; tooltip, :disabled and events work on any widget. -->
+    <!-- x-volume is egui code registered in Rust; :disabled and events work on any widget,
+         and a <tooltip> can wrap it. -->
     <layout main_dir="left_to_right" item_spacing.x="8.0" cross_align="center">
-        <x-volume id="volume" :disabled="!enabled" tooltip="Drawn by Rust" />
+        <tooltip text="Drawn by Rust">
+            <x-volume id="volume" :disabled="!enabled" />
+        </tooltip>
         <text>Volume: {{ volume_percent }}%</text>
     </layout>
     <!-- A container: its children fill the slot that Rust draws inside the frame. -->
@@ -21,7 +24,7 @@ Draw any egui code as a tag, with props and slots of its own.
 
 A Rust widget is egui code that a template draws as a tag. It covers anything ECML has no tag for yet. Register it with `.widget("volume", |w| w.show(|ui, cx| ...))` and write `<x-volume />` in a template; a row widget registered on a list's rows is written `<x-todo.badge>` inside the loop, and its function gets `cx.row()` and `cx.key()`.
 
-The function draws into the `Ui` at the tag's position and returns the `Response`, which `@click`, `@double_click`, `@secondary_click`, `tooltip` and `View::response` use. `disabled` wraps the whole widget. `cx.state()` only reads state: queue changes with `cx.update(|s| ...)`, which runs after the traversal with the handlers, once per frame.
+The function draws into the `Ui` at the tag's position and returns the `Response`, which `@click`, `@double_click`, `@secondary_click`, a wrapping [tooltip](tooltip.md) and `View::response` use. `disabled` wraps the whole widget. `cx.state()` only reads state: queue changes with `cx.update(|s| ...)`, which runs after the traversal with the handlers, once per frame.
 
 Declare `props` with `.prop::<f32>("max")` and read them with `cx.prop::<f32>("max")`; an `Option<T>` prop may be left out or set to `none`.
 

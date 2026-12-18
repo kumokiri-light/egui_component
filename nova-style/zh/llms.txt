@@ -94,4 +94,5 @@
 - [template](/egui_component/nova-style/zh/ecml/template.md): 把元素分组，自身不绘制任何东西。
 - [text](/egui_component/nova-style/zh/ecml/text.md): 带尺寸、字重、颜色和插值的文字。
 - [text_edit](/egui_component/nova-style/zh/ecml/text-edit.md): 绑定到 String model 的单行或多行输入框。
+- [tooltip](/egui_component/nova-style/zh/ecml/tooltip.md): 包裹的元素被悬停或获得键盘焦点时显示的一小段文字。
 - [virtual_list](/egui_component/nova-style/zh/ecml/virtual-list.md): 只绘制可见的行，适合成千上万行的列表。

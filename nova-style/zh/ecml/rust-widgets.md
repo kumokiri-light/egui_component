@@ -4,9 +4,12 @@
 
 ```ecml
 <layout item_spacing.y="12.0">
-    <!-- x-volume is egui code registered in Rust; tooltip, :disabled and events work on any widget. -->
+    <!-- x-volume is egui code registered in Rust; :disabled and events work on any widget,
+         and a <tooltip> can wrap it. -->
     <layout main_dir="left_to_right" item_spacing.x="8.0" cross_align="center">
-        <x-volume id="volume" :disabled="!enabled" tooltip="Drawn by Rust" />
+        <tooltip text="Drawn by Rust">
+            <x-volume id="volume" :disabled="!enabled" />
+        </tooltip>
         <text>Volume: {{ volume_percent }}%</text>
     </layout>
     <!-- A container: its children fill the slot that Rust draws inside the frame. -->
@@ -23,7 +26,7 @@ Rust 控件是由模板以标签形式绘制的 egui 代码，用来补上 ECML 
 
 注册在列表行上的行控件在循环里写成 `<x-todo.badge>`，绘制函数可以用 `cx.row()` 和 `cx.key()` 拿到这一行。
 
-绘制函数在标签所在位置的 `Ui` 里绘制并返回 `Response`，`@click`、`@double_click`、`@secondary_click`、`tooltip` 和 `View::response` 都使用它；`disabled` 会禁用整个控件。
+绘制函数在标签所在位置的 `Ui` 里绘制并返回 `Response`，`@click`、`@double_click`、`@secondary_click`、包裹它的 [tooltip](tooltip.md) 和 `View::response` 都使用它；`disabled` 会禁用整个控件。
 
 `cx.state()` 只能读取状态，修改要用 `cx.update(|s| ...)` 排队，它和 handler 一起在遍历结束后执行，每帧一次。
 

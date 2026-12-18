@@ -24,11 +24,13 @@ Starts an action. Sizes, variants, colors, icons and a loading state.
         <!-- Loading ignores clicks but keeps keyboard focus. -->
         <button variant="surface" :loading="enabled">Loading while enabled</button>
     </layout>
-    <!-- Icons come from .bind(); an icon-only button needs aria_label. tooltip shows on
+    <!-- Icons come from .bind(); an icon-only button needs aria_label. A <tooltip> shows on
          hover and keyboard focus. -->
     <layout main_dir="left_to_right" item_spacing.x="8.0" cross_align="center">
         <button variant="outline" :icon_left="enabled ? heart : heart_off">Liked: {{ enabled }}</button>
-        <button variant="ghost" :icon_left="settings" aria_label="Settings" tooltip="Settings" />
+        <tooltip text="Settings">
+            <button variant="ghost" :icon_left="settings" aria_label="Settings" />
+        </tooltip>
     </layout>
 </layout>
 ```
@@ -39,7 +41,7 @@ Starts an action. Sizes, variants, colors, icons and a loading state.
 
 `color` takes a color scale such as `$theme.colors.red` (default: primary). `size`, `variant`, `color` and `loading` also work with a colon; see [Dynamic styling](dynamic-styling.md). Labels support interpolation. `:icon_left` and `:icon_right` take an icon registered with `.bind`, such as `icon::lucide::HEART`, or `cond ? a : b` choosing between two; a button with only an icon needs `aria_label`.
 
-`aria_label` replaces the label for screen readers and supports interpolation too, so each of many Delete buttons can be named after its row, as in the [Dynamic styling](dynamic-styling.md) demo. `tooltip` shows its text while the button is hovered or has keyboard focus, and supports interpolation and a colon.
+`aria_label` replaces the label for screen readers and supports interpolation too, so each of many Delete buttons can be named after its row, as in the [Dynamic styling](dynamic-styling.md) demo. To show a tooltip on hover and keyboard focus, wrap the button in a [tooltip](tooltip.md).
 
 ## Style fields
 

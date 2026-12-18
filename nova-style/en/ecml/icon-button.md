@@ -17,11 +17,12 @@ A square button with only an icon and a name for screen readers.
         <icon_button size="md" variant="outline" :icon="settings" aria_label="Settings, md" />
         <icon_button size="lg" variant="outline" :icon="settings" aria_label="Settings, lg" />
     </layout>
-    <!-- tooltip shows while the pointer is over it or it has keyboard focus. -->
+    <!-- A <tooltip> shows while the pointer is over it or it has keyboard focus. -->
     <layout main_dir="left_to_right" item_spacing.x="8.0" cross_align="center">
-        <icon_button variant="outline" :icon="enabled ? sun : moon"
-                     :aria_label="enabled ? 'Turn off' : 'Turn on'"
-                     :tooltip="enabled ? 'Turn off' : 'Turn on'" @click="toggle_enabled" />
+        <tooltip :text="enabled ? 'Turn off' : 'Turn on'">
+            <icon_button variant="outline" :icon="enabled ? sun : moon"
+                         :aria_label="enabled ? 'Turn off' : 'Turn on'" @click="toggle_enabled" />
+        </tooltip>
         <text>enabled = {{ enabled }}</text>
     </layout>
 </layout>
@@ -31,7 +32,7 @@ A square button with only an icon and a name for screen readers.
 
 `icon_button` draws only an icon with the Rust `icon_button` component. `:icon` is required and takes an icon registered with `.bind`, or `cond ? a : b` choosing between two. `aria_label` is required too, since the button has no `visible` text; it supports interpolation.
 
-It accepts `size` (`xs`, `sm`, `md`, `lg`), `variant` (`solid`, `surface`, `outline`, `ghost`), `color` (a color scale such as `$theme.colors.red`; default primary), `tooltip` and `@click`, and the same with a colon. `tooltip` shows its text while the button is hovered or has keyboard focus, and Escape hides it; button takes `tooltip` too.
+It accepts `size` (`xs`, `sm`, `md`, `lg`), `variant` (`solid`, `surface`, `outline`, `ghost`), `color` (a color scale such as `$theme.colors.red`; default primary) and `@click`, and the same with a colon. Wrap it in a [tooltip](tooltip.md) to show its name on hover and keyboard focus.
 
 ## Style fields
 

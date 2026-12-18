@@ -94,4 +94,5 @@
 - [template](/egui_component/nova-style/en/ecml/template.md): Groups elements without drawing anything of its own.
 - [text](/egui_component/nova-style/en/ecml/text.md): Text with a size, weight, color and interpolated values.
 - [text_edit](/egui_component/nova-style/en/ecml/text-edit.md): A single or multiline text input bound to a String model.
+- [tooltip](/egui_component/nova-style/en/ecml/tooltip.md): A short text shown while the element it wraps is hovered or keyboard-focused.
 - [virtual_list](/egui_component/nova-style/en/ecml/virtual-list.md): Draws only the rows in view, for lists of thousands of rows.

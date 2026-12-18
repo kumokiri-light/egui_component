@@ -10,7 +10,9 @@ A binding that returns None leaves an optional attribute unset.
         <button :icon_left="enabled ? heart : none" :width="enabled ? none : 200.0">Like</button>
     </layout>
     <!-- next_todo is an Option<String>: without an open todo, the button has no tooltip. -->
-    <button variant="outline" :tooltip="next_todo">Hover for the next open todo</button>
+    <tooltip :text="next_todo">
+        <button variant="outline">Hover for the next open todo</button>
+    </tooltip>
     <!-- A progress without a value is indeterminate. -->
     <progress :value="enabled ? done_ratio : none" aria_label="Done" />
 </layout>
@@ -18,9 +20,9 @@ A binding that returns None leaves an optional attribute unset.
 
 ## Usage
 
-`Some` attributes are optional in Rust as well: button's `icon_left`, `icon_right`, `width` and `tooltip`, the controls' `aria_label`, `text_edit's` `placeholder` and `width`, and progress's value. In a `:attribute` these also take `none`, a reserved word that leaves the attribute unset as if it were not written, as in `:icon_left="loading ? none : save_icon"`.
+`Some` attributes are optional in Rust as well: button's `icon_left`, `icon_right` and `width`, tooltip's `text`, the controls' `aria_label`, `text_edit's` `placeholder` and `width`, and progress's value. In a `:attribute` these also take `none`, a reserved word that leaves the attribute unset as if it were not written, as in `:icon_left="loading ? none : save_icon"`.
 
-The constant `tooltip="none"` is still the text "`none`". A `.bind` getter may return an `Option` of any value type; `None` leaves the attribute unset too. Optional attributes accept `Option` bindings, and a plain value is used as `Some`.
+The constant `aria_label="none"` is still the text "`none`". A `.bind` getter may return an `Option` of any value type; `None` leaves the attribute unset too. Optional attributes accept `Option` bindings, and a plain value is used as `Some`.
 
 Required attributes, text interpolation and conditions such as `e-if` reject `Option` bindings: what to show without a value, or whether it counts as `true`, is decided in the Rust getter. A writable `Option<String>` model is accepted only by select's `e-model`.
 

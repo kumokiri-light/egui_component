@@ -94,4 +94,5 @@
 - [template](/egui_component/nova-style/ja/ecml/template.md): 要素をまとめるだけで、それ自体は何も描画しません。
 - [text](/egui_component/nova-style/ja/ecml/text.md): サイズ、太さ、色、埋め込み値を持つテキスト。
 - [text_edit](/egui_component/nova-style/ja/ecml/text-edit.md): String の model にバインドする 1 行または複数行の入力欄。
+- [tooltip](/egui_component/nova-style/ja/ecml/tooltip.md): 包んだ要素にポインタが乗っているときやキーボードフォーカスがあるときに表示する短いテキスト。
 - [virtual_list](/egui_component/nova-style/ja/ecml/virtual-list.md): 見えている行だけを描画します。数千行のリスト向け。
