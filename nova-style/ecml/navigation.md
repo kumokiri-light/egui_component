@@ -72,8 +72,6 @@ Each field of the component's Rust `Style` is an attribute named by its path. It
 
 ## Attributes of `<nav_item>`
 
-Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-if`, `e-else` and `e-for`; see [Syntax](syntax.md). Each attribute also takes a colon expression, such as `:size`, unless marked otherwise.
-
 ### Properties
 
 | Attribute | Values | Default | Description |
