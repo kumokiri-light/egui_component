@@ -7,6 +7,7 @@
 - [はじめに](/egui_component/nova-style/ja/docs/introduction.md): egui のためのモダンな UI コンポーネント。テーマと柔軟なスタイルシステムを備え、既存のウィジェットと並べて使えます。
 - [インストール](/egui_component/nova-style/ja/docs/installation.md): egui_component を Rust プロジェクトに追加し、必要なオプション feature を選び、画像ローダーを有効にします。
 - [クイックスタート](/egui_component/nova-style/ja/docs/quick-start.md): テーマといくつかのコンポーネントを使った最初の eframe ウィンドウを、順を追って作ります。
+- [AI Ready](/egui_component/nova-style/ja/docs/ai-ready.md): すべてのページに Markdown の原文があり、llms.txt がその一覧です。AI アシスタントやコーディングエージェントがそのまま読めます。
 - [テーマ](/egui_component/nova-style/ja/docs/theming.md): テーマには、すべてのコンポーネントが読む色、角丸、文字サイズ、コントロールのサイズが、ライトとダークの両方で入っています。
 - [コンポーネントのスタイル](/egui_component/nova-style/ja/docs/styling.md): プリセットから始めて、高さから配色まで、コンポーネントのスタイルのどのフィールドも変えられます。
 - [カラーモード](/egui_component/nova-style/ja/docs/color-mode.md): フレームごとにライトかダークのテーマを選び、システムの設定に合わせ、egui 標準のウィジェットもそろえます。
@@ -68,6 +69,7 @@
 - [ソースとホットリロード](/egui_component/nova-style/ja/ecml/hot-reload.md): テンプレートのテキストの出どころと、編集が実行中のアプリに届く仕組み。
 - [ID とエラー診断](/egui_component/nova-style/ja/ecml/diagnostics.md): エラーはファイル、行、列を示し、画面には最後に有効だったツリーが残ります。
 - [avatar](/egui_component/nova-style/ja/ecml/avatar.md): 円の中の画像、イニシャル、アイコン。
+- [badge](/egui_component/nova-style/ja/ecml/badge.md): 状態や件数を示す短いラベル。バリアント、色、アイコン、読み込み中の表示。
 - [button](/egui_component/nova-style/ja/ecml/button.md): アクションを開始します。サイズ、バリアント、色、アイコン、読み込み状態。
 - [card](/egui_component/nova-style/ja/ecml/card.md): 関連する内容をまとめるサーフェス。
 - [checkbox](/egui_component/nova-style/ja/ecml/checkbox.md): 1 つのオプションをオン・オフします。ラベルも付けられます。

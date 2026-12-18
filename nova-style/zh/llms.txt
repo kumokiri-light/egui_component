@@ -7,6 +7,7 @@
 - [简介](/egui_component/nova-style/zh/docs/introduction.md): 为 egui 打造的现代 UI 组件，自带主题和完整的样式系统，可以和你现有的控件放在一起用。
 - [安装](/egui_component/nova-style/zh/docs/installation.md): 把 egui_component 加到 Rust 项目里，选择需要的可选 feature，并打开图片加载器。
 - [快速开始](/egui_component/nova-style/zh/docs/quick-start.md): 一步步做出第一个带主题和几个组件的 eframe 窗口。
+- [AI Ready](/egui_component/nova-style/zh/docs/ai-ready.md): 每一页都有对应的 Markdown 原文，llms.txt 列出全部页面，方便 AI 助手和编程智能体读取。
 - [主题](/egui_component/nova-style/zh/docs/theming.md): 主题保存每个组件都会读取的颜色、圆角、字号和控件尺寸，分亮色和暗色两种模式。
 - [组件样式](/egui_component/nova-style/zh/docs/styling.md): 从预设开始，再改组件样式里的任何字段，从高度到配色。
 - [颜色模式](/egui_component/nova-style/zh/docs/color-mode.md): 每一帧选择亮色或暗色主题，跟随系统设置，并让 egui 自带的控件保持一致。
@@ -68,6 +69,7 @@
 - [模板来源与热更新](/egui_component/nova-style/zh/ecml/hot-reload.md): 模板文本从哪里来，以及修改如何到达正在运行的应用。
 - [身份与错误诊断](/egui_component/nova-style/zh/ecml/diagnostics.md): 错误会指出文件、行和列，屏幕上保留上一个有效的界面。
 - [avatar](/egui_component/nova-style/zh/ecml/avatar.md): 圆形里的图片、首字母或图标。
+- [badge](/egui_component/nova-style/zh/ecml/badge.md): 表示状态或数量的小标签。支持变体、颜色、图标和加载状态。
 - [button](/egui_component/nova-style/zh/ecml/button.md): 触发一个操作。尺寸、变体、颜色、图标和加载状态。
 - [card](/egui_component/nova-style/zh/ecml/card.md): 把相关内容放在一起的面板。
 - [checkbox](/egui_component/nova-style/zh/ecml/checkbox.md): 开关一个选项，可以带标签。
