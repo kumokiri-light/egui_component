@@ -22,12 +22,16 @@
         <badge variant="outline" :loading="enabled" spinner_side="end">Uploading</badge>
         <badge variant="surface" font_weight="regular" corner_radius="4">Custom style</badge>
     </layout>
+    <!-- @click makes a badge a button that Tab reaches. -->
+    <layout main_dir="left_to_right" item_spacing.x="8.0" cross_align="center">
+        <badge variant="outline" @click="increment">Clicked {{ count }} times</badge>
+    </layout>
 </layout>
 ```
 
 ## 用法
 
-`badge` 使用 Rust `badge` 组件绘制一个小的圆角标签，文字就是标签的内容，支持插值。徽章只用来显示信息，所以不接受 `@click`，Tab 也不会停在它上面。
+`badge` 使用 Rust `badge` 组件绘制一个小的圆角标签，文字就是标签的内容，支持插值。徽章默认只用来显示信息；写了 `@click` 时，它和 avatar 一样变成按钮，Tab 能停在它上面，读屏器也读作按钮。
 
 `variant` 为 `solid`、`surface` 或 `outline`（默认 `solid`），`color` 接受颜色色阶，例如 `$theme.colors.green`（默认 `primary`）。`:icon_left` 和 `:icon_right` 接受用 `.bind` 注册的图标，或在两个图标之间选择的 `cond ? a : b`；只有图标的徽章必须写 `aria_label`。
 

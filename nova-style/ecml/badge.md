@@ -22,12 +22,16 @@ A short label for a status or a count. Variants, colors, icons and a loading sta
         <badge variant="outline" :loading="enabled" spinner_side="end">Uploading</badge>
         <badge variant="surface" font_weight="regular" corner_radius="4">Custom style</badge>
     </layout>
+    <!-- @click makes a badge a button that Tab reaches. -->
+    <layout main_dir="left_to_right" item_spacing.x="8.0" cross_align="center">
+        <badge variant="outline" @click="increment">Clicked {{ count }} times</badge>
+    </layout>
 </layout>
 ```
 
 ## Usage
 
-`badge` draws a small rounded label with the Rust badge component; its text is the tag's content and supports interpolation. A badge only shows something, so it takes no `@click` and Tab does not reach it.
+`badge` draws a small rounded label with the Rust badge component; its text is the tag's content and supports interpolation. A badge only shows something unless `@click` handles it; then, as an avatar, it is a button that Tab reaches and screen readers read as one.
 
 `variant` is `solid`, `surface` or `outline` (default `solid`), and `color` takes a color scale such as `$theme.colors.green` (default: primary). `:icon_left` and `:icon_right` take an icon registered with `.bind`, or `cond ? a : b` choosing between two; a badge with only an icon needs `aria_label`.
 

@@ -82,6 +82,7 @@
 - [icon_button](/egui_component/nova-style/en/ecml/icon-button.md): A square button with only an icon and a name for screen readers.
 - [layout](/egui_component/nova-style/en/ecml/layout.md): egui's Layout: direction, alignment, wrapping and spacing for its children.
 - [link](/egui_component/nova-style/en/ecml/link.md): Text that opens an address or runs a handler.
+- [navigation](/egui_component/nova-style/en/ecml/navigation.md): Sidebar and outline links, with the current one marked.
 - [progress](/egui_component/nova-style/en/ecml/progress.md): A bar that shows how much of a task is done.
 - [scroll_area](/egui_component/nova-style/en/ecml/scroll-area.md): Scrolls its children when they are larger than the room they have.
 - [segmented_control](/egui_component/nova-style/en/ecml/segmented-control.md): Picks one of a few options laid out side by side.

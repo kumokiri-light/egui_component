@@ -22,12 +22,16 @@
         <badge variant="outline" :loading="enabled" spinner_side="end">Uploading</badge>
         <badge variant="surface" font_weight="regular" corner_radius="4">Custom style</badge>
     </layout>
+    <!-- @click makes a badge a button that Tab reaches. -->
+    <layout main_dir="left_to_right" item_spacing.x="8.0" cross_align="center">
+        <badge variant="outline" @click="increment">Clicked {{ count }} times</badge>
+    </layout>
 </layout>
 ```
 
 ## 使い方
 
-`badge` は Rust の `badge` コンポーネントで小さな角丸のラベルを描画します。テキストはタグの中身で、補間に対応しています。バッジは表示だけのものなので `@click` は受け付けず、Tab でも移動しません。
+`badge` は Rust の `badge` コンポーネントで小さな角丸のラベルを描画します。テキストはタグの中身で、補間に対応しています。バッジは通常は表示だけのものですが、`@click` を書くと avatar と同じくボタンになり、Tab で移動でき、スクリーンリーダーもボタンとして読み上げます。
 
 `variant` は `solid`、`surface`、`outline` のいずれか（既定は `solid`）、`color` は `$theme.colors.green` のようなカラースケールを受け付けます（既定は `primary`）。`:icon_left` と `:icon_right` は、`.bind` で登録したアイコンか、2 つから選ぶ `cond ? a : b` を受け付けます。アイコンだけのバッジには `aria_label` が必要です。
 

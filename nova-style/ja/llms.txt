@@ -82,6 +82,7 @@
 - [icon_button](/egui_component/nova-style/ja/ecml/icon-button.md): アイコンだけの正方形のボタン。スクリーンリーダー向けの名前を持ちます。
 - [layout](/egui_component/nova-style/ja/ecml/layout.md): egui の Layout：子要素の方向、揃え、折り返し、間隔。
 - [link](/egui_component/nova-style/ja/ecml/link.md): アドレスを開くか handler を実行するテキスト。
+- [navigation](/egui_component/nova-style/ja/ecml/navigation.md): サイドバーや目次のリンク。現在の項目を示します。
 - [progress](/egui_component/nova-style/ja/ecml/progress.md): タスクの進み具合を示すバー。
 - [scroll_area](/egui_component/nova-style/ja/ecml/scroll-area.md): 子要素が収まらないときにスクロールします。
 - [segmented_control](/egui_component/nova-style/ja/ecml/segmented-control.md): 並んだいくつかの選択肢から 1 つを選びます。
