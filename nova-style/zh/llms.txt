@@ -13,6 +13,7 @@
 - [字体](/egui_component/nova-style/zh/docs/fonts.md): 使用 egui 默认字体，或加载自己的字体：支持全部字重、其他文字的回退字体，以及运行时下载的字体。
 - [图标](/egui_component/nova-style/zh/docs/icons.md): 组件使用的内置图标、通过 feature 提供的全套 Lucide 图标，以及你自己的 SVG。
 - [Markdown](/egui_component/nova-style/zh/docs/markdown.md): 按主题绘制 Markdown 文档，并像 MDX 一样用自己的组件绘制指定的元素。
+- [ECML](/egui_component/nova-style/zh/docs/ecml.md): 用运行时可以重新加载的模板描述界面，状态留在 Rust 里。
 - [路由](/egui_component/nova-style/zh/docs/routing.md): 带真实 URL、历史记录、路径参数和查询参数的类型化页面，原生和 Web 都能用。
 
 ## 组件
@@ -53,6 +54,7 @@
 
 ## ECML
 
+- [介绍](/egui_component/nova-style/zh/ecml/introduction.md): ECML 是什么、为什么要有它、它怎样设计，以及它要走向哪里。
 - [快速开始](/egui_component/nova-style/zh/ecml/quick-start.md): 在 eframe 应用里用上 ECML：一个模板、它读取的状态，以及一次绘制调用。
 - [语法规则](/egui_component/nova-style/zh/ecml/syntax.md): 每个模板都遵守的规则：一个根元素、值加引号、标签闭合。
 - [绑定状态与处理事件](/egui_component/nova-style/zh/ecml/bindings.md): Rust 注册值、model 和 handler；模板只能访问已注册的内容。

@@ -13,6 +13,7 @@
 - [フォント](/egui_component/nova-style/ja/docs/fonts.md): egui の既定フォントを使うか、自分のフォントを読み込みます。すべての太さ、ほかの文字のフォールバック、実行時に取得するフォントに対応します。
 - [アイコン](/egui_component/nova-style/ja/docs/icons.md): コンポーネントが使う組み込みアイコン、feature で使える Lucide アイコン全セット、そして自分の SVG。
 - [Markdown](/egui_component/nova-style/ja/docs/markdown.md): Markdown 文書をテーマに沿って描画し、MDX のように指定した要素を自分のコンポーネントで描きます。
+- [ECML](/egui_component/nova-style/ja/docs/ecml.md): 実行中に再読み込みできるテンプレートで UI を記述し、状態は Rust に置きます。
 - [ルーティング](/egui_component/nova-style/ja/docs/routing.md): 実際の URL、履歴、パスパラメーター、クエリパラメーターを持つ型付きのページ。ネイティブと Web の両方で使えます。
 
 ## コンポーネント
@@ -53,6 +54,7 @@
 
 ## ECML
 
+- [はじめに](/egui_component/nova-style/ja/ecml/introduction.md): ECML とは何か、なぜあるのか、どう設計されているか、そしてどこへ向かうのか。
 - [クイックスタート](/egui_component/nova-style/ja/ecml/quick-start.md): eframe アプリで ECML を使う：テンプレート、それが読む状態、描画の呼び出し 1 つ。
 - [構文ルール](/egui_component/nova-style/ja/ecml/syntax.md): どのテンプレートも従うルール：ルートは 1 つ、値は引用符付き、タグは閉じる。
 - [状態のバインドとイベント処理](/egui_component/nova-style/ja/ecml/bindings.md): Rust が値、model、handler を登録し、テンプレートは登録されたものだけに触れます。

@@ -13,6 +13,7 @@
 - [Fonts](/egui_component/nova-style/en/docs/fonts.md): Use egui's default fonts, or load your own with every weight, fallbacks for other scripts, and fonts fetched at run time.
 - [Icons](/egui_component/nova-style/en/docs/icons.md): The built-in icons components use, the full Lucide set behind a feature, and your own SVGs.
 - [Markdown](/egui_component/nova-style/en/docs/markdown.md): Draw Markdown documents with the theme, and draw chosen elements with your own components, as MDX does.
+- [ECML](/egui_component/nova-style/en/docs/ecml.md): Describe the UI in templates that reload while the app runs, and keep the state in Rust.
 - [Routing](/egui_component/nova-style/en/docs/routing.md): Typed pages with real URLs, history, path and search parameters, for native and Web apps.
 
 ## Components
@@ -53,6 +54,7 @@
 
 ## ECML
 
+- [Introduction](/egui_component/nova-style/en/ecml/introduction.md): What ECML is, why it exists, how it is designed, and where it is going.
 - [Quick start](/egui_component/nova-style/en/ecml/quick-start.md): Add ECML to an eframe app: a template, the state it reads, and one call to draw it.
 - [Syntax rules](/egui_component/nova-style/en/ecml/syntax.md): The rules every template follows: one root, quoted values, closed tags.
 - [Bind state and handle events](/egui_component/nova-style/en/ecml/bindings.md): Rust registers values, models and handlers; a template reaches only what is registered.
