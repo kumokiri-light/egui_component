@@ -78,4 +78,10 @@ pub fn navigation(ui: &mut Ui, theme: &Theme, page: &mut usize) {
 | --- | --- | --- | --- |
 | `current_kind` | `Current` | `Current::Page` | スクリーンリーダーが現在の項目をどう読むか：page、location、step。 |
 
+## アクセシビリティ
+
+- **読み上げ：** 各項目はリンクで、現在の項目は `aria-current` のように示されます。`group` はナビゲーションのランドマークを作ります（`<nav>` と同様）。
+- **キーボード：** 各項目が Tab で止まり、Space か Enter で開きます。
+- **名前の出どころ：** 項目のテキスト。`group` は引数 `label` でランドマークに名前を付けます。
+
 > 例の `with_state` はギャラリーの補助関数で、フレーム間で値を保持します。実際のアプリでは、その値を自分の状態に持ちます。

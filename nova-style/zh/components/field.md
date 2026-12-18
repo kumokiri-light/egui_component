@@ -98,4 +98,10 @@ pub fn field(ui: &mut Ui, theme: &Theme, name: &mut String) {
 | `label_style` | `text::Style` | 标签文字的样式。 |
 | `frame` | `Frame` | 填充、边框、边距和阴影。 |
 
+## 无障碍
+
+- **读屏器读作：** 没有自己的角色。它把标签和控件关联起来，类似 `<label for>`。
+- **键盘：** 标签不是 Tab 停靠点。点击标签会聚焦控件，或切换复选框和开关。
+- **名称来源：** 标签文字就是里面控件的名称。
+
 > 示例里的 `with_state` 是 gallery 的辅助函数，用来在帧之间保存一个值，实际应用里这个值放在你自己的状态里。

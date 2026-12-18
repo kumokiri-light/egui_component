@@ -95,4 +95,10 @@ Presets: `new` `new_sm` `new_md` `new_lg`. Every field is public, so a preset ca
 | --- | --- | --- |
 | `frame` | `egui::Frame` | The card's frame: padding, fill, border and rounding. |
 
+## Accessibility
+
+- **Read as:** No role of its own; its contents are read as they are.
+- **Keyboard:** Takes no focus.
+- **Name:** None; put a heading inside when it needs one.
+
 > `with_state` in these examples is the gallery's helper: it keeps a value between frames, as your app would keep it in its own state.

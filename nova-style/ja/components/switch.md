@@ -86,4 +86,10 @@ pub fn switch(ui: &mut Ui, theme: &Theme, dark_mode: &mut bool) {
 | `disabled` | `bool` | `false` | 入力を受け付けず、薄く描く。 |
 | `aria_label` | `Option<&'a str>` | `None` | `aria-label` にあたるスクリーンリーダー用の名前。描画はされない。 |
 
+## アクセシビリティ
+
+- **読み上げ：** スイッチ。オンかオフかを伝えます。
+- **キーボード：** Tab で止まり、Space で切り替えます。Enter はフォームの送信のために空けてあります。
+- **名前の出どころ：** `aria_label`、または外側の `field` のラベル。
+
 > 例の `with_state` はギャラリーの補助関数で、フレーム間で値を保持します。実際のアプリでは、その値を自分の状態に持ちます。

@@ -62,4 +62,10 @@ pub fn tooltip(ui: &mut Ui, theme: &Theme) {
 | --- | --- | --- | --- |
 | `close_behavior` | `egui::PopupCloseBehavior` | `PopupCloseBehavior::CloseOnClick` | 弹出层何时关闭。 |
 
+## 无障碍
+
+- **读屏器读作：** 没有自己角色的弹层，不会作为描述关联到目标上。
+- **键盘：** 除了悬停，目标获得键盘焦点时也会显示。Escape 隐藏，直到焦点或指针离开。
+- **名称来源：** 无。只显示图标的目标要自己有名称。
+
 

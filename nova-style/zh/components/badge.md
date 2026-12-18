@@ -128,4 +128,10 @@ pub fn badge(ui: &mut Ui, theme: &Theme) {
 | `sense` | `Sense` | `Sense::hover()` | `Sense::click()` 让它成为 Tab 能聚焦的按钮。 |
 | `aria_label` | `Option<&'a str>` | `None` | 代替文字给屏幕阅读器读出的名称；只显示图标时必须设置。 |
 
+## 无障碍
+
+- **读屏器读作：** 文字；`sense` 接受点击时是按钮。加载中会标记为忙碌。
+- **键盘：** 可点击的徽章是 Tab 停靠点，Space 或 Enter 点击它；否则不获得焦点。
+- **名称来源：** 它的文字，或用 `aria_label` 代替。
+
 

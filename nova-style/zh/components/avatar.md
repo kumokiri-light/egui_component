@@ -75,4 +75,10 @@ pub fn avatar(ui: &mut Ui, theme: &Theme) {
 | --- | --- | --- | --- |
 | `sense` | `Sense` | `Sense::hover()` | `Sense::click()` 让它成为 Tab 能聚焦的按钮。 |
 
+## 无障碍
+
+- **读屏器读作：** 图片，类似 `<img alt>`；`sense` 接受点击时是按钮。
+- **键盘：** 只有 `sense` 可获得焦点时才会被 Tab 停到，此时 Space 或 Enter 点击它。
+- **名称来源：** 参数 `name`，缩写字母也取自它。
+
 

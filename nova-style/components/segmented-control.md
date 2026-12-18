@@ -118,4 +118,10 @@ Presets: `new`. Every field is public, so a preset can be changed before it is p
 | --- | --- | --- | --- |
 | `disabled` | `bool` | `false` | Ignores input and draws dimmed. |
 
+## Accessibility
+
+- **Read as:** A radio group; each choice is a radio button, checked when selected.
+- **Keyboard:** The group is one Tab stop, on the selected choice. The arrow keys move and select, wrapping at the ends.
+- **Name:** Each choice's label, also for a choice that shows only an icon. The group has no name of its own; put it in a `field` to give it one.
+
 > `with_state` in these examples is the gallery's helper: it keeps a value between frames, as your app would keep it in its own state.

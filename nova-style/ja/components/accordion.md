@@ -144,4 +144,10 @@ pub fn accordion(ui: &mut Ui, theme: &Theme, open: &mut bool) {
 | `default_open` | `bool` | `false` | `open` を渡さない項目が最初に開いているか。 |
 | `disabled` | `bool` | `false` | 入力を受け付けず、薄く描く。 |
 
+## アクセシビリティ
+
+- **読み上げ：** 各見出しは開閉ボタンで、本文が開いているかを伝えます（`aria-expanded` と同様）。
+- **キーボード：** Tab で各見出しに止まり、Space か Enter で開閉します。
+- **名前の出どころ：** 見出しのタイトル。
+
 > 例の `with_state` はギャラリーの補助関数で、フレーム間で値を保持します。実際のアプリでは、その値を自分の状態に持ちます。

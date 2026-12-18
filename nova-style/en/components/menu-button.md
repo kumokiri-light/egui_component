@@ -116,4 +116,10 @@ Presets: `new`. Every field is public, so a preset can be changed before it is p
 | --- | --- | --- | --- |
 | `close_behavior` | `egui::PopupCloseBehavior` | `PopupCloseBehavior::CloseOnClick` | When the popup closes. |
 
+## Accessibility
+
+- **Read as:** The trigger is your own button, marked open or closed like `aria-expanded`. The menu's items are buttons.
+- **Keyboard:** On the trigger, Space, Enter or an arrow key opens the menu. Inside, the up and down arrows move and wrap, Home and End jump to the ends, Tab closes it, and focus goes back to the trigger.
+- **Name:** The trigger's own name; each item's text.
+
 

@@ -116,4 +116,10 @@ pub fn menu_button(ui: &mut Ui, theme: &Theme) {
 | --- | --- | --- | --- |
 | `close_behavior` | `egui::PopupCloseBehavior` | `PopupCloseBehavior::CloseOnClick` | ポップアップを閉じるタイミング。 |
 
+## アクセシビリティ
+
+- **読み上げ：** トリガーは自分で描くボタンで、開閉が示されます（`aria-expanded` と同様）。メニューの項目はボタンです。
+- **キーボード：** トリガーで Space、Enter か矢印キーを押すとメニューが開きます。中では上下の矢印で移動して循環し、Home と End で端へ、Tab で閉じてトリガーに戻ります。
+- **名前の出どころ：** トリガー自身の名前。各項目はそのテキスト。
+
 

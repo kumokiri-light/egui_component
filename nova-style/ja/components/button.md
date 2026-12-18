@@ -141,4 +141,10 @@ pub fn button(ui: &mut Ui, theme: &Theme) {
 | `spinner_side` | `Side` | `Side::Start` | 読み込みスピナーが置き換えるアイコンの側。 |
 | `aria_label` | `Option<&'a str>` | `None` | 文字の代わりにスクリーンリーダーが読む名前。アイコンだけのときは必須。 |
 
+## アクセシビリティ
+
+- **読み上げ：** ボタン。
+- **キーボード：** Tab で止まり、Space か Enter でクリックします。無効なボタンはどちらにも反応しません。
+- **名前の出どころ：** テキスト、または代わりに `aria_label`。アイコンだけのボタンには `aria_label` が必要です。
+
 

@@ -121,4 +121,10 @@ pub fn window(ctx: &egui::Context, theme: &Theme, open: &mut bool) {
 | `close_aria_label` | `&'a str` | `"Close"` | 閉じるボタンのスクリーンリーダー用の名前。 |
 | `collapse_aria_label` | `&'a str` | `"Collapse"` | 折りたたみボタンのスクリーンリーダー用の名前。 |
 
+## アクセシビリティ
+
+- **読み上げ：** ヘッダーに折りたたみボタン（開閉を伝える開閉ボタン）と閉じるボタンがあります。
+- **キーボード：** ヘッダーのボタンはそれぞれ Tab で止まり、Space か Enter で押します。
+- **名前の出どころ：** 折りたたみボタンは `collapse_aria_label`、閉じるボタンは `close_aria_label`。タイトルは自分で描く内容です。
+
 > 例の `with_state` はギャラリーの補助関数で、フレーム間で値を保持します。実際のアプリでは、その値を自分の状態に持ちます。

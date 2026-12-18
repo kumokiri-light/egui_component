@@ -105,4 +105,10 @@ pub fn color_picker(ui: &mut Ui, theme: &Theme, color: &mut Color32) {
 | `error_message` | `Option<&'a dyn Fn(&ColorInputError) -> String>` | `None` | 输入无效时的提示；不设置时只显示红色边框。 |
 | `aria_labels` | `AriaLabels<'a>` | `AriaLabels::default()` | 弹出层里滑块给屏幕阅读器读出的名称。 |
 
+## 无障碍
+
+- **读屏器读作：** 色块是颜色井，值是它的十六进制颜色。弹层里有颜色平面、色相和透明度滑块（都是滑块）以及文本输入。
+- **键盘：** 在色块上按 Space 或 Enter 打开弹层。在平面和滑块上，方向键每次移动 1%，按住 Shift 为 10%。文本输入在按 Enter 或失去焦点时生效。
+- **名称来源：** 色块读作它的十六进制颜色；滑块的名称来自 `aria_labels`。
+
 > 示例里的 `with_state` 是 gallery 的辅助函数，用来在帧之间保存一个值，实际应用里这个值放在你自己的状态里。

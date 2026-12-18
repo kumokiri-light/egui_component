@@ -97,4 +97,10 @@ Presets: `new` `new_with_frame`. Every field is public, so a preset can be chang
 | `stick_to_bottom` | `bool` | `false` | Stays at the bottom as content grows, until the user scrolls up. |
 | `global_style` | `bool` | `false` | Leaves the scrollbar style to the context, as `mutate_style` sets it. |
 
+## Accessibility
+
+- **Read as:** No role of its own; its contents are read as they are.
+- **Keyboard:** Takes no focus itself; moving focus to a control inside scrolls it into view.
+- **Name:** None.
+
 

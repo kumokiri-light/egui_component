@@ -121,4 +121,10 @@ pub fn window(ctx: &egui::Context, theme: &Theme, open: &mut bool) {
 | `close_aria_label` | `&'a str` | `"Close"` | 关闭按钮给屏幕阅读器读出的名称。 |
 | `collapse_aria_label` | `&'a str` | `"Collapse"` | 折叠按钮给屏幕阅读器读出的名称。 |
 
+## 无障碍
+
+- **读屏器读作：** 标题栏里有一个折叠开关（展开按钮，标记是否展开）和一个关闭按钮。
+- **键盘：** 标题栏的按钮都是 Tab 停靠点；Space 或 Enter 按下。
+- **名称来源：** 折叠开关取 `collapse_aria_label`，关闭按钮取 `close_aria_label`；标题是你自己画的内容。
+
 > 示例里的 `with_state` 是 gallery 的辅助函数，用来在帧之间保存一个值，实际应用里这个值放在你自己的状态里。

@@ -138,4 +138,10 @@ pub fn select(ui: &mut Ui, theme: &Theme, picked: &mut usize) {
 | `popup_close_behavior` | `egui::PopupCloseBehavior` | `PopupCloseBehavior::CloseOnClick` | ポップアップを閉じるタイミング。 |
 | `aria_label` | `Option<&'a str>` | `None` | `aria-label` にあたるスクリーンリーダー用の名前。描画はされない。 |
 
+## アクセシビリティ
+
+- **読み上げ：** コンボボックスで、値は選択中のテキストです。開閉と、`is_invalid` のときは無効であることを伝えます。選択肢はリストの項目で、選んだものが選択済みになります。
+- **キーボード：** Space、Enter か矢印キーで開き、選択中の選択肢にフォーカスします。中では上下の矢印で移動して循環し、Home と End で端へ、Space か Enter で選び、Tab で閉じてトリガーに戻ります。
+- **名前の出どころ：** `aria_label`、または外側の `field` のラベル。
+
 > 例の `with_state` はギャラリーの補助関数で、フレーム間で値を保持します。実際のアプリでは、その値を自分の状態に持ちます。

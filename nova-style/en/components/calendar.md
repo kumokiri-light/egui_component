@@ -159,4 +159,10 @@ Presets: `new`. Every field is public, so a preset can be changed before it is p
 | `labels` | `Option<&'a dyn Fn(Label) -> String>` | `None` | Text for the buttons and screen readers, for another language. |
 | `disabled` | `bool` | `false` | Ignores input and draws dimmed. |
 
+## Accessibility
+
+- **Read as:** Each day is a button, marked selected when picked and current when it is today, like `aria-selected` and `aria-current="date"`. The month arrows and the month and year pickers are buttons too.
+- **Keyboard:** Tab reaches the focused day. The arrow keys move a day or a week, Home and End go to the ends of the week, Page Up and Page Down change the month, and Space or Enter picks the day.
+- **Name:** A day is read as its full date. The arrows and pickers have English names; `labels` translates them along with the rest.
+
 > `with_state` in these examples is the gallery's helper: it keeps a value between frames, as your app would keep it in its own state.

@@ -110,4 +110,10 @@ pub fn text_edit(ui: &mut Ui, theme: &Theme, email: &mut String) {
 | `aria_label` | `Option<&'a str>` | `None` | 屏幕阅读器读出的名称，相当于 `aria-label`；不会画出来。 |
 | `multiline` | `Option<usize>` | `None` | 至少显示的行数；`None` 为单行输入框。 |
 
+## 无障碍
+
+- **读屏器读作：** 文本输入；`multiline` 时是多行输入，也可以是密码输入。`is_invalid` 时标记为无效。显示密码的开关是按钮，密码可见时为按下状态。
+- **键盘：** Tab 停靠点，显示密码的开关是下一个停靠点。Escape 放开焦点。
+- **名称来源：** `aria_label`，或外层 `field` 的标签。开关取 `password_toggle_aria_label`。
+
 > 示例里的 `with_state` 是 gallery 的辅助函数，用来在帧之间保存一个值，实际应用里这个值放在你自己的状态里。

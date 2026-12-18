@@ -69,4 +69,10 @@ pub fn code(ui: &mut Ui, theme: &Theme, source: &mut String) {
 | `rows` | `usize` | `1` | 编辑器至少显示的行数。 |
 | `aria_label` | `Option<&'a str>` | `None` | 编辑器给屏幕阅读器读出的名称。 |
 
+## 无障碍
+
+- **读屏器读作：** 多行文本输入；代码不可编辑时为只读。
+- **键盘：** Tab 停靠点。编辑时 Tab 插入缩进而不是跳走，Escape 放开焦点。
+- **名称来源：** `aria_label`；默认没有名称。
+
 

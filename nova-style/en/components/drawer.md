@@ -124,4 +124,10 @@ Presets: `new`. Every field is public, so a preset can be changed before it is p
 | `close_on_escape` | `bool` | `true` | Escape asks it to close. |
 | `close_on_backdrop` | `bool` | `true` | A click on the backdrop asks it to close. |
 
+## Accessibility
+
+- **Read as:** A modal dialog that slides in from a side.
+- **Keyboard:** Focus moves inside when it opens, Tab and Shift+Tab stay inside, and focus goes back to the control that opened it when it closes. Escape asks it to close unless `close_on_escape` is off.
+- **Name:** The title of `modal::render_header` when the header uses it; otherwise `aria_label`.
+
 > `with_state` in these examples is the gallery's helper: it keeps a value between frames, as your app would keep it in its own state.

@@ -78,4 +78,10 @@ Presets: `new`. Every field is public, so a preset can be changed before it is p
 | --- | --- | --- | --- |
 | `current_kind` | `Current` | `Current::Page` | How screen readers announce the current item: page, location or step. |
 
+## Accessibility
+
+- **Read as:** Each item is a link, and the current one is marked like `aria-current`. `group` makes a navigation landmark, like `<nav>`.
+- **Keyboard:** Each item is a Tab stop; Space or Enter follows it.
+- **Name:** An item's text; `group` names its landmark with its `label` argument.
+
 > `with_state` in these examples is the gallery's helper: it keeps a value between frames, as your app would keep it in its own state.

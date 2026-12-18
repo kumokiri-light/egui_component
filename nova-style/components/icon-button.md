@@ -87,4 +87,10 @@ Presets: `new` `new_solid_xs` `new_solid_sm` `new_solid_md` `new_solid_lg` `new_
 | `corner_radius` | `CornerRadius` | Corner rounding. |
 | `palette` | `ButtonPalette` | Background, text and border colors for each state. |
 
+## Accessibility
+
+- **Read as:** A button.
+- **Keyboard:** A Tab stop; Space or Enter clicks it.
+- **Name:** The `aria_label` argument, which it needs because it shows only an icon.
+
 

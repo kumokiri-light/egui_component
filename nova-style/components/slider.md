@@ -86,4 +86,10 @@ Presets: `new`. Every field is public, so a preset can be changed before it is p
 | `step` | `Option<f32>` | `None` | Amount an arrow key moves it; dragging is not snapped. |
 | `aria_label` | `Option<&'a str>` | `None` | Screen reader name, like `aria-label`; never drawn. |
 
+## Accessibility
+
+- **Read as:** A slider with its value, its range and its step.
+- **Keyboard:** A Tab stop. The arrow keys move one step, and Home and End go to the ends.
+- **Name:** `aria_label`, or the label of a `field` around it.
+
 > `with_state` in these examples is the gallery's helper: it keeps a value between frames, as your app would keep it in its own state.

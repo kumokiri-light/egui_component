@@ -128,4 +128,10 @@ Presets: `new` `new_solid` `new_surface` `new_outline`. Every field is public, s
 | `sense` | `Sense` | `Sense::hover()` | `Sense::click()` makes it a button that Tab reaches. |
 | `aria_label` | `Option<&'a str>` | `None` | Screen reader name in place of the text; needed when it shows only an icon. |
 
+## Accessibility
+
+- **Read as:** Text; a button when `sense` takes clicks. While loading it is marked busy.
+- **Keyboard:** A clickable badge is a Tab stop and Space or Enter clicks it; otherwise it takes no focus.
+- **Name:** Its text, or `aria_label` in its place.
+
 

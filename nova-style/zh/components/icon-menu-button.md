@@ -103,4 +103,10 @@ pub fn icon_menu_button(ui: &mut Ui, theme: &Theme) {
 | `menu_handle_aria_label` | `&'a str` | `"More options"` | 菜单把手给屏幕阅读器读出的名称。 |
 | `close_behavior` | `egui::PopupCloseBehavior` | `PopupCloseBehavior::CloseOnClick` | 弹出层何时关闭。 |
 
+## 无障碍
+
+- **读屏器读作：** 两个按钮：主操作和菜单把手，把手会说明菜单是否打开，类似 `aria-expanded`。
+- **键盘：** 两者都是 Tab 停靠点。在把手上按 Space、Enter 或方向键打开菜单。菜单里上下方向键移动并循环，Home 和 End 跳到两端，Tab 关闭菜单，焦点回到把手。
+- **名称来源：** 主按钮取第一个图标的提示文字；把手取 `menu_handle_aria_label`。
+
 

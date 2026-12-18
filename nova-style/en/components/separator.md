@@ -42,4 +42,10 @@ pub fn separator(ui: &mut Ui) {
 }
 ```
 
+## Accessibility
+
+- **Read as:** A drawn line only; screen readers skip it.
+- **Keyboard:** Takes no focus.
+- **Name:** None.
+
 

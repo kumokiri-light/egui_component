@@ -79,4 +79,10 @@ pub fn toast(ui: &mut Ui) {
 | `created_at` | `Instant` | When it was shown. |
 | `duration` | `Duration` | How long it stays. |
 
+## Accessibility
+
+- **Read as:** A live region. Info and success are a status, read when the screen reader is free; warning and error are an alert, read at once.
+- **Keyboard:** Takes no focus itself; buttons inside are Tab stops. Its timer pauses while it holds focus or the pointer.
+- **Name:** Its message.
+
 

@@ -116,4 +116,10 @@ pub fn menu_button(ui: &mut Ui, theme: &Theme) {
 | --- | --- | --- | --- |
 | `close_behavior` | `egui::PopupCloseBehavior` | `PopupCloseBehavior::CloseOnClick` | 弹出层何时关闭。 |
 
+## 无障碍
+
+- **读屏器读作：** 触发器是你自己的按钮，标记菜单是否打开，类似 `aria-expanded`。菜单项是按钮。
+- **键盘：** 在触发器上按 Space、Enter 或方向键打开菜单。菜单里上下方向键移动并循环，Home 和 End 跳到两端，Tab 关闭菜单，焦点回到触发器。
+- **名称来源：** 触发器自己的名称；每一项取它的文字。
+
 

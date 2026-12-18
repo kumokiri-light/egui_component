@@ -124,4 +124,10 @@ pub fn drawer(ui: &mut Ui, theme: &Theme, open: &mut bool) {
 | `close_on_escape` | `bool` | `true` | Escape で閉じるよう求める。 |
 | `close_on_backdrop` | `bool` | `true` | 背景のクリックで閉じるよう求める。 |
 
+## アクセシビリティ
+
+- **読み上げ：** 端から出てくるモーダルダイアログ。
+- **キーボード：** 開くとフォーカスが中へ移り、Tab と Shift+Tab は中で循環し、閉じると開いたコントロールに戻ります。`close_on_escape` を切っていなければ Escape で閉じるよう求めます。
+- **名前の出どころ：** 見出しに `modal::render_header` を使うときはそのタイトル、それ以外は `aria_label`。
+
 > 例の `with_state` はギャラリーの補助関数で、フレーム間で値を保持します。実際のアプリでは、その値を自分の状態に持ちます。

@@ -103,4 +103,10 @@ pub fn icon_menu_button(ui: &mut Ui, theme: &Theme) {
 | `menu_handle_aria_label` | `&'a str` | `"More options"` | メニューハンドルのスクリーンリーダー用の名前。 |
 | `close_behavior` | `egui::PopupCloseBehavior` | `PopupCloseBehavior::CloseOnClick` | ポップアップを閉じるタイミング。 |
 
+## アクセシビリティ
+
+- **読み上げ：** 2 つのボタン：メインの操作と、メニューが開いているかを伝えるメニューハンドル（`aria-expanded` と同様）。
+- **キーボード：** どちらも Tab で止まります。ハンドルで Space、Enter か矢印キーを押すとメニューが開きます。中では上下の矢印で移動して循環し、Home と End で端へ、Tab で閉じてハンドルに戻ります。
+- **名前の出どころ：** メインのボタンは最初のアイコンのツールチップ、ハンドルは `menu_handle_aria_label`。
+
 

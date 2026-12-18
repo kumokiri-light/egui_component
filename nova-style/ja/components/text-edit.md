@@ -110,4 +110,10 @@ pub fn text_edit(ui: &mut Ui, theme: &Theme, email: &mut String) {
 | `aria_label` | `Option<&'a str>` | `None` | `aria-label` にあたるスクリーンリーダー用の名前。描画はされない。 |
 | `multiline` | `Option<usize>` | `None` | 最低限表示する行数。`None` なら 1 行の入力欄。 |
 
+## アクセシビリティ
+
+- **読み上げ：** テキスト入力。`multiline` なら複数行、パスワード入力にもなります。`is_invalid` のときは無効と伝えます。パスワードの表示切り替えはボタンで、表示中は押された状態です。
+- **キーボード：** Tab で止まり、パスワードの表示切り替えが次の止まり先です。Escape でフォーカスを外します。
+- **名前の出どころ：** `aria_label`、または外側の `field` のラベル。切り替えボタンは `password_toggle_aria_label`。
+
 > 例の `with_state` はギャラリーの補助関数で、フレーム間で値を保持します。実際のアプリでは、その値を自分の状態に持ちます。

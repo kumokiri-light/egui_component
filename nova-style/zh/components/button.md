@@ -141,4 +141,10 @@ pub fn button(ui: &mut Ui, theme: &Theme) {
 | `spinner_side` | `Side` | `Side::Start` | 加载转圈替换哪一侧的图标。 |
 | `aria_label` | `Option<&'a str>` | `None` | 代替文字给屏幕阅读器读出的名称；只显示图标时必须设置。 |
 
+## 无障碍
+
+- **读屏器读作：** 按钮。
+- **键盘：** Tab 停靠点；Space 或 Enter 点击它。禁用的按钮两者都不响应。
+- **名称来源：** 它的文字，或用 `aria_label` 代替。只显示图标的按钮需要 `aria_label`。
+
 

@@ -87,4 +87,10 @@ Presets: `new` `new_subtle`. Every field is public, so a preset can be changed b
 | `open` | `Option<Target>` | `Some(Target::SameTab)` | Where the URL opens; `None` opens nothing, for a link handled in the app. |
 | `aria_label` | `Option<&'a str>` | `None` | Screen reader name, like `aria-label`; never drawn. |
 
+## Accessibility
+
+- **Read as:** A link.
+- **Keyboard:** A Tab stop; Enter follows it.
+- **Name:** Its text, or `aria_label` in its place.
+
 

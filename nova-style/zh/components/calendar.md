@@ -159,4 +159,10 @@ pub fn calendar(
 | `labels` | `Option<&'a dyn Fn(Label) -> String>` | `None` | 按钮和屏幕阅读器用的文字，用于其他语言。 |
 | `disabled` | `bool` | `false` | 不响应输入，并画成变暗的样子。 |
 
+## 无障碍
+
+- **读屏器读作：** 每一天是一个按钮，选中时标记为已选，今天标记为当前日期，类似 `aria-selected` 和 `aria-current="date"`。切换月份的箭头和年月选择也是按钮。
+- **键盘：** Tab 停在当前焦点日期上。方向键移动一天或一周，Home 和 End 到本周两端，Page Up 和 Page Down 换月，Space 或 Enter 选中这一天。
+- **名称来源：** 每一天读作完整日期。箭头和年月选择用英文名称，`labels` 会连同其他文字一起翻译它们。
+
 > 示例里的 `with_state` 是 gallery 的辅助函数，用来在帧之间保存一个值，实际应用里这个值放在你自己的状态里。

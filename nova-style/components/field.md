@@ -98,4 +98,10 @@ Presets: `new`. Every field is public, so a preset can be changed before it is p
 | `label_style` | `text::Style` | Style of the label text. |
 | `frame` | `Frame` | Fill, border, margins and shadow. |
 
+## Accessibility
+
+- **Read as:** No role of its own. It ties its label to the control, like `<label for>`.
+- **Keyboard:** The label is not a Tab stop. Clicking it focuses the control, or toggles a checkbox or switch.
+- **Name:** The label's text names the control inside.
+
 > `with_state` in these examples is the gallery's helper: it keeps a value between frames, as your app would keep it in its own state.

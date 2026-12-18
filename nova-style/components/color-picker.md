@@ -105,4 +105,10 @@ Presets: `new`. Every field is public, so a preset can be changed before it is p
 | `error_message` | `Option<&'a dyn Fn(&ColorInputError) -> String>` | `None` | Message for an invalid input; without it only a red outline shows. |
 | `aria_labels` | `AriaLabels<'a>` | `AriaLabels::default()` | Screen reader names of the popup's sliders. |
 
+## Accessibility
+
+- **Read as:** The swatch is a color well whose value is its hex color. Its popup holds a color plane and hue and alpha sliders, each a slider, and text inputs.
+- **Keyboard:** Space or Enter on the swatch opens the popup. On the plane and the sliders, the arrow keys move 1%, or 10% with Shift. A text input applies its value on Enter or when it loses focus.
+- **Name:** The swatch is read as its hex color; the sliders take their names from `aria_labels`.
+
 > `with_state` in these examples is the gallery's helper: it keeps a value between frames, as your app would keep it in its own state.

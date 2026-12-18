@@ -121,4 +121,10 @@ Presets: `new`. Every field is public, so a preset can be changed before it is p
 | `close_aria_label` | `&'a str` | `"Close"` | Screen reader name of the close button. |
 | `collapse_aria_label` | `&'a str` | `"Collapse"` | Screen reader name of the collapse button. |
 
+## Accessibility
+
+- **Read as:** Its header holds a collapse toggle, a disclosure button marked open or closed, and a close button.
+- **Keyboard:** Each header button is a Tab stop; Space or Enter presses it.
+- **Name:** The toggle takes `collapse_aria_label` and the close button `close_aria_label`; the title is content you draw.
+
 > `with_state` in these examples is the gallery's helper: it keeps a value between frames, as your app would keep it in its own state.

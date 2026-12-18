@@ -75,4 +75,10 @@ pub fn avatar(ui: &mut Ui, theme: &Theme) {
 | --- | --- | --- | --- |
 | `sense` | `Sense` | `Sense::hover()` | `Sense::click()` で Tab で移動できるボタンになる。 |
 
+## アクセシビリティ
+
+- **読み上げ：** 画像（`<img alt>` と同様）。`sense` がクリックを受けるときはボタンです。
+- **キーボード：** `sense` がフォーカス可能なときだけフォーカスを受け、Space か Enter でクリックします。
+- **名前の出どころ：** 引数 `name`。イニシャルもここから取ります。
+
 

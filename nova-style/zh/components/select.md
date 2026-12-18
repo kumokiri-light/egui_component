@@ -138,4 +138,10 @@ pub fn select(ui: &mut Ui, theme: &Theme, picked: &mut usize) {
 | `popup_close_behavior` | `egui::PopupCloseBehavior` | `PopupCloseBehavior::CloseOnClick` | 弹出层何时关闭。 |
 | `aria_label` | `Option<&'a str>` | `None` | 屏幕阅读器读出的名称，相当于 `aria-label`；不会画出来。 |
 
+## 无障碍
+
+- **读屏器读作：** 组合框，值是已选文字。会标记是否展开，`is_invalid` 时标记为无效。选项是列表项，已选的标记为已选。
+- **键盘：** Space、Enter 或方向键打开，并聚焦已选项。里面上下方向键移动并循环，Home 和 End 跳到两端，Space 或 Enter 选中，Tab 关闭并回到触发器。
+- **名称来源：** `aria_label`，或外层 `field` 的标签。
+
 > 示例里的 `with_state` 是 gallery 的辅助函数，用来在帧之间保存一个值，实际应用里这个值放在你自己的状态里。

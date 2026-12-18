@@ -110,4 +110,10 @@ Presets: `new` `new_subtle_xs` `new_subtle_sm` `new_subtle_md` `new_subtle_lg` `
 | `aria_label` | `Option<&'a str>` | `None` | Screen reader name, like `aria-label`; never drawn. |
 | `multiline` | `Option<usize>` | `None` | Rows shown at least; `None` is a single-line field. |
 
+## Accessibility
+
+- **Read as:** A text input; a multiline input with `multiline`, or a password input. It is marked invalid with `is_invalid`. The password toggle is a button, pressed while the password shows.
+- **Keyboard:** A Tab stop, and the password toggle is the next one. Escape gives up focus.
+- **Name:** `aria_label`, or the label of a `field` around it. The toggle takes `password_toggle_aria_label`.
+
 > `with_state` in these examples is the gallery's helper: it keeps a value between frames, as your app would keep it in its own state.

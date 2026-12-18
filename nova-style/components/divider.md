@@ -47,4 +47,10 @@ Presets: `new`. Every field is public, so a preset can be changed before it is p
 | `ratio` | `f32` | Length of the line, as a share of the width. |
 | `content_padding` | `f32` | Space either side of the content. |
 
+## Accessibility
+
+- **Read as:** No role of its own; the content inside is read as it is.
+- **Keyboard:** Takes no focus.
+- **Name:** None.
+
 

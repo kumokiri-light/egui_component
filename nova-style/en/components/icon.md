@@ -63,4 +63,10 @@ Presets: `new`. Every field is public, so a preset can be changed before it is p
 | `aria_label` | `Option<&'a str>` | `None` | Screen reader name; without it the icon is skipped as decoration. |
 | `sense` | `egui::Sense` | `Sense::hover()` | What input it reacts to, such as clicks. |
 
+## Accessibility
+
+- **Read as:** An image when it has `aria_label`, or a button when `sense` takes clicks. Without `aria_label` screen readers skip it.
+- **Keyboard:** Takes focus only when `sense` is focusable.
+- **Name:** `aria_label`. Debug builds warn about a clickable icon that has none.
+
 

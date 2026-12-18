@@ -79,4 +79,10 @@ pub fn toast(ui: &mut Ui) {
 | `created_at` | `Instant` | 显示的时间。 |
 | `duration` | `Duration` | 持续多久。 |
 
+## 无障碍
+
+- **读屏器读作：** 实时区域。info 和 success 是状态消息，等读屏器空闲时读；warning 和 error 是警报，立即读出。
+- **键盘：** 自己不获得焦点，里面的按钮是 Tab 停靠点。获得焦点或指针悬停时计时暂停。
+- **名称来源：** 它的消息。
+
 

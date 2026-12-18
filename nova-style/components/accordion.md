@@ -144,4 +144,10 @@ Presets: `new`. Every field is public, so a preset can be changed before it is p
 | `default_open` | `bool` | `false` | Whether an item without `open` starts open. |
 | `disabled` | `bool` | `false` | Ignores input and draws dimmed. |
 
+## Accessibility
+
+- **Read as:** Each header is a disclosure button that says whether its body is open, like `aria-expanded`.
+- **Keyboard:** Tab reaches each header; Space or Enter opens or closes it.
+- **Name:** The header's title.
+
 > `with_state` in these examples is the gallery's helper: it keeps a value between frames, as your app would keep it in its own state.

@@ -138,4 +138,10 @@ Presets: `new`. Every field is public, so a preset can be changed before it is p
 | `popup_close_behavior` | `egui::PopupCloseBehavior` | `PopupCloseBehavior::CloseOnClick` | When the popup closes. |
 | `aria_label` | `Option<&'a str>` | `None` | Screen reader name, like `aria-label`; never drawn. |
 
+## Accessibility
+
+- **Read as:** A combo box whose value is the selected text. It is marked open or closed, and invalid with `is_invalid`. Its options are list options, the chosen one marked selected.
+- **Keyboard:** Space, Enter or an arrow key opens it and focuses the selected option. Inside, the up and down arrows move and wrap, Home and End jump to the ends, Space or Enter picks, and Tab closes it back to the trigger.
+- **Name:** `aria_label`, or the label of a `field` around it.
+
 > `with_state` in these examples is the gallery's helper: it keeps a value between frames, as your app would keep it in its own state.

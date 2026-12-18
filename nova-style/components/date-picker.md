@@ -144,4 +144,10 @@ Presets: `new`. Every field is public, so a preset can be changed before it is p
 | `close_on_selection` | `bool` | `true` | Closes the popup once a date or a range is picked. |
 | `disabled` | `bool` | `false` | Ignores input and draws dimmed. |
 
+## Accessibility
+
+- **Read as:** The trigger is a combo box whose value is the picked date, and it says it opens a dialog, like `aria-haspopup="dialog"`. The popup is a non-modal dialog that holds a calendar.
+- **Keyboard:** Space or Enter opens it; inside, the calendar's keys apply. Escape or a click outside closes it and keeps what was picked.
+- **Name:** Put it in a `field` so the field's label names it; the calendar inside names its days as `calendar` does.
+
 > `with_state` in these examples is the gallery's helper: it keeps a value between frames, as your app would keep it in its own state.

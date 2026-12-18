@@ -78,4 +78,10 @@ pub fn navigation(ui: &mut Ui, theme: &Theme, page: &mut usize) {
 | --- | --- | --- | --- |
 | `current_kind` | `Current` | `Current::Page` | 屏幕阅读器如何读出当前项：page、location 或 step。 |
 
+## 无障碍
+
+- **读屏器读作：** 每一项是链接，当前项像 `aria-current` 一样被标记。`group` 生成导航地标，类似 `<nav>`。
+- **键盘：** 每一项是 Tab 停靠点；Space 或 Enter 打开。
+- **名称来源：** 项的文字；`group` 用参数 `label` 给地标命名。
+
 > 示例里的 `with_state` 是 gallery 的辅助函数，用来在帧之间保存一个值，实际应用里这个值放在你自己的状态里。

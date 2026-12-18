@@ -87,4 +87,10 @@ pub fn icon_button(ui: &mut Ui, theme: &Theme) {
 | `corner_radius` | `CornerRadius` | 圆角。 |
 | `palette` | `ButtonPalette` | 各状态下的背景、文字和边框颜色。 |
 
+## 无障碍
+
+- **读屏器读作：** 按钮。
+- **键盘：** Tab 停靠点；Space 或 Enter 点击它。
+- **名称来源：** 参数 `aria_label`；只显示图标，所以必须提供。
+
 

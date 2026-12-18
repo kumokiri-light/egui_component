@@ -85,4 +85,10 @@ Presets: `new` `new_heading`. Every field is public, so a preset can be changed 
 | `selectable` | `bool` | `true` | Can be selected and copied. |
 | `sense` | `Sense` | `Sense::hover()` | Input it reacts to; a click makes it focusable. |
 
+## Accessibility
+
+- **Read as:** Text, read as it is.
+- **Keyboard:** Takes no focus.
+- **Name:** Its own text.
+
 

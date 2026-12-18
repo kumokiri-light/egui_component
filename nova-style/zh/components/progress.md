@@ -66,4 +66,10 @@ pub fn progress(ui: &mut Ui, theme: &Theme) {
 | --- | --- | --- | --- |
 | `aria_label` | `Option<&'a str>` | `None` | 屏幕阅读器读出的名称，相当于 `aria-label`；不会画出来。 |
 
+## 无障碍
+
+- **读屏器读作：** 进度指示器，值是完成的百分比；不确定进度时没有值。
+- **键盘：** 不获得焦点。
+- **名称来源：** `aria_label`。
+
 

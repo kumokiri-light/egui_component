@@ -86,4 +86,10 @@ pub fn switch(ui: &mut Ui, theme: &Theme, dark_mode: &mut bool) {
 | `disabled` | `bool` | `false` | 不响应输入，并画成变暗的样子。 |
 | `aria_label` | `Option<&'a str>` | `None` | 屏幕阅读器读出的名称，相当于 `aria-label`；不会画出来。 |
 
+## 无障碍
+
+- **读屏器读作：** 开关，读出开或关。
+- **键盘：** Tab 停靠点；Space 切换。Enter 不切换，留给表单提交。
+- **名称来源：** `aria_label`，或外层 `field` 的标签。
+
 > 示例里的 `with_state` 是 gallery 的辅助函数，用来在帧之间保存一个值，实际应用里这个值放在你自己的状态里。

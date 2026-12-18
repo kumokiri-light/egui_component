@@ -86,4 +86,10 @@ pub fn slider(ui: &mut Ui, theme: &Theme, volume: &mut f32) {
 | `step` | `Option<f32>` | `None` | 方向键每次移动的量；拖动不对齐步长。 |
 | `aria_label` | `Option<&'a str>` | `None` | 屏幕阅读器读出的名称，相当于 `aria-label`；不会画出来。 |
 
+## 无障碍
+
+- **读屏器读作：** 滑块，读出当前值、范围和步长。
+- **键盘：** Tab 停靠点。方向键移动一步，Home 和 End 到两端。
+- **名称来源：** `aria_label`，或外层 `field` 的标签。
+
 > 示例里的 `with_state` 是 gallery 的辅助函数，用来在帧之间保存一个值，实际应用里这个值放在你自己的状态里。

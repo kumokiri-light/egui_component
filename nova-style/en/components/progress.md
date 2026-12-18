@@ -66,4 +66,10 @@ Presets: `new`. Every field is public, so a preset can be changed before it is p
 | --- | --- | --- | --- |
 | `aria_label` | `Option<&'a str>` | `None` | Screen reader name, like `aria-label`; never drawn. |
 
+## Accessibility
+
+- **Read as:** A progress indicator whose value is the percent done; it has no value while indeterminate.
+- **Keyboard:** Takes no focus.
+- **Name:** `aria_label`.
+
 

@@ -85,4 +85,10 @@ pub fn text(ui: &mut Ui, theme: &Theme) {
 | `selectable` | `bool` | `true` | 可以选中和复制。 |
 | `sense` | `Sense` | `Sense::hover()` | 响应的输入；可点击时可以获得焦点。 |
 
+## 无障碍
+
+- **读屏器读作：** 文字，照常读出。
+- **键盘：** 不获得焦点。
+- **名称来源：** 它自己的文字。
+
 

@@ -95,4 +95,10 @@ pub fn checkbox(ui: &mut Ui, theme: &Theme, agreed: &mut bool) {
 | `label` | `Option<&'a str>` | `None` | 方框旁的文字；点击文字也会切换。 |
 | `aria_label` | `Option<&'a str>` | `None` | 屏幕阅读器读出的名称，相当于 `aria-label`；不会画出来。 |
 
+## 无障碍
+
+- **读屏器读作：** 复选框，读出是否勾选。
+- **键盘：** Tab 停靠点；Space 切换。Enter 不切换，留给表单提交。
+- **名称来源：** 它的 `label`，或用 `aria_label` 代替。点击标签也会切换。
+
 > 示例里的 `with_state` 是 gallery 的辅助函数，用来在帧之间保存一个值，实际应用里这个值放在你自己的状态里。

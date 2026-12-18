@@ -87,4 +87,10 @@ pub fn link(ui: &mut Ui, theme: &Theme) {
 | `open` | `Option<Target>` | `Some(Target::SameTab)` | URL 在哪里打开；`None` 不打开，用于由应用自己处理的链接。 |
 | `aria_label` | `Option<&'a str>` | `None` | 屏幕阅读器读出的名称，相当于 `aria-label`；不会画出来。 |
 
+## 无障碍
+
+- **读屏器读作：** 链接。
+- **键盘：** Tab 停靠点；Enter 打开链接。
+- **名称来源：** 它的文字，或用 `aria_label` 代替。
+
 

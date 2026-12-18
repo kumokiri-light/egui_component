@@ -62,4 +62,10 @@ Presets: `new`. Every field is public, so a preset can be changed before it is p
 | --- | --- | --- | --- |
 | `close_behavior` | `egui::PopupCloseBehavior` | `PopupCloseBehavior::CloseOnClick` | When the popup closes. |
 
+## Accessibility
+
+- **Read as:** A popup with no role of its own; it is not tied to its target as a description.
+- **Keyboard:** It shows while its target has keyboard focus as well as on hover. Escape hides it until focus or the pointer leaves.
+- **Name:** None. Give a target that shows only an icon its own name.
+
 

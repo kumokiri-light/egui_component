@@ -87,4 +87,10 @@ pub fn icon_button(ui: &mut Ui, theme: &Theme) {
 | `corner_radius` | `CornerRadius` | 角丸。 |
 | `palette` | `ButtonPalette` | 状態ごとの背景、文字、枠線の色。 |
 
+## アクセシビリティ
+
+- **読み上げ：** ボタン。
+- **キーボード：** Tab で止まり、Space か Enter でクリックします。
+- **名前の出どころ：** 引数 `aria_label`。アイコンしか見えないので必須です。
+
 

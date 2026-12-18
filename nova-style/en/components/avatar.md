@@ -75,4 +75,10 @@ Presets: `new` `new_sm` `new_md` `new_lg`. Every field is public, so a preset ca
 | --- | --- | --- | --- |
 | `sense` | `Sense` | `Sense::hover()` | `Sense::click()` makes it a button that Tab reaches. |
 
+## Accessibility
+
+- **Read as:** An image, like `<img alt>`; a button when `sense` takes clicks.
+- **Keyboard:** Takes focus only when `sense` is focusable; then Space or Enter clicks it.
+- **Name:** The `name` argument, which also gives the initials.
+
 

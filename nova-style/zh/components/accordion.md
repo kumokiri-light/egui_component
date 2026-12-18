@@ -144,4 +144,10 @@ pub fn accordion(ui: &mut Ui, theme: &Theme, open: &mut bool) {
 | `default_open` | `bool` | `false` | 没有传 `open` 时是否默认展开。 |
 | `disabled` | `bool` | `false` | 不响应输入，并画成变暗的样子。 |
 
+## 无障碍
+
+- **读屏器读作：** 每个标题是一个展开按钮，会告诉读屏器内容是否展开，类似 `aria-expanded`。
+- **键盘：** Tab 依次停在每个标题上；Space 或 Enter 展开或收起。
+- **名称来源：** 标题文字。
+
 > 示例里的 `with_state` 是 gallery 的辅助函数，用来在帧之间保存一个值，实际应用里这个值放在你自己的状态里。

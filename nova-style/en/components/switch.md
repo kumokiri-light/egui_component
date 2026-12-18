@@ -86,4 +86,10 @@ Presets: `new` `new_sm` `new_md` `new_lg`. Every field is public, so a preset ca
 | `disabled` | `bool` | `false` | Ignores input and draws dimmed. |
 | `aria_label` | `Option<&'a str>` | `None` | Screen reader name, like `aria-label`; never drawn. |
 
+## Accessibility
+
+- **Read as:** A switch, on or off.
+- **Keyboard:** A Tab stop; Space toggles it. Enter does not, so it stays free for submitting a form.
+- **Name:** `aria_label`, or the label of a `field` around it.
+
 > `with_state` in these examples is the gallery's helper: it keeps a value between frames, as your app would keep it in its own state.

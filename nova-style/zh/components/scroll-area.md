@@ -97,4 +97,10 @@ pub fn scroll_area(ui: &mut Ui, theme: &Theme) {
 | `stick_to_bottom` | `bool` | `false` | 内容增加时保持在底部，直到用户向上滚动。 |
 | `global_style` | `bool` | `false` | 滚动条样式交给 context，由 `mutate_style` 设置。 |
 
+## 无障碍
+
+- **读屏器读作：** 没有自己的角色，里面的内容照常读出。
+- **键盘：** 自己不获得焦点；焦点移到里面的控件时会滚动到可见处。
+- **名称来源：** 无。
+
 

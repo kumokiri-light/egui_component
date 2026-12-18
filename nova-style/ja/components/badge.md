@@ -128,4 +128,10 @@ pub fn badge(ui: &mut Ui, theme: &Theme) {
 | `sense` | `Sense` | `Sense::hover()` | `Sense::click()` で Tab で移動できるボタンになる。 |
 | `aria_label` | `Option<&'a str>` | `None` | 文字の代わりにスクリーンリーダーが読む名前。アイコンだけのときは必須。 |
 
+## アクセシビリティ
+
+- **読み上げ：** テキスト。`sense` がクリックを受けるときはボタンです。読み込み中は busy になります。
+- **キーボード：** クリックできるバッジは Tab で止まり、Space か Enter でクリックします。それ以外はフォーカスを受けません。
+- **名前の出どころ：** テキスト、または代わりに `aria_label`。
+
 

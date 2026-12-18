@@ -87,4 +87,10 @@ pub fn link(ui: &mut Ui, theme: &Theme) {
 | `open` | `Option<Target>` | `Some(Target::SameTab)` | URL を開く場所。`None` なら開かず、アプリ内で処理するリンクに使う。 |
 | `aria_label` | `Option<&'a str>` | `None` | `aria-label` にあたるスクリーンリーダー用の名前。描画はされない。 |
 
+## アクセシビリティ
+
+- **読み上げ：** リンク。
+- **キーボード：** Tab で止まり、Enter で開きます。
+- **名前の出どころ：** テキスト、または代わりに `aria_label`。
+
 

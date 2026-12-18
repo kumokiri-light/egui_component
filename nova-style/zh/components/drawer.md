@@ -124,4 +124,10 @@ pub fn drawer(ui: &mut Ui, theme: &Theme, open: &mut bool) {
 | `close_on_escape` | `bool` | `true` | 按 Escape 请求关闭。 |
 | `close_on_backdrop` | `bool` | `true` | 点击遮罩请求关闭。 |
 
+## 无障碍
+
+- **读屏器读作：** 从侧边滑出的模态对话框。
+- **键盘：** 打开时焦点移进去，Tab 和 Shift+Tab 只在里面循环，关闭时焦点回到打开它的控件。Escape 请求关闭，除非关掉了 `close_on_escape`。
+- **名称来源：** 标题用 `modal::render_header` 时取它的标题；否则取 `aria_label`。
+
 > 示例里的 `with_state` 是 gallery 的辅助函数，用来在帧之间保存一个值，实际应用里这个值放在你自己的状态里。

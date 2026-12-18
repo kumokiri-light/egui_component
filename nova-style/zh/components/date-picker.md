@@ -144,4 +144,10 @@ pub fn date_picker(
 | `close_on_selection` | `bool` | `true` | 选好日期或区间后关闭弹出层。 |
 | `disabled` | `bool` | `false` | 不响应输入，并画成变暗的样子。 |
 
+## 无障碍
+
+- **读屏器读作：** 触发器是组合框，值是已选日期，并说明会打开对话框，类似 `aria-haspopup="dialog"`。弹层是非模态对话框，里面是日历。
+- **键盘：** Space 或 Enter 打开；里面沿用日历的按键。Escape 或点击外面关闭，已选的保留。
+- **名称来源：** 放在 `field` 里，由字段标签命名；里面的日期名称与 `calendar` 相同。
+
 > 示例里的 `with_state` 是 gallery 的辅助函数，用来在帧之间保存一个值，实际应用里这个值放在你自己的状态里。

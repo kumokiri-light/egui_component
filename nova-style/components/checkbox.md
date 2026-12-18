@@ -95,4 +95,10 @@ Presets: `new` `new_sm` `new_md` `new_lg`. Every field is public, so a preset ca
 | `label` | `Option<&'a str>` | `None` | Text beside the box; clicking it toggles the box too. |
 | `aria_label` | `Option<&'a str>` | `None` | Screen reader name, like `aria-label`; never drawn. |
 
+## Accessibility
+
+- **Read as:** A checkbox, checked or not.
+- **Keyboard:** A Tab stop; Space toggles it. Enter does not, so it stays free for submitting a form.
+- **Name:** Its `label`, or `aria_label` in its place. Clicking the label toggles it too.
+
 > `with_state` in these examples is the gallery's helper: it keeps a value between frames, as your app would keep it in its own state.

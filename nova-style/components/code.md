@@ -69,4 +69,10 @@ Presets: `new`. Every field is public, so a preset can be changed before it is p
 | `rows` | `usize` | `1` | Rows an editor shows at least. |
 | `aria_label` | `Option<&'a str>` | `None` | Screen reader name of the editor. |
 
+## Accessibility
+
+- **Read as:** A multiline text input, read-only when the code cannot be edited.
+- **Keyboard:** A Tab stop. While editing, Tab indents instead of moving on, and Escape gives up focus.
+- **Name:** `aria_label`; it has none by default.
+
 

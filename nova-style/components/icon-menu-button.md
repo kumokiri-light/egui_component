@@ -103,4 +103,10 @@ Presets: `new`. Every field is public, so a preset can be changed before it is p
 | `menu_handle_aria_label` | `&'a str` | `"More options"` | Screen reader name of the menu handle. |
 | `close_behavior` | `egui::PopupCloseBehavior` | `PopupCloseBehavior::CloseOnClick` | When the popup closes. |
 
+## Accessibility
+
+- **Read as:** Two buttons: the main action and a menu handle that says whether its menu is open, like `aria-expanded`.
+- **Keyboard:** Each is a Tab stop. On the handle, Space, Enter or an arrow key opens the menu. Inside, the up and down arrows move and wrap, Home and End jump to the ends, Tab closes it, and focus goes back to the handle.
+- **Name:** The main button takes the first icon's tooltip; the handle takes `menu_handle_aria_label`.
+
 

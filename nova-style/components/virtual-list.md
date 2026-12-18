@@ -72,4 +72,10 @@ pub fn virtual_list(ui: &mut Ui) {
 | `estimated_height` | `f32` | `24.0` | Height of a row before it is measured. |
 | `anchor` | `bool` | `true` | Keeps what is in view still when rows above it change height. |
 
+## Accessibility
+
+- **Read as:** No role of its own. Only the rows drawn near the view exist, so a screen reader reaches only those.
+- **Keyboard:** Takes no focus itself.
+- **Name:** None.
+
 

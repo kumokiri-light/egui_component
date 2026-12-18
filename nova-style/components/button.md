@@ -142,4 +142,10 @@ Presets: `new` `new_solid_xs` `new_solid_sm` `new_solid_md` `new_solid_lg` `new_
 | `spinner_side` | `Side` | `Side::Start` | Which icon the loading spinner replaces. |
 | `aria_label` | `Option<&'a str>` | `None` | Screen reader name in place of the text; needed when it shows only an icon. |
 
+## Accessibility
+
+- **Read as:** A button.
+- **Keyboard:** A Tab stop; Space or Enter clicks it. A disabled button ignores both.
+- **Name:** Its text, or `aria_label` in its place. A button that shows only an icon needs `aria_label`.
+
 

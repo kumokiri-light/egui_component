@@ -63,4 +63,10 @@ pub fn icon(ui: &mut Ui, theme: &Theme) {
 | `aria_label` | `Option<&'a str>` | `None` | 屏幕阅读器读出的名称；不设置时图标被当作装饰跳过。 |
 | `sense` | `egui::Sense` | `Sense::hover()` | 响应哪些输入，例如点击。 |
 
+## 无障碍
+
+- **读屏器读作：** 有 `aria_label` 时是图片，`sense` 接受点击时是按钮。没有 `aria_label` 时读屏器会跳过它。
+- **键盘：** 只有 `sense` 可获得焦点时才获得焦点。
+- **名称来源：** `aria_label`。可点击的图标没有它时，调试构建会警告。
+
 
