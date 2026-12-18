@@ -22,7 +22,7 @@ pub fn preview(ui: &mut egui::Ui, theme: &Theme) {
 pub fn render(target: &Response, content: impl FnOnce(&mut Ui), style: &Style, options: Options)
 ```
 
-``render`` 的参数：
+`render` 的参数：
 
 | 参数 | 类型 | 说明 |
 | --- | --- | --- |

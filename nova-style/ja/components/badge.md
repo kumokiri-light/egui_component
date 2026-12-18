@@ -83,7 +83,7 @@ pub fn render(ui: &mut Ui, text: &str, style: Style, options: Options<'_>) -> eg
 | `match_badge_palette` | バリアントとカラースケールに対応する色。 |
 | `render` | badge を描く。 |
 
-``render`` の引数：
+`render` の引数：
 
 | 引数 | 型 | 説明 |
 | --- | --- | --- |

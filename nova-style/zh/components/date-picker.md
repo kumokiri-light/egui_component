@@ -77,7 +77,7 @@ pub fn render(
 | `default_format` | 没有设置 `format_selection` 时，触发器显示的选中文字。 |
 | `render` | 绘制触发器和日历弹出层。 |
 
-``render`` 的参数：
+`render` 的参数：
 
 | 参数 | 类型 | 说明 |
 | --- | --- | --- |

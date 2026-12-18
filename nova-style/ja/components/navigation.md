@@ -33,7 +33,7 @@ pub fn render(ui: &mut Ui, label: &str, current: bool, style: Style, options: Op
 | `group` | 中で描いた項目を 1 つのナビゲーションランドマークにまとめる。 |
 | `render` | 項目を 1 つ描く。 |
 
-``render`` の引数：
+`render` の引数：
 
 | 引数 | 型 | 説明 |
 | --- | --- | --- |

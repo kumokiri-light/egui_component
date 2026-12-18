@@ -54,7 +54,7 @@ pub fn render(
 | `rgba_to_hex` | `#rrggbbaa` を書き出す。 |
 | `render` | ピッカーを開く色見本を描く。 |
 
-``render`` の引数：
+`render` の引数：
 
 | 引数 | 型 | 説明 |
 | --- | --- | --- |

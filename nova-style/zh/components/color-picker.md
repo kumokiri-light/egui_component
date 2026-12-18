@@ -54,7 +54,7 @@ pub fn render(
 | `rgba_to_hex` | 输出 `#rrggbbaa`。 |
 | `render` | 绘制打开取色器的色块。 |
 
-``render`` 的参数：
+`render` 的参数：
 
 | 参数 | 类型 | 说明 |
 | --- | --- | --- |

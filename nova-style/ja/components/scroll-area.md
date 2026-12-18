@@ -47,7 +47,7 @@ pub fn mutate_style(ctx: &Context)
 | `render` | スクロール領域を描く。 |
 | `mutate_style` | このクレートのスクロールバーのスタイルを context 全体に適用する。 |
 
-``render`` の引数：
+`render` の引数：
 
 | 引数 | 型 | 説明 |
 | --- | --- | --- |

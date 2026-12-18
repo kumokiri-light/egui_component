@@ -70,7 +70,7 @@ pub fn render_item(
 | `render` | トリガーとポップアップを描く。 |
 | `render_item` | ポップアップの項目を 1 つ描く。`menu_render` の中で呼ぶ。 |
 
-``render`` の引数：
+`render` の引数：
 
 | 引数 | 型 | 説明 |
 | --- | --- | --- |

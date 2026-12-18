@@ -22,7 +22,7 @@ pub fn preview(ui: &mut egui::Ui, theme: &Theme) {
 pub fn render(ui: &mut Ui, content: impl FnOnce(&mut Ui) -> egui::Response, style: Style)
 ```
 
-``render`` の引数：
+`render` の引数：
 
 | 引数 | 型 | 説明 |
 | --- | --- | --- |

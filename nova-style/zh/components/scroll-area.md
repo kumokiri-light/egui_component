@@ -47,7 +47,7 @@ pub fn mutate_style(ctx: &Context)
 | `render` | 绘制滚动区域。 |
 | `mutate_style` | 把本库的滚动条样式应用到整个 context。 |
 
-``render`` 的参数：
+`render` 的参数：
 
 | 参数 | 类型 | 说明 |
 | --- | --- | --- |

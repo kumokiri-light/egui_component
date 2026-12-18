@@ -67,7 +67,7 @@ pub fn render<R>(
 ) -> egui::InnerResponse<R>
 ```
 
-``render`` の引数：
+`render` の引数：
 
 | 引数 | 型 | 説明 |
 | --- | --- | --- |

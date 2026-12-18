@@ -27,7 +27,7 @@ pub fn preview(ui: &mut egui::Ui, theme: &Theme) {
 pub fn render(ui: &mut egui::Ui, ratio: f32)
 ```
 
-``render`` 的参数：
+`render` 的参数：
 
 | 参数 | 类型 | 说明 |
 | --- | --- | --- |

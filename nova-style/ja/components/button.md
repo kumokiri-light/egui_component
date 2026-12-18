@@ -93,7 +93,7 @@ pub fn match_button_palette(
 | `render` | ボタンを描く。 |
 | `match_button_palette` | バリアントとカラースケールに対応する色。 |
 
-``render`` の引数：
+`render` の引数：
 
 | 引数 | 型 | 説明 |
 | --- | --- | --- |

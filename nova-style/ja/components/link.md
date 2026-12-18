@@ -38,7 +38,7 @@ pub fn buttons(ui: &mut egui::Ui, theme: &Theme) {
 pub fn render(ui: &mut Ui, text: &str, href: &str, style: Style, options: Options<'_>) -> Response
 ```
 
-``render`` の引数：
+`render` の引数：
 
 | 引数 | 型 | 説明 |
 | --- | --- | --- |

@@ -63,7 +63,7 @@ pub fn match_text_edit_palette(
 | `render` | 绘制输入框。 |
 | `match_text_edit_palette` | 某个变体和色阶对应的颜色。 |
 
-``render`` 的参数：
+`render` 的参数：
 
 | 参数 | 类型 | 说明 |
 | --- | --- | --- |

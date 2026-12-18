@@ -93,7 +93,7 @@ pub fn match_button_palette(
 | `render` | 绘制一个按钮。 |
 | `match_button_palette` | 某个变体和色阶对应的颜色。 |
 
-``render`` 的参数：
+`render` 的参数：
 
 | 参数 | 类型 | 说明 |
 | --- | --- | --- |

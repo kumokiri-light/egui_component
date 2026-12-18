@@ -77,7 +77,7 @@ pub fn render(
 | `default_format` | `format_selection` がないときにトリガーが表示する選択の文字。 |
 | `render` | トリガーとカレンダーのポップアップを描く。 |
 
-``render`` の引数：
+`render` の引数：
 
 | 引数 | 型 | 説明 |
 | --- | --- | --- |

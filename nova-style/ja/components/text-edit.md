@@ -63,7 +63,7 @@ pub fn match_text_edit_palette(
 | `render` | 入力欄を描く。 |
 | `match_text_edit_palette` | バリアントとカラースケールに対応する色。 |
 
-``render`` の引数：
+`render` の引数：
 
 | 引数 | 型 | 説明 |
 | --- | --- | --- |

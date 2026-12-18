@@ -31,7 +31,7 @@ pub fn indeterminate(ui: &mut egui::Ui, theme: &Theme) {
 pub fn render(ui: &mut Ui, value: Option<f32>, style: Style, options: Options<'_>) -> Response
 ```
 
-``render`` 的参数：
+`render` 的参数：
 
 | 参数 | 类型 | 说明 |
 | --- | --- | --- |

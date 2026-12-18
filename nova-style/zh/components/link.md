@@ -38,7 +38,7 @@ pub fn buttons(ui: &mut egui::Ui, theme: &Theme) {
 pub fn render(ui: &mut Ui, text: &str, href: &str, style: Style, options: Options<'_>) -> Response
 ```
 
-``render`` 的参数：
+`render` 的参数：
 
 | 参数 | 类型 | 说明 |
 | --- | --- | --- |

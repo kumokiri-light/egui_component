@@ -27,7 +27,7 @@ pub fn preview(ui: &mut egui::Ui, theme: &Theme) {
 pub fn render(ui: &mut egui::Ui, ratio: f32)
 ```
 
-``render`` の引数：
+`render` の引数：
 
 | 引数 | 型 | 説明 |
 | --- | --- | --- |

@@ -70,7 +70,7 @@ pub fn render_item(
 | `render` | 绘制触发器和弹出层。 |
 | `render_item` | 在弹出层里绘制一项；在 `menu_render` 里调用。 |
 
-``render`` 的参数：
+`render` 的参数：
 
 | 参数 | 类型 | 说明 |
 | --- | --- | --- |

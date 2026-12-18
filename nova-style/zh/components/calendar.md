@@ -65,7 +65,7 @@ pub fn render(
 | `default_label` | 每个标签的英文文字，用于应用没有翻译的标签。 |
 | `render` | 绘制日历。 |
 
-``render`` 的参数：
+`render` 的参数：
 
 | 参数 | 类型 | 说明 |
 | --- | --- | --- |

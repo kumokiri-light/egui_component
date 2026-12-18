@@ -31,7 +31,7 @@ pub fn indeterminate(ui: &mut egui::Ui, theme: &Theme) {
 pub fn render(ui: &mut Ui, value: Option<f32>, style: Style, options: Options<'_>) -> Response
 ```
 
-``render`` の引数：
+`render` の引数：
 
 | 引数 | 型 | 説明 |
 | --- | --- | --- |

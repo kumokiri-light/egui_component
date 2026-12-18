@@ -33,7 +33,7 @@ pub fn render(ui: &mut Ui, label: &str, current: bool, style: Style, options: Op
 | `group` | 把其中绘制的导航项归为一个导航地标。 |
 | `render` | 绘制一个导航项。 |
 
-``render`` 的参数：
+`render` 的参数：
 
 | 参数 | 类型 | 说明 |
 | --- | --- | --- |

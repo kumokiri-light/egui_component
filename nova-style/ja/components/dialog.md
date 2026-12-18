@@ -62,7 +62,7 @@ pub fn render<'a, R>(
 ) -> DialogResponse<R>
 ```
 
-``render`` の引数：
+`render` の引数：
 
 | 引数 | 型 | 説明 |
 | --- | --- | --- |

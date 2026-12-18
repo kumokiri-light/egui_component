@@ -48,7 +48,7 @@ pub fn sizes(ui: &mut egui::Ui, theme: &Theme) {
 pub fn render(ui: &mut Ui, on: &mut bool, style: Style, options: Options<'_>) -> Response
 ```
 
-``render`` 的参数：
+`render` 的参数：
 
 | 参数 | 类型 | 说明 |
 | --- | --- | --- |

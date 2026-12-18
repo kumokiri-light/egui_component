@@ -83,7 +83,7 @@ pub fn render(ui: &mut Ui, text: &str, style: Style, options: Options<'_>) -> eg
 | `match_badge_palette` | 某个变体和色阶对应的颜色。 |
 | `render` | 绘制一个 badge。 |
 
-``render`` 的参数：
+`render` 的参数：
 
 | 参数 | 类型 | 说明 |
 | --- | --- | --- |
