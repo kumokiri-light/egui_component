@@ -11,15 +11,14 @@
         <choice value="completed">Completed {{ done }}</choice>
     </segmented_control>
     <text size="sm" color="$theme.colors.fg.subtle">filter = {{ filter }}</text>
-    <!-- A frame draws a track around the group. -->
-    <frame fill="$theme.colors.bg.subtle" stroke.width="1.0" stroke.color="$theme.colors.gray.l2"
-           corner_radius="8" inner_margin="3">
-        <segmented_control e-model="filter" :disabled="!enabled">
-            <choice value="all">All</choice>
-            <choice value="active">Active</choice>
-            <choice value="completed">Completed</choice>
-        </segmented_control>
-    </frame>
+    <!-- :icon shows an icon before the text. A choice with an icon and no text shows
+         the icon alone and is named by aria_label. The kinds mix in one group. -->
+    <segmented_control e-model="filter" color="$theme.colors.green" animation="bouncy"
+                       :disabled="!enabled">
+        <choice value="all" :icon="list_checks">All</choice>
+        <choice value="active" :icon="circle" aria_label="Active" />
+        <choice value="completed" :icon="circle_check" aria_label="Completed" />
+    </segmented_control>
 </layout>
 ```
 
@@ -31,13 +30,19 @@
 
 `e-for` で繰り返し、`e-if` で条件付きにし、`<template>` でまとめることができます。`model` がどの `value` とも一致しない場合は何も選択されません。グループ全体が 1 つの Tab 停止位置で、矢印キーで選択を移動します。
 
-`disabled` と `:disabled` で無効にできます。グループの周りに溝を描くには `frame` で囲みます。
+`disabled` と `:disabled` で無効にできます。
+
+選択肢にはアイコンを付けられます。`:icon` は `.bind` で登録したアイコン（`icon::lucide::HOUSE` など）か、2 つから選ぶ `cond ? a : b` を受け取り、テキストの前に表示します。アイコンがあってテキストのない選択肢はアイコンだけの正方形になり、スクリーンリーダーが読む `aria_label` が必要です。あるパスでアイコンが `none` のときは、そのラベルをテキストとして表示します。
+
+アイコンのみ、アイコンとテキスト、テキストのみの選択肢は 1 つのグループに混在できます。テキストのある選択肢はテキストが名前になるので `aria_label` は受け付けず、`select` の選択肢はアイコンを受け付けません。
+
+`color` はインジケーターの色スケール（`$theme.colors.red` など、既定は primary）です。`animation` はインジケーターが新しい選択肢へ動く方法で、`smooth`、`snappy`（既定）、`bouncy`、またはすぐに移動する `none` です。どちらもコロンを付けて式を書けます。選択肢は溝の上に並び、溝は下の `track_*` フィールドで設定します。
 
 ## スタイルフィールド
 
-コンポーネントの Rust `Style` の各フィールドは、フィールドのパスを名前とする属性になり、`size`、`variant`、`color` が作るプリセットの上に適用されます。
+コンポーネントの Rust `Style` の各フィールドは、フィールドのパスを名前とする属性になり、`color` が作るプリセットの上に適用されます。
 
-`Stroke` は `.width` と `.color`、`corner_radius` と余白は全体または一部（`.nw` や `.left` など）で書き、一部の指定が全体より優先されます。色は `$theme` の色、長さは `f32`、角丸は `u8`、余白は `i8` です。どのフィールドもコロンを付けて式を書けます。
+`Stroke` は `.width` と `.color`、`corner_radius` と余白は全体または一部（`.nw` や `.left` など）で書き、一部の指定が全体より優先されます。色は `$theme` の色、長さは `f32`、角丸は `u8`、余白は `i8`、フォントの太さは `<text>` と同じく `medium` や `bold` などの名前です。どのフィールドもコロンを付けて式を書けます。
 
 `focus_ring` はテーマに任せます。このタグが受け付けるもの:
 
@@ -46,6 +51,7 @@ selected.padding_x
 selected.height
 selected.corner_radius (.nw, .ne, .sw, .se)
 selected.text_size
+selected.font_weight
 selected.icon_size
 selected.gap
 selected.content_align
@@ -59,6 +65,7 @@ unselected.padding_x
 unselected.height
 unselected.corner_radius (.nw, .ne, .sw, .se)
 unselected.text_size
+unselected.font_weight
 unselected.icon_size
 unselected.gap
 unselected.content_align

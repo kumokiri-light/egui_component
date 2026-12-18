@@ -38,4 +38,31 @@ pub fn colors(ui: &mut egui::Ui, theme: &Theme) {
 }
 ```
 
+## 图标
+
+`Choice::new(value, label).icon(icon)` 在文字前显示图标，`Choice::icon_only(value, icon, label)` 只显示图标，是一个正方形，读屏器按 `label` 朗读。两种都可以和纯文字选项放在同一组里，普通的 `(value, label)` 元组照样能用。
+
+```rust
+pub fn icons(ui: &mut egui::Ui, theme: &Theme) {
+    // An icon before the text, or an icon alone that screen readers name by its label.
+    with_state(ui, 0, |ui, page: &mut i32| {
+        let choices = [
+            Choice::new(0, "Home").icon(lucide::HOUSE),
+            Choice::new(1, "Profile").icon(lucide::USER),
+            Choice::new(2, "Settings").icon(lucide::SETTINGS),
+        ];
+        segmented_control::render(ui, page, &choices, segmented_control::Style::new(theme), Default::default());
+    });
+    // The kinds mix in one group.
+    with_state(ui, 0, |ui, view: &mut i32| {
+        let choices = [
+            Choice::icon_only(0, lucide::LAYOUT_GRID, "Grid"),
+            Choice::icon_only(1, lucide::LIST, "List"),
+            Choice::new(2, "Timeline"),
+        ];
+        segmented_control::render(ui, view, &choices, segmented_control::Style::new(theme), Default::default());
+    });
+}
+```
+
 > 示例里的 `with_state` 是 gallery 的辅助函数，用来在帧之间保存一个值，实际应用里这个值放在你自己的状态里。

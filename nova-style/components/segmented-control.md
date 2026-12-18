@@ -38,4 +38,31 @@ pub fn colors(ui: &mut egui::Ui, theme: &Theme) {
 }
 ```
 
+## Icons
+
+`Choice::new(value, label).icon(icon)` shows an icon before the text, and `Choice::icon_only(value, icon, label)` shows the icon alone, as a square, which screen readers name by `label`. Both kinds mix with text choices in one group, and plain `(value, label)` pairs still work.
+
+```rust
+pub fn icons(ui: &mut egui::Ui, theme: &Theme) {
+    // An icon before the text, or an icon alone that screen readers name by its label.
+    with_state(ui, 0, |ui, page: &mut i32| {
+        let choices = [
+            Choice::new(0, "Home").icon(lucide::HOUSE),
+            Choice::new(1, "Profile").icon(lucide::USER),
+            Choice::new(2, "Settings").icon(lucide::SETTINGS),
+        ];
+        segmented_control::render(ui, page, &choices, segmented_control::Style::new(theme), Default::default());
+    });
+    // The kinds mix in one group.
+    with_state(ui, 0, |ui, view: &mut i32| {
+        let choices = [
+            Choice::icon_only(0, lucide::LAYOUT_GRID, "Grid"),
+            Choice::icon_only(1, lucide::LIST, "List"),
+            Choice::new(2, "Timeline"),
+        ];
+        segmented_control::render(ui, view, &choices, segmented_control::Style::new(theme), Default::default());
+    });
+}
+```
+
 > `with_state` in these examples is the gallery's helper: it keeps a value between frames, as your app would keep it in its own state.

@@ -38,4 +38,31 @@ pub fn colors(ui: &mut egui::Ui, theme: &Theme) {
 }
 ```
 
+## アイコン
+
+`Choice::new(value, label).icon(icon)` はテキストの前にアイコンを表示し、`Choice::icon_only(value, icon, label)` はアイコンだけの正方形を表示して、スクリーンリーダーは `label` で読み上げます。どちらもテキストの選択肢と 1 つのグループに混在でき、`(value, label)` の組もそのまま使えます。
+
+```rust
+pub fn icons(ui: &mut egui::Ui, theme: &Theme) {
+    // An icon before the text, or an icon alone that screen readers name by its label.
+    with_state(ui, 0, |ui, page: &mut i32| {
+        let choices = [
+            Choice::new(0, "Home").icon(lucide::HOUSE),
+            Choice::new(1, "Profile").icon(lucide::USER),
+            Choice::new(2, "Settings").icon(lucide::SETTINGS),
+        ];
+        segmented_control::render(ui, page, &choices, segmented_control::Style::new(theme), Default::default());
+    });
+    // The kinds mix in one group.
+    with_state(ui, 0, |ui, view: &mut i32| {
+        let choices = [
+            Choice::icon_only(0, lucide::LAYOUT_GRID, "Grid"),
+            Choice::icon_only(1, lucide::LIST, "List"),
+            Choice::new(2, "Timeline"),
+        ];
+        segmented_control::render(ui, view, &choices, segmented_control::Style::new(theme), Default::default());
+    });
+}
+```
+
 > 例の `with_state` はギャラリーの補助関数で、フレーム間で値を保持します。実際のアプリでは、その値を自分の状態に持ちます。
