@@ -1,0 +1,105 @@
+# Text
+
+支持主题颜色、字重、下划线与删除线、可点击文字和字体管理的排版。
+
+```rust
+pub fn preview(ui: &mut egui::Ui) {
+    ui.set_width(360.0);
+    let theme = egui_component::theme::current(ui);
+    let heading = TextStyle::from_theme(ui, TextVariant::Heading);
+    ui.add(Text::new("The quick brown fox").style(heading));
+    ui.add(Text::new("Jumps over the lazy dog. Text wraps to the width it is given."));
+    let muted = TextStyle {
+        size: theme.text_size.sm,
+        color: theme.colors.gray.l6,
+        ..TextStyle::from_theme(ui, TextVariant::Body)
+    };
+    ui.add(Text::new("Last updated two days ago").style(muted));
+}
+```
+
+## 字号
+
+字号来自主题，从 `xs` 到 `xl`。
+
+```rust
+pub fn sizes(ui: &mut egui::Ui) {
+    let sizes = egui_component::theme::current(ui).text_size;
+    for (size, font_weight) in [
+        (sizes.xl, FontWeight::Bold),
+        (sizes.lg, FontWeight::Medium),
+        (sizes.md, FontWeight::Regular),
+        (sizes.sm, FontWeight::Regular),
+        (sizes.xs, FontWeight::Regular),
+    ] {
+        let style = TextStyle {
+            size,
+            font_weight,
+            ..TextStyle::from_theme(ui, TextVariant::Body)
+        };
+        ui.add(Text::new(format!("{size}pt text")).style(style));
+    }
+}
+```
+
+## API
+
+### `Text`
+
+```rust
+impl Text {
+    pub fn new(text: impl Into<String>) -> Self
+    pub fn style(mut self, style: TextStyle) -> Self
+    pub fn selectable(mut self, selectable: bool) -> Self
+    pub fn sense(mut self, sense: Sense) -> Self
+}
+```
+
+| 方法 | 说明 |
+| --- | --- |
+| `new` | 要显示的文字。 |
+| `style` | 外观。`from_theme` 给出主题的外观；传入前可以改任意字段。 |
+| `selectable` | 能否选中复制；默认可以。 |
+| `sense` | 响应哪些输入；可点击时能获得焦点。 |
+
+最小示例：
+
+```rust
+pub fn text(ui: &mut Ui) {
+    ui.add(Text::new("Hello"));
+}
+```
+
+## 样式
+
+样式是普通数据。`from_theme` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题构建它；所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`，再传给 `.style()`。
+
+### `TextStyle`
+
+```rust
+impl TextStyle {
+    pub fn from_theme(ui: &Ui, variant: TextVariant) -> Self
+}
+```
+
+| 方法 | 说明 |
+| --- | --- |
+| `from_theme` | 前景色的正文或标题文字。 |
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| `color` | `Color32` | 文字颜色。 |
+| `size` | `f32` | 文字大小。 |
+| `font_family` | `String` | 用 `FontManager` 注册的字体族。 |
+| `font_weight` | `FontWeight` | 文字字重。 |
+| `underline` | `Stroke` | 文字下划线。 |
+| `strikethrough` | `Stroke` | 文字删除线。 |
+| `truncate` | `bool` | 保持一行，以省略号结尾。 |
+
+## 无障碍
+
+- **读屏器读作：** 文字，照原样读出。
+- **键盘：** 不获得焦点。
+- **名称来源：** 它自己的文字。
+
+

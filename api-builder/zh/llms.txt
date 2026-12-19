@@ -1,0 +1,98 @@
+# egui_component
+
+> 为 egui 打造的现代 UI 组件。下面每一页都是纯 Markdown：库的使用指南，每个组件的用途、样式写法和每个示例的 Rust 代码，以及用模板描述界面的标记语言 ECML。
+
+## 文档
+
+- [简介](/egui_component/api-builder/zh/docs/introduction.md): 为 egui 打造的现代 UI 组件，自带主题和完整的样式系统，可以和你现有的控件放在一起用。
+- [安装](/egui_component/api-builder/zh/docs/installation.md): 把 egui_component 加到 Rust 项目里，选择需要的可选 feature，并打开图片加载器。
+- [快速开始](/egui_component/api-builder/zh/docs/quick-start.md): 一步步做出第一个带主题和几个组件的 eframe 窗口。
+- [AI Ready](/egui_component/api-builder/zh/docs/ai-ready.md): 每一页都有对应的 Markdown 原文，llms.txt 列出全部页面，方便 AI 助手和编程智能体读取。
+- [主题](/egui_component/api-builder/zh/docs/theming.md): 主题保存每个组件都会读取的颜色、圆角、字号和控件尺寸，分亮色和暗色两种模式。
+- [组件样式](/egui_component/api-builder/zh/docs/styling.md): 从主题生成组件的样式，再改其中任何字段，从高度到配色。
+- [颜色模式](/egui_component/api-builder/zh/docs/color-mode.md): 用 egui 自己的颜色模式在亮色和暗色主题之间切换，跟随系统设置，并让 egui 的面板使用主题的背景色。
+- [字体](/egui_component/api-builder/zh/docs/fonts.md): 使用 egui 默认字体，或加载自己的字体：支持全部字重、其他文字的回退字体，以及运行时下载的字体。
+- [图标](/egui_component/api-builder/zh/docs/icons.md): 组件使用的内置图标、通过 feature 提供的全套 Lucide 图标，以及你自己的 SVG。
+- [Markdown](/egui_component/api-builder/zh/docs/markdown.md): 按主题绘制 Markdown 文档，并像 MDX 一样用自己的组件绘制指定的元素。
+- [ECML](/egui_component/api-builder/zh/docs/ecml.md): 用运行时可以重新加载的模板描述界面，状态留在 Rust 里。
+- [路由](/egui_component/api-builder/zh/docs/routing.md): 带真实 URL、历史记录、路径参数和查询参数的类型化页面，原生和 Web 都能用。
+
+## 组件
+
+- [Accordion](/egui_component/api-builder/zh/components/accordion.md): 使用可独立展开的折叠区域展示补充内容。
+- [Avatar](/egui_component/api-builder/zh/components/avatar.md): 紧凑的视觉标识，适用于个人、团队和账户。
+- [Badge](/egui_component/api-builder/zh/components/badge.md): 小巧的圆角标签，用来显示状态、数量或版本。三种变体、一种尺寸，支持图标、加载转圈和主题色。
+- [Button](/egui_component/api-builder/zh/components/button.md): 触发一个操作。四种变体、四种尺寸，支持禁用和加载状态，图标可以放在文字任意一侧。
+- [Calendar](/egui_component/api-builder/zh/components/calendar.md): 选择日期或包含起止日期的区间。
+- [Card](/egui_component/api-builder/zh/components/card.md): 将相关内容和控件组合在柔和的容器中。
+- [Checkbox](/egui_component/api-builder/zh/components/checkbox.md): 选择一个或多个选项，支持部分选中的半选状态。
+- [Code](/egui_component/api-builder/zh/components/code.md): 可读、可选择的代码，支持按语言进行语法高亮。
+- [Color Picker](/egui_component/api-builder/zh/components/color-picker.md): 通过色板和 HEX / RGB(A) 输入编辑颜色。
+- [Date Picker](/egui_component/api-builder/zh/components/date-picker.md): 通过弹出日历选择日期或区间。
+- [Dialog](/egui_component/api-builder/zh/components/dialog.md): 为需要关注的决定提供专注空间。
+- [Divider](/egui_component/api-builder/zh/components/divider.md): 在内容之间建立结构与留白。
+- [Drawer](/egui_component/api-builder/zh/components/drawer.md): 带动画的侧边面板，正文可滚动，操作区固定在底部。
+- [Field](/egui_component/api-builder/zh/components/field.md): 统一排列标签、控件和校验信息。
+- [Icon Button](/egui_component/api-builder/zh/components/icon-button.md): 紧凑的图标操作，支持自定义交互状态。
+- [Icon Menu Button](/egui_component/api-builder/zh/components/icon-menu-button.md): 紧凑的图标触发器，用于上下文菜单。
+- [Icon](/egui_component/api-builder/zh/components/icon.md): 小巧而富有表现力的符号，让界面更清晰。
+- [Link](/egui_component/api-builder/zh/components/link.md): 打开 URL 的文字或按钮，读屏器读作链接。
+- [Menu Button](/egui_component/api-builder/zh/components/menu-button.md): 将相关操作整合到上下文菜单中。
+- [Navigation](/egui_component/api-builder/zh/components/navigation.md): 适用于侧边栏和目录的导航项，支持键盘操作。
+- [Progress](/egui_component/api-builder/zh/components/progress.md): 显示确定进度或未知总量的任务进度。
+- [Scroll Area](/egui_component/api-builder/zh/components/scroll-area.md): 为溢出内容提供精心设计的滚动视口。
+- [Segmented Control](/egui_component/api-builder/zh/components/segmented-control.md): 从紧凑的选项组中选择一项。
+- [Select](/egui_component/api-builder/zh/components/select.md): 让用户从紧凑的选项集中进行选择。
+- [Separator](/egui_component/api-builder/zh/components/separator.md): 随周围布局延伸的柔和视觉边界。
+- [Slider](/egui_component/api-builder/zh/components/slider.md): 通过指针或键盘调整范围内的数值。
+- [Switch](/egui_component/api-builder/zh/components/switch.md): 直接控制开启或关闭的设置。
+- [Text Edit](/egui_component/api-builder/zh/components/text-edit.md): 灵活的文本输入样式，支持密码输入。
+- [Text](/egui_component/api-builder/zh/components/text.md): 支持主题颜色、字重、下划线与删除线、可点击文字和字体管理的排版。
+- [Toast](/egui_component/api-builder/zh/components/toast.md): 及时而轻量的反馈，不打断工作流。
+- [Tooltip](/egui_component/api-builder/zh/components/tooltip.md): 在需要时显示有帮助的上下文。
+- [Virtual List](/egui_component/api-builder/zh/components/virtual-list.md): 只绘制视口附近的行，适合成千上万行的列表。
+- [Window](/egui_component/api-builder/zh/components/window.md): 可拖动的浮动面板，带标题栏和关闭按钮。
+
+## ECML
+
+- [介绍](/egui_component/api-builder/zh/ecml/introduction.md): ECML 是什么、为什么要有它、它怎样设计，以及它要走向哪里。
+- [快速开始](/egui_component/api-builder/zh/ecml/quick-start.md): 在 eframe 应用里用上 ECML：一个模板、它读取的状态，以及一次绘制调用。
+- [语法规则](/egui_component/api-builder/zh/ecml/syntax.md): 每个模板都遵守的规则：一个根元素、值加引号、标签闭合。
+- [绑定状态与处理事件](/egui_component/api-builder/zh/ecml/bindings.md): Rust 注册值、model 和 handler；模板只能访问已注册的内容。
+- [用 e-for 渲染列表](/egui_component/api-builder/zh/ecml/loops.md): 按 Rust 注册的列表逐行重复一个元素。
+- [嵌套列表](/egui_component/api-builder/zh/ecml/nested-loops.md): 每一行也可以注册自己的列表，实现列表套列表。
+- [条件渲染](/egui_component/api-builder/zh/ecml/conditionals.md): 按条件显示一个元素，或在几个元素中选一个。
+- [动态样式](/egui_component/api-builder/zh/ecml/dynamic-styling.md): 属性可以写常量，也可以加冒号写成绘制时求值的表达式。
+- [可选值](/egui_component/api-builder/zh/ecml/optional-values.md): 返回 None 的绑定会让可选属性保持未设置。
+- [组件](/egui_component/api-builder/zh/ecml/components.md): 把模板拆成多个文件：定义 props，在使用的地方导入。
+- [Rust 控件](/egui_component/api-builder/zh/ecml/rust-widgets.md): 把任意 egui 代码注册成标签，可以有自己的 props 和 slot。
+- [模板来源与热更新](/egui_component/api-builder/zh/ecml/hot-reload.md): 模板文本从哪里来，以及修改如何到达正在运行的应用。
+- [身份与错误诊断](/egui_component/api-builder/zh/ecml/diagnostics.md): 错误会指出文件、行和列，屏幕上保留上一个有效的界面。
+- [avatar](/egui_component/api-builder/zh/ecml/avatar.md): 圆形里的图片、首字母或图标。
+- [badge](/egui_component/api-builder/zh/ecml/badge.md): 表示状态或数量的小标签。支持变体、颜色、图标和加载状态。
+- [button](/egui_component/api-builder/zh/ecml/button.md): 触发一个操作。尺寸、变体、颜色、图标和加载状态。
+- [card](/egui_component/api-builder/zh/ecml/card.md): 把相关内容放在一起的面板。
+- [checkbox](/egui_component/api-builder/zh/ecml/checkbox.md): 开关一个选项，可以带标签。
+- [dialog](/egui_component/api-builder/zh/ecml/dialog.md): 盖在页面上的模态窗口，由 bool model 控制打开。
+- [drawer](/egui_component/api-builder/zh/ecml/drawer.md): 从窗口边缘滑出的面板。
+- [field](/egui_component/api-builder/zh/ecml/field.md): 标签、控件以及帮助或错误文字。
+- [form](/egui_component/api-builder/zh/ecml/form.md): 一起校验、全部有效后才能提交的一组字段。
+- [frame](/egui_component/api-builder/zh/ecml/frame.md): egui 的 Frame：给子元素加边距、填充、描边和圆角。
+- [icon](/egui_component/api-builder/zh/ecml/icon.md): 一个 Lucide 图标或任意图片，尺寸和颜色来自主题。
+- [icon_button](/egui_component/api-builder/zh/ecml/icon-button.md): 只有图标的方形按钮，带给读屏器的名称。
+- [layout](/egui_component/api-builder/zh/ecml/layout.md): egui 的 Layout：子元素的方向、对齐、换行和间距。
+- [link](/egui_component/api-builder/zh/ecml/link.md): 打开网址或执行 handler 的文字。
+- [navigation](/egui_component/api-builder/zh/ecml/navigation.md): 侧边栏和目录里的链接，标出当前所在的一项。
+- [progress](/egui_component/api-builder/zh/ecml/progress.md): 显示任务完成了多少的进度条。
+- [scroll_area](/egui_component/api-builder/zh/ecml/scroll-area.md): 子元素超出可用空间时滚动显示。
+- [segmented_control](/egui_component/api-builder/zh/ecml/segmented-control.md): 在并排的几个选项中选一个。
+- [select](/egui_component/api-builder/zh/ecml/select.md): 从控件下方展开的列表中选一个选项。
+- [separator](/egui_component/api-builder/zh/ecml/separator.md): 分隔内容的细线。
+- [slider](/egui_component/api-builder/zh/ecml/slider.md): 拖动来在一个范围内选择数值。
+- [slot](/egui_component/api-builder/zh/ecml/slot.md): 组件放置传入内容的位置。
+- [switch](/egui_component/api-builder/zh/ecml/switch.md): 立即开启或关闭一个设置。
+- [template](/egui_component/api-builder/zh/ecml/template.md): 把元素分组，自身不绘制任何东西。
+- [text](/egui_component/api-builder/zh/ecml/text.md): 带尺寸、字重、颜色和插值的文字。
+- [text_edit](/egui_component/api-builder/zh/ecml/text-edit.md): 绑定到 String model 的单行或多行输入框。
+- [tooltip](/egui_component/api-builder/zh/ecml/tooltip.md): 包裹的元素被悬停或获得键盘焦点时显示的一小段文字。
+- [virtual_list](/egui_component/api-builder/zh/ecml/virtual-list.md): 只绘制可见的行，适合成千上万行的列表。

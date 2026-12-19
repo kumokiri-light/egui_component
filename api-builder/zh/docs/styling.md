@@ -1,0 +1,93 @@
+# 组件样式
+
+从主题生成组件的样式，再改其中任何字段，从高度到配色。
+
+## 来自主题
+
+每个组件都有一个样式结构体，比如 `ButtonStyle`，用 `from_theme` 从主题生成。不设置样式时组件用默认的外观，比如按钮是实色、中号。`from_theme` 接收决定外观的参数，比如变体、尺寸和可选的色阶，并从 `ui` 读取主题和颜色模式：
+
+```rust
+use egui_component::components::button::{Button, ButtonStyle};
+use egui_component::theme::{ButtonSize, ButtonVariant};
+
+let ghost = ButtonStyle::from_theme(ui, ButtonVariant::Ghost, None, ButtonSize::Sm);
+ui.add(Button::new("Cancel").style(ghost));
+```
+
+```rust
+pub fn sizes(ui: &mut egui::Ui) {
+    // One row as tall as the tallest item, so each is centered in it.
+    let row = egui::Layout::left_to_right(egui::Align::Center);
+    ui.allocate_ui_with_layout(egui::vec2(ui.available_width(), 36.0), row, |ui| {
+        for (text, size) in [
+            ("Extra small", ButtonSize::Xs),
+            ("Small", ButtonSize::Sm),
+            ("Medium", ButtonSize::Md),
+            ("Large", ButtonSize::Lg),
+        ] {
+            let style = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, size);
+            ui.add(Button::new(text).style(style));
+        }
+    });
+}
+```
+
+## 只改一个字段
+
+样式是带公开字段的普通数据。从最接近的样式开始，再改不同的字段：
+
+```rust
+pub fn custom(ui: &mut egui::Ui) {
+    ui.horizontal(|ui| {
+        // A style from the theme, then the fields this button changes.
+        let mut pill = ButtonStyle::from_theme(ui, ButtonVariant::Solid, None, ButtonSize::Md);
+        pill.metrics.corner_radius = egui::CornerRadius::same(255);
+        pill.metrics.padding_x = 20.0;
+        ui.add(Button::new("Rounded").style(pill));
+        // The same variant in another of the theme's color scales.
+        let colors = egui_component::theme::current(ui).colors;
+        let danger =
+            ButtonStyle::from_theme(ui, ButtonVariant::Surface, Some(colors.red), ButtonSize::Md);
+        ui.add(Button::new("Delete").style(danger));
+        // A palette from a scale, set on any style.
+        let done = ButtonStyle {
+            palette: colors.green.to_button_palette(ButtonVariant::Outline),
+            ..ButtonStyle::from_theme(ui, ButtonVariant::Ghost, None, ButtonSize::Md)
+        };
+        ui.add(Button::new("Done").style(done));
+    });
+}
+```
+
+按钮的颜色在 `palette` 里，尺寸在 `metrics` 里，所以也可以整个替换其中一个：
+
+```rust
+let mut style = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, ButtonSize::Md);
+style.metrics.height = 40.0;
+style.font_weight = FontWeight::SemiBold;
+```
+
+## 做成自己的样式
+
+如果一种样式在很多地方用到，就在应用里给它起个名字。它就是一个普通函数：
+
+```rust
+fn toolbar_button(ui: &egui::Ui) -> ButtonStyle {
+    ButtonStyle {
+        font_weight: FontWeight::Regular,
+        ..ButtonStyle::from_theme(ui, ButtonVariant::Ghost, None, ButtonSize::Sm)
+    }
+}
+```
+
+## 样式和行为
+
+样式只管外观。组件做什么在 builder 上设置：文字和图标、是否加载中、读屏软件读出的名字。禁用的组件用 egui 的 `ui.add_enabled` 添加，所以同一个样式适用于所有状态：
+
+```rust
+ui.add_enabled(false, Button::new("Save").style(style));
+ui.add(Button::new("Saving").style(style).loading(true));
+```
+
+> [!TIP]
+> 想改所有组件的外观，就改[主题](theming.md)。样式是给某一个组件，或应用里某一类组件用的。

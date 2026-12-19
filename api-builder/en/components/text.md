@@ -1,0 +1,105 @@
+# Text
+
+Typography with theme-aware colors, weights, underline and strikethrough, clickable text, and managed fonts.
+
+```rust
+pub fn preview(ui: &mut egui::Ui) {
+    ui.set_width(360.0);
+    let theme = egui_component::theme::current(ui);
+    let heading = TextStyle::from_theme(ui, TextVariant::Heading);
+    ui.add(Text::new("The quick brown fox").style(heading));
+    ui.add(Text::new("Jumps over the lazy dog. Text wraps to the width it is given."));
+    let muted = TextStyle {
+        size: theme.text_size.sm,
+        color: theme.colors.gray.l6,
+        ..TextStyle::from_theme(ui, TextVariant::Body)
+    };
+    ui.add(Text::new("Last updated two days ago").style(muted));
+}
+```
+
+## Sizes
+
+Sizes come from the theme, from `xs` to `xl`.
+
+```rust
+pub fn sizes(ui: &mut egui::Ui) {
+    let sizes = egui_component::theme::current(ui).text_size;
+    for (size, font_weight) in [
+        (sizes.xl, FontWeight::Bold),
+        (sizes.lg, FontWeight::Medium),
+        (sizes.md, FontWeight::Regular),
+        (sizes.sm, FontWeight::Regular),
+        (sizes.xs, FontWeight::Regular),
+    ] {
+        let style = TextStyle {
+            size,
+            font_weight,
+            ..TextStyle::from_theme(ui, TextVariant::Body)
+        };
+        ui.add(Text::new(format!("{size}pt text")).style(style));
+    }
+}
+```
+
+## API
+
+### `Text`
+
+```rust
+impl Text {
+    pub fn new(text: impl Into<String>) -> Self
+    pub fn style(mut self, style: TextStyle) -> Self
+    pub fn selectable(mut self, selectable: bool) -> Self
+    pub fn sense(mut self, sense: Sense) -> Self
+}
+```
+
+| Method | Description |
+| --- | --- |
+| `new` | Text to show. |
+| `style` | How it looks. `from_theme` gives the theme's look; change any field before passing it in. |
+| `selectable` | Can be selected and copied; on by default. |
+| `sense` | Input it reacts to; a click makes it focusable. |
+
+A minimal example:
+
+```rust
+pub fn text(ui: &mut Ui) {
+    ui.add(Text::new("Hello"));
+}
+```
+
+## Style
+
+A style is plain data. `from_theme` builds it from the theme set with `egui_component::set_theme`, light or dark as the `Ui` is; every field is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`, and pass it to `.style()`.
+
+### `TextStyle`
+
+```rust
+impl TextStyle {
+    pub fn from_theme(ui: &Ui, variant: TextVariant) -> Self
+}
+```
+
+| Method | Description |
+| --- | --- |
+| `from_theme` | Body or heading text in the foreground color. |
+
+| Field | Type | Description |
+| --- | --- | --- |
+| `color` | `Color32` | Text color. |
+| `size` | `f32` | Text size. |
+| `font_family` | `String` | Font family registered with `FontManager`. |
+| `font_weight` | `FontWeight` | Weight of the text. |
+| `underline` | `Stroke` | Line under the text. |
+| `strikethrough` | `Stroke` | Line through the text. |
+| `truncate` | `bool` | Keeps it on one line and ends it with an ellipsis. |
+
+## Accessibility
+
+- **Read as:** Text, read as it is.
+- **Keyboard:** Takes no focus.
+- **Name:** Its own text.
+
+

@@ -1,0 +1,98 @@
+# egui_component
+
+> egui のためのモダンな UI コンポーネント。各ページはプレーンな Markdown で、ライブラリのガイド、各コンポーネントの用途、スタイルの指定方法、すべての例の Rust コード、そしてテンプレートで UI を記述するマークアップ ECML を載せています。
+
+## ドキュメント
+
+- [はじめに](/egui_component/api-builder/ja/docs/introduction.md): egui のためのモダンな UI コンポーネント。テーマと柔軟なスタイルシステムを備え、既存のウィジェットと並べて使えます。
+- [インストール](/egui_component/api-builder/ja/docs/installation.md): egui_component を Rust プロジェクトに追加し、必要なオプション feature を選び、画像ローダーを有効にします。
+- [クイックスタート](/egui_component/api-builder/ja/docs/quick-start.md): テーマといくつかのコンポーネントを使った最初の eframe ウィンドウを、順を追って作ります。
+- [AI Ready](/egui_component/api-builder/ja/docs/ai-ready.md): すべてのページに Markdown の原文があり、llms.txt がその一覧です。AI アシスタントやコーディングエージェントがそのまま読めます。
+- [テーマ](/egui_component/api-builder/ja/docs/theming.md): テーマには、すべてのコンポーネントが読む色、角丸、文字サイズ、コントロールのサイズが、ライトとダークの両方で入っています。
+- [コンポーネントのスタイル](/egui_component/api-builder/ja/docs/styling.md): コンポーネントのスタイルをテーマから作り、高さから配色まで、どのフィールドも変えられます。
+- [カラーモード](/egui_component/api-builder/ja/docs/color-mode.md): egui 自身のカラーモードでライトとダークのテーマを切り替え、システムの設定に合わせ、egui のパネルにテーマの背景色を使います。
+- [フォント](/egui_component/api-builder/ja/docs/fonts.md): egui の既定フォントを使うか、自分のフォントを読み込みます。すべての太さ、ほかの文字のフォールバック、実行時に取得するフォントに対応します。
+- [アイコン](/egui_component/api-builder/ja/docs/icons.md): コンポーネントが使う組み込みアイコン、feature で使える Lucide アイコン全セット、そして自分の SVG。
+- [Markdown](/egui_component/api-builder/ja/docs/markdown.md): Markdown 文書をテーマに沿って描画し、MDX のように指定した要素を自分のコンポーネントで描きます。
+- [ECML](/egui_component/api-builder/ja/docs/ecml.md): 実行中に再読み込みできるテンプレートで UI を記述し、状態は Rust に置きます。
+- [ルーティング](/egui_component/api-builder/ja/docs/routing.md): 実際の URL、履歴、パスパラメーター、クエリパラメーターを持つ型付きのページ。ネイティブと Web の両方で使えます。
+
+## コンポーネント
+
+- [Accordion](/egui_component/api-builder/ja/components/accordion.md): 独立して開閉できるセクションで補足コンテンツを表示します。
+- [Avatar](/egui_component/api-builder/ja/components/avatar.md): 人、チーム、アカウントを表すコンパクトなビジュアル。
+- [Badge](/egui_component/api-builder/ja/components/badge.md): 状態や件数、バージョンを示す小さな角丸ラベル。3 つのバリアントと 1 つのサイズで、アイコン、読み込みスピナー、テーマカラーに対応します。
+- [Button](/egui_component/api-builder/ja/components/button.md): 操作を実行するボタン。4 つのバリアントと 4 つのサイズがあり、無効状態と読み込み中の状態、左右どちらかのアイコンに対応します。
+- [Calendar](/egui_component/api-builder/ja/components/calendar.md): 日付または開始日・終了日を含む期間を選択します。
+- [Card](/egui_component/api-builder/ja/components/card.md): 関連するコンテンツと操作をまとめる落ち着いたサーフェス。
+- [Checkbox](/egui_component/api-builder/ja/components/checkbox.md): 1 つ以上の選択肢を選び、部分選択には中間状態を表示します。
+- [Code](/egui_component/api-builder/ja/components/code.md): 言語に応じた構文ハイライトで、読みやすく選択可能なコード。
+- [Color Picker](/egui_component/api-builder/ja/components/color-picker.md): カラーパネルと HEX / RGB(A) 入力で色を編集します。
+- [Date Picker](/egui_component/api-builder/ja/components/date-picker.md): ポップアップカレンダーで日付や期間を選択します。
+- [Dialog](/egui_component/api-builder/ja/components/dialog.md): 注意を向けたい判断のための集中できるスペース。
+- [Divider](/egui_component/api-builder/ja/components/divider.md): コンテンツの間に構造と余白を作ります。
+- [Drawer](/egui_component/api-builder/ja/components/drawer.md): 本文のスクロールと固定アクションに対応したアニメーション付きサイドパネル。
+- [Field](/egui_component/api-builder/ja/components/field.md): ラベル、操作、検証を一貫したレイアウトに。
+- [Icon Button](/egui_component/api-builder/ja/components/icon-button.md): 操作状態を調整できるコンパクトなアイコンアクション。
+- [Icon Menu Button](/egui_component/api-builder/ja/components/icon-menu-button.md): コンテキストメニューを開くコンパクトなアイコン。
+- [Icon](/egui_component/api-builder/ja/components/icon.md): 小さく表情豊かな記号で、画面をわかりやすく。
+- [Link](/egui_component/api-builder/ja/components/link.md): URL を開くテキストまたはボタン。スクリーンリーダーにはリンクとして読まれます。
+- [Menu Button](/egui_component/api-builder/ja/components/menu-button.md): 関連する操作をコンテキストメニューにまとめます。
+- [Navigation](/egui_component/api-builder/ja/components/navigation.md): サイドバーや目次に適した、キーボード対応のナビゲーション。
+- [Progress](/egui_component/api-builder/ja/components/progress.md): 確定または不確定のタスク進捗を表示します。
+- [Scroll Area](/egui_component/api-builder/ja/components/scroll-area.md): あふれるコンテンツに専用のスクロール領域を。
+- [Segmented Control](/egui_component/api-builder/ja/components/segmented-control.md): コンパクトなグループから一つの項目を選択します。
+- [Select](/egui_component/api-builder/ja/components/select.md): コンパクトな選択肢から項目を選べます。
+- [Separator](/egui_component/api-builder/ja/components/separator.md): 周囲のレイアウトに馴染む控えめな境界線。
+- [Slider](/egui_component/api-builder/ja/components/slider.md): ポインターやキーボードで範囲内の値を調整します。
+- [Switch](/egui_component/api-builder/ja/components/switch.md): オン・オフを直接切り替える設定用の操作。
+- [Text Edit](/egui_component/api-builder/ja/components/text-edit.md): 柔軟なスタイルとパスワード入力に対応したテキスト入力。
+- [Text](/egui_component/api-builder/ja/components/text.md): テーマ色、ウェイト、下線と取り消し線、クリックできるテキスト、フォント管理に対応した文字表示。
+- [Toast](/egui_component/api-builder/ja/components/toast.md): 作業を中断せずに伝える、軽く素早いフィードバック。
+- [Tooltip](/egui_component/api-builder/ja/components/tooltip.md): 必要なときに表示する便利なヒント。
+- [Virtual List](/egui_component/api-builder/ja/components/virtual-list.md): 表示範囲付近の行だけを描画し、数千行のリストにも対応。
+- [Window](/egui_component/api-builder/ja/components/window.md): ヘッダーと閉じるボタンを備えた、移動できるフローティングパネル。
+
+## ECML
+
+- [はじめに](/egui_component/api-builder/ja/ecml/introduction.md): ECML とは何か、なぜあるのか、どう設計されているか、そしてどこへ向かうのか。
+- [クイックスタート](/egui_component/api-builder/ja/ecml/quick-start.md): eframe アプリで ECML を使う：テンプレート、それが読む状態、描画の呼び出し 1 つ。
+- [構文ルール](/egui_component/api-builder/ja/ecml/syntax.md): どのテンプレートも従うルール：ルートは 1 つ、値は引用符付き、タグは閉じる。
+- [状態のバインドとイベント処理](/egui_component/api-builder/ja/ecml/bindings.md): Rust が値、model、handler を登録し、テンプレートは登録されたものだけに触れます。
+- [e-for でリストを描画](/egui_component/api-builder/ja/ecml/loops.md): Rust が登録したリストの行ごとに要素を繰り返します。
+- [ネストしたリスト](/egui_component/api-builder/ja/ecml/nested-loops.md): 行が自分のリストを登録すると、リストの中にリストを作れます。
+- [条件付き描画](/egui_component/api-builder/ja/ecml/conditionals.md): 条件によって要素を表示したり、いくつかの中から 1 つを選んだりします。
+- [動的スタイル](/egui_component/api-builder/ja/ecml/dynamic-styling.md): 属性には定数か、コロンを付けて描画時に評価される式を書けます。
+- [省略可能な値](/egui_component/api-builder/ja/ecml/optional-values.md): None を返すバインディングは、省略可能な属性を未設定のままにします。
+- [コンポーネント](/egui_component/api-builder/ja/ecml/components.md): テンプレートをファイルに分割します。props を定義し、使う場所でインポートします。
+- [Rust ウィジェット](/egui_component/api-builder/ja/ecml/rust-widgets.md): 任意の egui コードを、props と slot を持つタグとして描画します。
+- [ソースとホットリロード](/egui_component/api-builder/ja/ecml/hot-reload.md): テンプレートのテキストの出どころと、編集が実行中のアプリに届く仕組み。
+- [ID とエラー診断](/egui_component/api-builder/ja/ecml/diagnostics.md): エラーはファイル、行、列を示し、画面には最後に有効だったツリーが残ります。
+- [avatar](/egui_component/api-builder/ja/ecml/avatar.md): 円の中の画像、イニシャル、アイコン。
+- [badge](/egui_component/api-builder/ja/ecml/badge.md): 状態や件数を示す短いラベル。バリアント、色、アイコン、読み込み中の表示。
+- [button](/egui_component/api-builder/ja/ecml/button.md): アクションを開始します。サイズ、バリアント、色、アイコン、読み込み状態。
+- [card](/egui_component/api-builder/ja/ecml/card.md): 関連する内容をまとめるサーフェス。
+- [checkbox](/egui_component/api-builder/ja/ecml/checkbox.md): 1 つのオプションをオン・オフします。ラベルも付けられます。
+- [dialog](/egui_component/api-builder/ja/ecml/dialog.md): ページの上に重なるモーダルウィンドウ。bool の model で開きます。
+- [drawer](/egui_component/api-builder/ja/ecml/drawer.md): ウィンドウの端からスライドして現れるパネル。
+- [field](/egui_component/api-builder/ja/ecml/field.md): ラベル、コントロール、ヘルプまたはエラーのテキスト。
+- [form](/egui_component/api-builder/ja/ecml/form.md): まとめて検証され、有効になってから送信されるフィールド。
+- [frame](/egui_component/api-builder/ja/ecml/frame.md): egui の Frame：子要素の周りの余白、塗り、線、角丸。
+- [icon](/egui_component/api-builder/ja/ecml/icon.md): Lucide アイコンや任意の画像。サイズと色はテーマから。
+- [icon_button](/egui_component/api-builder/ja/ecml/icon-button.md): アイコンだけの正方形のボタン。スクリーンリーダー向けの名前を持ちます。
+- [layout](/egui_component/api-builder/ja/ecml/layout.md): egui の Layout：子要素の方向、揃え、折り返し、間隔。
+- [link](/egui_component/api-builder/ja/ecml/link.md): アドレスを開くか handler を実行するテキスト。
+- [navigation](/egui_component/api-builder/ja/ecml/navigation.md): サイドバーや目次のリンク。現在の項目を示します。
+- [progress](/egui_component/api-builder/ja/ecml/progress.md): タスクの進み具合を示すバー。
+- [scroll_area](/egui_component/api-builder/ja/ecml/scroll-area.md): 子要素が収まらないときにスクロールします。
+- [segmented_control](/egui_component/api-builder/ja/ecml/segmented-control.md): 並んだいくつかの選択肢から 1 つを選びます。
+- [select](/egui_component/api-builder/ja/ecml/select.md): コントロールの下に開くリストから 1 つを選びます。
+- [separator](/egui_component/api-builder/ja/ecml/separator.md): 内容のグループを区切る細い線。
+- [slider](/egui_component/api-builder/ja/ecml/slider.md): ドラッグして範囲から数値を選びます。
+- [slot](/egui_component/api-builder/ja/ecml/slot.md): コンポーネントが受け取った内容を置く場所。
+- [switch](/egui_component/api-builder/ja/ecml/switch.md): 設定をその場でオン・オフします。
+- [template](/egui_component/api-builder/ja/ecml/template.md): 要素をまとめるだけで、それ自体は何も描画しません。
+- [text](/egui_component/api-builder/ja/ecml/text.md): サイズ、太さ、色、埋め込み値を持つテキスト。
+- [text_edit](/egui_component/api-builder/ja/ecml/text-edit.md): String の model にバインドする 1 行または複数行の入力欄。
+- [tooltip](/egui_component/api-builder/ja/ecml/tooltip.md): 包んだ要素にポインタが乗っているときやキーボードフォーカスがあるときに表示する短いテキスト。
+- [virtual_list](/egui_component/api-builder/ja/ecml/virtual-list.md): 見えている行だけを描画します。数千行のリスト向け。
