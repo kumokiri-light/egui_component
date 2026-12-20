@@ -60,8 +60,8 @@ Each field of the component's Rust style struct (such as `ButtonStyle`) is an at
 
 | Field | Type |
 | --- | --- |
-| `height` | length (`f32`) |
-| `padding_x` | length (`f32`) |
+| `min_height` | length (`f32`) |
+| `inner_margin` (`.left` `.right` `.top` `.bottom`) | margin (`i8`, -128 to 127) |
 | `corner_radius` (`.nw` `.ne` `.sw` `.se`) | radius (`u8`, 0 to 255) |
 | `selected_fill` | `$theme` color |
 | `hover_fill` | `$theme` color |

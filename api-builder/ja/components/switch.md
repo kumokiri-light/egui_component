@@ -27,7 +27,7 @@ pub fn sizes(ui: &mut egui::Ui) {
             (SwitchSize::Lg, None),
             (SwitchSize::Md, Some(green)),
         ] {
-            let style = SwitchStyle::from_theme(ui, size, color);
+            let style = SwitchStyle::builder().size(size).color(color).build(ui);
             with_state(ui, true, |ui, on: &mut bool| {
                 ui.add(Switch::new(on).style(style).aria_label("Wi-Fi"));
             });
@@ -53,7 +53,7 @@ impl<'a> Switch<'a> {
 | メソッド | 説明 |
 | --- | --- |
 | `new` | スイッチ。クリックで `bool` を反転する。 |
-| `style` | 見た目。`from_theme` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
+| `style` | 見た目。`XStyle::builder().build(ui)` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
 | `aria_label` | スクリーンリーダーが読む名前。`aria-label` と同じで、描画されない。 |
 
 最小の例：
@@ -66,19 +66,28 @@ pub fn switch(ui: &mut Ui, dark_mode: &mut bool) {
 
 ## スタイル
 
-スタイルはただのデータ。`from_theme` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて作る。フィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }` でどれでも変更し、`.style()` に渡す。
+スタイルはただのデータ。`XStyle::builder()` はバリアント、サイズ、色などスタイルを決める選択肢を受け取り、それぞれに既定値がある。`build(ui)` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせてそれらを解決する。結果のフィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::builder().build(ui) }` でどれでも変更し、`.style()` に渡す。
 
 ### `SwitchStyle`
 
 ```rust
 impl SwitchStyle {
-    pub fn from_theme(ui: &Ui, size: SwitchSize, color: Option<Color>) -> Self
+    pub fn builder() -> SwitchStyleBuilder
+}
+
+impl SwitchStyleBuilder {
+    pub fn size(mut self, size: SwitchSize) -> Self
+    pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn build(self, ui: &Ui) -> SwitchStyle
 }
 ```
 
 | メソッド | 説明 |
 | --- | --- |
-| `from_theme` | テーマのサイズ別のスイッチ。オンのときは色で塗る。既定はプライマリ色。 |
+| `builder` | テーマのサイズ別のスイッチ。オンのときは色で塗る。既定はプライマリ色。 |
+| `size` | サイズ。設定しなければ `Md`。 |
+| `color` | テーマの色スケール（`colors.red` など）。`None` で既定の色。 |
+| `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |

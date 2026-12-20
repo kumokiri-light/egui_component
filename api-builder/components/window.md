@@ -4,7 +4,7 @@ A floating panel that people can move, with a header and a close button.
 
 ```rust
 pub fn preview(ui: &mut egui::Ui) {
-    let outline = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, ButtonSize::Md);
+    let outline = ButtonStyle::builder().variant(ButtonVariant::Outline).build(ui);
     with_state(ui, false, |ui, open: &mut bool| {
         if ui.add(Button::new("Open window").style(outline)).clicked() {
             *open = true;
@@ -58,7 +58,7 @@ impl<'a> Window<'a> {
 | `new` | A window with this title, which also makes its id unless `id` is set. |
 | `id` | Its id, for windows that share a title. |
 | `open` | Shows it while the `bool` is `true`; the close button sets it to `false`. Without it there is no close button. |
-| `style` | How it looks. `from_theme` gives the theme's look; change any field before passing it in. |
+| `style` | How it looks. `XStyle::builder().build(ui)` gives the theme's look; change any field before passing it in. |
 | `default_pos` | Where it first shows. |
 | `collapsible` | Whether it can be collapsed. |
 | `width` | Fixed width; it can then only be resized up and down. |
@@ -81,19 +81,24 @@ pub fn window(ctx: &egui::Context, open: &mut bool) {
 
 ## Style
 
-A style is plain data. `from_theme` builds it from the theme set with `egui_component::set_theme`, light or dark as the `Ui` is; every field is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`, and pass it to `.style()`.
+A style is plain data. `XStyle::builder()` takes the choices a style is made from, such as a variant, a size and a color, each with a default, and `build(ui)` resolves them against the theme set with `egui_component::set_theme`, light or dark as the `Ui` is. Every field of the result is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::builder().build(ui) }`, and pass it to `.style()`.
 
 ### `WindowStyle`
 
 ```rust
 impl WindowStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> WindowStyleBuilder
+}
+
+impl WindowStyleBuilder {
+    pub fn build(self, ui: &Ui) -> WindowStyle
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | The look the theme set with `set_theme` gives, for the `Ui`'s light or dark mode. |
+| `builder` | The theme's look, with no choices to make. |
+| `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
 | --- | --- | --- |

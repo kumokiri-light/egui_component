@@ -4,13 +4,13 @@
 
 ## テーマから作る
 
-どのコンポーネントにも `ButtonStyle` のようなスタイルの構造体があり、`from_theme` でテーマから作ります。スタイルを設定しなければコンポーネントは既定の見た目になります。たとえばボタンはソリッドの中サイズです。`from_theme` はバリアント、サイズ、省略できるカラースケールなど見た目を決める引数を取り、テーマとカラーモードは `ui` から読みます：
+どのコンポーネントにも `ButtonStyle` のようなスタイルの構造体があり、その builder でテーマから作ります。スタイルを設定しなければコンポーネントは既定の見た目になります。たとえばボタンはソリッドの中サイズです。`ButtonStyle::builder()` は `.variant(..)`、`.size(..)`、`.color(..)` など見た目を決める選択肢を取り、どれにも既定値があります。`.build(ui)` がテーマとカラーモードを `ui` から読みます：
 
 ```rust
 use egui_component::components::button::{Button, ButtonStyle};
 use egui_component::theme::{ButtonSize, ButtonVariant};
 
-let ghost = ButtonStyle::from_theme(ui, ButtonVariant::Ghost, None, ButtonSize::Sm);
+let ghost = ButtonStyle::builder().variant(ButtonVariant::Ghost).size(ButtonSize::Sm).build(ui);
 ui.add(Button::new("Cancel").style(ghost));
 ```
 
@@ -25,7 +25,7 @@ pub fn sizes(ui: &mut egui::Ui) {
             ("Medium", ButtonSize::Md),
             ("Large", ButtonSize::Lg),
         ] {
-            let style = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, size);
+            let style = ButtonStyle::builder().variant(ButtonVariant::Outline).size(size).build(ui);
             ui.add(Button::new(text).style(style));
         }
     });
@@ -40,19 +40,19 @@ pub fn sizes(ui: &mut egui::Ui) {
 pub fn custom(ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
         // A style from the theme, then the fields this button changes.
-        let mut pill = ButtonStyle::from_theme(ui, ButtonVariant::Solid, None, ButtonSize::Md);
+        let mut pill = ButtonStyle::builder().build(ui);
         pill.metrics.corner_radius = egui::CornerRadius::same(255);
-        pill.metrics.padding_x = 20.0;
+        pill.metrics.inner_margin = egui::Margin::symmetric(20, 0);
         ui.add(Button::new("Rounded").style(pill));
         // The same variant in another of the theme's color scales.
         let colors = egui_component::theme::current(ui).colors;
         let danger =
-            ButtonStyle::from_theme(ui, ButtonVariant::Surface, Some(colors.red), ButtonSize::Md);
+            ButtonStyle::builder().variant(ButtonVariant::Surface).color(colors.red).build(ui);
         ui.add(Button::new("Delete").style(danger));
         // A palette from a scale, set on any style.
         let done = ButtonStyle {
             palette: colors.green.to_button_palette(ButtonVariant::Outline),
-            ..ButtonStyle::from_theme(ui, ButtonVariant::Ghost, None, ButtonSize::Md)
+            ..ButtonStyle::builder().variant(ButtonVariant::Ghost).build(ui)
         };
         ui.add(Button::new("Done").style(done));
     });
@@ -62,8 +62,8 @@ pub fn custom(ui: &mut egui::Ui) {
 ボタンの色は `palette` に、サイズは `metrics` に入っているので、どちらかを丸ごと差し替えることもできます：
 
 ```rust
-let mut style = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, ButtonSize::Md);
-style.metrics.height = 40.0;
+let mut style = ButtonStyle::builder().variant(ButtonVariant::Outline).build(ui);
+style.metrics.min_height = 40.0;
 style.font_weight = FontWeight::SemiBold;
 ```
 
@@ -75,7 +75,7 @@ style.font_weight = FontWeight::SemiBold;
 fn toolbar_button(ui: &egui::Ui) -> ButtonStyle {
     ButtonStyle {
         font_weight: FontWeight::Regular,
-        ..ButtonStyle::from_theme(ui, ButtonVariant::Ghost, None, ButtonSize::Sm)
+        ..ButtonStyle::builder().variant(ButtonVariant::Ghost).size(ButtonSize::Sm).build(ui)
     }
 }
 ```

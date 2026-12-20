@@ -10,7 +10,7 @@ pub fn preview(ui: &mut egui::Ui) {
         ui.add(Text::new("Built with"));
         ui.add(Link::new("egui", "https://github.com/emilk/egui").open(new_tab));
     });
-    let subtle = LinkStyle::from_theme(ui, LinkVariant::Subtle);
+    let subtle = LinkStyle::builder().variant(LinkVariant::Subtle).build(ui);
     let docs = Link::new("Read the docs", "https://docs.rs/egui")
         .style(subtle)
         .icon_right(lucide::ARROW_RIGHT)
@@ -28,8 +28,8 @@ pub fn buttons(ui: &mut egui::Ui) {
     // A link that looks like a button is still announced as a link.
     let new_tab = Some(Target::NewTab);
     ui.horizontal(|ui| {
-        let solid = ButtonStyle::from_theme(ui, ButtonVariant::Solid, None, ButtonSize::Md);
-        let outline = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, ButtonSize::Md);
+        let solid = ButtonStyle::builder().build(ui);
+        let outline = ButtonStyle::builder().variant(ButtonVariant::Outline).build(ui);
         let start = Link::new("Get started", "https://docs.rs/egui_component");
         ui.add(start.button(solid).open(new_tab));
         let github = Link::new("GitHub", "https://github.com/March-mitsuki/egui_component");
@@ -57,7 +57,7 @@ impl<'a> Link<'a> {
 | 方法 | 说明 |
 | --- | --- |
 | `new` | 带这段文字、指向这个 URL 的链接。 |
-| `style` | 外观。`from_theme` 给出主题的外观；传入前可以改任意字段。 |
+| `style` | 外观。`XStyle::builder().build(ui)` 给出主题的外观；传入前可以改任意字段。 |
 | `button` | 用这个样式把链接画成按钮；它仍然打开 URL，读作链接。 |
 | `icon_left` | 画成按钮的链接文字前的图标；文字链接不画。 |
 | `icon_right` | 文字后的图标，例如离开应用的链接用的箭头。 |
@@ -74,19 +74,26 @@ pub fn link(ui: &mut Ui) {
 
 ## 样式
 
-样式是普通数据。`from_theme` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题构建它；所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`，再传给 `.style()`。
+样式是普通数据。`XStyle::builder()` 接收构成样式的选项，比如变体、尺寸和颜色，每项都有默认值；`build(ui)` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题解析出样式。结果的所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::builder().build(ui) }`，再传给 `.style()`。
 
 ### `LinkStyle`
 
 ```rust
 impl LinkStyle {
-    pub fn from_theme(ui: &Ui, variant: LinkVariant) -> Self
+    pub fn builder() -> LinkStyleBuilder
+}
+
+impl LinkStyleBuilder {
+    pub fn variant(mut self, variant: LinkVariant) -> Self
+    pub fn build(self, ui: &Ui) -> LinkStyle
 }
 ```
 
 | 方法 | 说明 |
 | --- | --- |
-| `from_theme` | 主题在某个变体下的链接：文字颜色或较淡的颜色。 |
+| `builder` | 主题在某个变体下的链接：文字颜色或较淡的颜色。 |
+| `variant` | 变体。 |
+| `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
@@ -96,7 +103,7 @@ impl LinkStyle {
 | `font_family` | `String` | 用 `FontManager` 注册的字体族。 |
 | `font_weight` | `FontWeight` | 文字字重。 |
 | `underline` | `Underline` | 什么时候给文字加下划线。 |
-| `gap` | `f32` | 文字和图标之间的间距。 |
+| `icon_spacing` | `f32` | 文字和图标之间的间距。 |
 | `focus_ring` | `FocusRing` | 获得键盘焦点时绘制的焦点环。 |
 
 ## 无障碍

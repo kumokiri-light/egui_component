@@ -30,7 +30,7 @@ impl<'t> Code<'t> {
     pub fn new(code: &'t mut dyn TextBuffer, language: impl Into<String>) -> Self
     pub fn style(mut self, style: CodeStyle) -> Self
     pub fn selectable(mut self, selectable: bool) -> Self
-    pub fn rows(mut self, rows: usize) -> Self
+    pub fn desired_rows(mut self, desired_rows: usize) -> Self
     pub fn aria_label(mut self, label: impl Into<String>) -> Self
 }
 ```
@@ -38,9 +38,9 @@ impl<'t> Code<'t> {
 | Method | Description |
 | --- | --- |
 | `new` | Shows code in a language, such as `"rust"` or `"rs"`; a `String` is edited, a `&str` only shown. |
-| `style` | How it looks. `from_theme` gives the theme's look; change any field before passing it in. |
+| `style` | How it looks. `XStyle::builder().build(ui)` gives the theme's look; change any field before passing it in. |
 | `selectable` | Shown code can be selected and copied; on by default. |
-| `rows` | Rows an editor shows at least. |
+| `desired_rows` | Rows an editor shows at least. |
 | `aria_label` | Screen reader name of the editor. |
 
 A minimal example:
@@ -48,25 +48,30 @@ A minimal example:
 ```rust
 pub fn code(ui: &mut Ui, source: &mut String) {
     // A `String` is edited; pass `&mut "..."` for code that only shows.
-    ui.add(Code::new(source, "rust").rows(6));
+    ui.add(Code::new(source, "rust").desired_rows(6));
 }
 ```
 
 ## Style
 
-A style is plain data. `from_theme` builds it from the theme set with `egui_component::set_theme`, light or dark as the `Ui` is; every field is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`, and pass it to `.style()`.
+A style is plain data. `XStyle::builder()` takes the choices a style is made from, such as a variant, a size and a color, each with a default, and `build(ui)` resolves them against the theme set with `egui_component::set_theme`, light or dark as the `Ui` is. Every field of the result is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::builder().build(ui) }`, and pass it to `.style()`.
 
 ### `CodeStyle`
 
 ```rust
 impl CodeStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> CodeStyleBuilder
+}
+
+impl CodeStyleBuilder {
+    pub fn build(self, ui: &Ui) -> CodeStyle
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | The theme's code: body text size, highlighting that follows light or dark mode. |
+| `builder` | The theme's code: body text size, highlighting that follows light or dark mode. |
+| `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
 | --- | --- | --- |

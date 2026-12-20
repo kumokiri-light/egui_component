@@ -39,7 +39,7 @@ impl Progress {
 | Method | Description |
 | --- | --- |
 | `new` | From `0.0` to `1.0`; `None` animates an unknown amount. |
-| `style` | How it looks. `from_theme` gives the theme's look; change any field before passing it in. |
+| `style` | How it looks. `XStyle::builder().build(ui)` gives the theme's look; change any field before passing it in. |
 | `aria_label` | Screen reader name, like `aria-label`; never drawn. |
 
 A minimal example:
@@ -52,19 +52,24 @@ pub fn progress(ui: &mut Ui) {
 
 ## Style
 
-A style is plain data. `from_theme` builds it from the theme set with `egui_component::set_theme`, light or dark as the `Ui` is; every field is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`, and pass it to `.style()`.
+A style is plain data. `XStyle::builder()` takes the choices a style is made from, such as a variant, a size and a color, each with a default, and `build(ui)` resolves them against the theme set with `egui_component::set_theme`, light or dark as the `Ui` is. Every field of the result is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::builder().build(ui) }`, and pass it to `.style()`.
 
 ### `ProgressStyle`
 
 ```rust
 impl ProgressStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> ProgressStyleBuilder
+}
+
+impl ProgressStyleBuilder {
+    pub fn build(self, ui: &Ui) -> ProgressStyle
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | The theme's bar, as thin as a slider's track. |
+| `builder` | The theme's bar, as thin as a slider's track. |
+| `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
 | --- | --- | --- |

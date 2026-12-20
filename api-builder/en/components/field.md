@@ -7,15 +7,15 @@ pub fn preview(ui: &mut egui::Ui) {
     ui.set_width(320.0);
     let vertical = FieldStyle {
         direction: FieldDirection::Vertical,
-        ..FieldStyle::from_theme(ui)
+        ..FieldStyle::builder().build(ui)
     };
     with_state(ui, String::new(), |ui, email: &mut String| {
         Field::new("Email").style(vertical).show(ui, |ui| {
             let style = TextEditStyle {
                 width: Some(ui.available_width()),
-                ..TextEditStyle::from_theme(ui, TextEditVariant::Outline, None, TextEditSize::Md)
+                ..TextEditStyle::builder().build(ui)
             };
-            ui.add(TextEdit::singleline(email).style(style).placeholder("you@example.com"))
+            ui.add(TextEdit::singleline(email).style(style).hint_text("you@example.com"))
         });
     });
 }
@@ -53,7 +53,7 @@ impl Field {
 | Method | Description |
 | --- | --- |
 | `new` | A field with this label, which names the control for screen readers. |
-| `style` | How it looks. `from_theme` gives the theme's look; change any field before passing it in. |
+| `style` | How it looks. `XStyle::builder().build(ui)` gives the theme's look; change any field before passing it in. |
 | `show` | Draws the label and the control; the closure returns the control's `Response`. |
 
 A minimal example:
@@ -66,19 +66,24 @@ pub fn field(ui: &mut Ui, name: &mut String) {
 
 ## Style
 
-A style is plain data. `from_theme` builds it from the theme set with `egui_component::set_theme`, light or dark as the `Ui` is; every field is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`, and pass it to `.style()`.
+A style is plain data. `XStyle::builder()` takes the choices a style is made from, such as a variant, a size and a color, each with a default, and `build(ui)` resolves them against the theme set with `egui_component::set_theme`, light or dark as the `Ui` is. Every field of the result is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::builder().build(ui) }`, and pass it to `.style()`.
 
 ### `FieldStyle`
 
 ```rust
 impl FieldStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> FieldStyleBuilder
+}
+
+impl FieldStyleBuilder {
+    pub fn build(self, ui: &Ui) -> FieldStyle
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | The theme's field: a label column beside the control. |
+| `builder` | The theme's field: a label column beside the control. |
+| `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
 | --- | --- | --- |

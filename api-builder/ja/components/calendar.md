@@ -67,7 +67,7 @@ impl<'a> Calendar<'a> {
 | --- | --- |
 | `new` | 選んだ日付や範囲を `selection` に書き、表示中の月を `month` に持つカレンダー。 |
 | `id_salt` | 同じ `Ui` のカレンダーを区別する。 |
-| `style` | 見た目。`from_theme` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
+| `style` | 見た目。`XStyle::builder().build(ui)` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
 | `first_weekday` | 週の始まりの曜日。既定は日曜日。 |
 | `number_of_months` | 横に並べる月数。1〜12。 |
 | `fixed_weeks` | 常に 6 週を表示し、高さを変えない。 |
@@ -101,19 +101,24 @@ pub fn calendar(ui: &mut Ui, selection: &mut Selection, month: &mut YearMonth) {
 
 ## スタイル
 
-スタイルはただのデータ。`from_theme` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて作る。フィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }` でどれでも変更し、`.style()` に渡す。
+スタイルはただのデータ。`XStyle::builder()` はバリアント、サイズ、色などスタイルを決める選択肢を受け取り、それぞれに既定値がある。`build(ui)` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせてそれらを解決する。結果のフィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::builder().build(ui) }` でどれでも変更し、`.style()` に渡す。
 
 ### `CalendarStyle`
 
 ```rust
 impl CalendarStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> CalendarStyleBuilder
+}
+
+impl CalendarStyleBuilder {
+    pub fn build(self, ui: &Ui) -> CalendarStyle
 }
 ```
 
 | メソッド | 説明 |
 | --- | --- |
-| `from_theme` | `set_theme` で設定したテーマが、`Ui` のライトまたはダークに合わせて返す見た目。 |
+| `builder` | テーマの見た目。選ぶものはない。 |
+| `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |
@@ -123,10 +128,10 @@ impl CalendarStyle {
 | `caption_text` | `text::TextStyle` | 月のラベルのスタイル。 |
 | `nav_button` | `icon_button::IconButtonStyle` | 前月と翌月のボタンのスタイル。 |
 | `day_size` | `f32` | 日付のセルの最小サイズ。 |
-| `row_gap` | `f32` | 週と週の間隔。 |
-| `month_gap` | `f32` | 横に並べた月の間隔。 |
-| `header_gap` | `f32` | ヘッダーのコントロールの間隔。 |
-| `padding` | `i8` | カレンダーの周りの余白。 |
+| `row_spacing` | `f32` | 週と週の間隔。 |
+| `month_spacing` | `f32` | 横に並べた月の間隔。 |
+| `header_spacing` | `f32` | ヘッダーのコントロールの間隔。 |
+| `inner_margin` | `egui::Margin` | カレンダーの周りの余白。 |
 | `text_size` | `f32` | 文字サイズ。 |
 | `corner_radius` | `egui::CornerRadius` | 角丸。 |
 | `fill` | `Color32` | 背景。 |
@@ -139,7 +144,7 @@ impl CalendarStyle {
 | `selected_text_color` | `Color32` | 選んだ日付の文字色。 |
 | `range_fill` | `Color32` | 範囲内の日付の背景。 |
 | `today_stroke` | `Stroke` | 今日の枠線。 |
-| `border_stroke` | `Stroke` | カレンダーの枠線。 |
+| `stroke` | `Stroke` | カレンダーの枠線。 |
 | `focus_ring` | `FocusRing` | キーボードフォーカスがあるときに描くリング。 |
 
 ## アクセシビリティ

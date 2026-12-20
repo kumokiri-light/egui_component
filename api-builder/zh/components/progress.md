@@ -39,7 +39,7 @@ impl Progress {
 | 方法 | 说明 |
 | --- | --- |
 | `new` | 从 `0.0` 到 `1.0`；`None` 是进度未知的动画。 |
-| `style` | 外观。`from_theme` 给出主题的外观；传入前可以改任意字段。 |
+| `style` | 外观。`XStyle::builder().build(ui)` 给出主题的外观；传入前可以改任意字段。 |
 | `aria_label` | 给屏幕阅读器读的名称，类似 `aria-label`；不会绘制出来。 |
 
 最小示例：
@@ -52,19 +52,24 @@ pub fn progress(ui: &mut Ui) {
 
 ## 样式
 
-样式是普通数据。`from_theme` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题构建它；所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`，再传给 `.style()`。
+样式是普通数据。`XStyle::builder()` 接收构成样式的选项，比如变体、尺寸和颜色，每项都有默认值；`build(ui)` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题解析出样式。结果的所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::builder().build(ui) }`，再传给 `.style()`。
 
 ### `ProgressStyle`
 
 ```rust
 impl ProgressStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> ProgressStyleBuilder
+}
+
+impl ProgressStyleBuilder {
+    pub fn build(self, ui: &Ui) -> ProgressStyle
 }
 ```
 
 | 方法 | 说明 |
 | --- | --- |
-| `from_theme` | 主题的进度条，和滑块的轨道一样细。 |
+| `builder` | 主题的进度条，和滑块的轨道一样细。 |
+| `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |

@@ -15,7 +15,7 @@ pub fn preview(ui: &mut egui::Ui) {
             icon_size: 20.0,
             box_size: 20.0,
             color: red,
-            ..IconStyle::from_theme(ui)
+            ..IconStyle::builder().build(ui)
         };
         ui.add(Icon::new(lucide::HEART).style(style).aria_label("Favorite"));
     });
@@ -38,7 +38,7 @@ impl<'a> Icon<'a> {
 | 方法 | 说明 |
 | --- | --- |
 | `new` | 一个图标，例如 `lucide::HEART`。 |
-| `style` | 外观。`from_theme` 给出主题的外观；传入前可以改任意字段。 |
+| `style` | 外观。`XStyle::builder().build(ui)` 给出主题的外观；传入前可以改任意字段。 |
 | `aria_label` | 给屏幕阅读器读的名称；不设置时图标当作装饰跳过。 |
 | `sense` | 响应哪些输入；`Sense::click()` 让它成为 Tab 能到达的按钮。 |
 
@@ -52,19 +52,24 @@ pub fn icon(ui: &mut Ui) {
 
 ## 样式
 
-样式是普通数据。`from_theme` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题构建它；所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`，再传给 `.style()`。
+样式是普通数据。`XStyle::builder()` 接收构成样式的选项，比如变体、尺寸和颜色，每项都有默认值；`build(ui)` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题解析出样式。结果的所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::builder().build(ui) }`，再传给 `.style()`。
 
 ### `IconStyle`
 
 ```rust
 impl IconStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> IconStyleBuilder
+}
+
+impl IconStyleBuilder {
+    pub fn build(self, ui: &Ui) -> IconStyle
 }
 ```
 
 | 方法 | 说明 |
 | --- | --- |
-| `from_theme` | 主题的图标：正文字号、文字颜色。 |
+| `builder` | 主题的图标：正文字号、文字颜色。 |
+| `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |

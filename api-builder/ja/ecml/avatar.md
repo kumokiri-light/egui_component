@@ -6,9 +6,9 @@
 <layout item_spacing.y="12.0">
     <!-- url loads an image; until it does, or without one, the first letter of name. -->
     <layout main_dir="left_to_right" item_spacing.x="12.0" cross_align="center">
-        <avatar url="https://avatars.githubusercontent.com/u/67355676?v=4" name="March-mitsuki" size="sm" />
-        <avatar url="https://avatars.githubusercontent.com/u/67355676?v=4" name="March-mitsuki" />
-        <avatar url="https://avatars.githubusercontent.com/u/67355676?v=4" name="March-mitsuki" size="lg" />
+        <avatar image="https://avatars.githubusercontent.com/u/67355676?v=4" name="March-mitsuki" size="sm" />
+        <avatar image="https://avatars.githubusercontent.com/u/67355676?v=4" name="March-mitsuki" />
+        <avatar image="https://avatars.githubusercontent.com/u/67355676?v=4" name="March-mitsuki" size="lg" />
         <avatar name="Ada" />
         <avatar name="Grace" fill="$theme.colors.green.l3" text_color="$theme.colors.green.foreground" />
     </layout>
@@ -22,9 +22,9 @@
 
 ## 使い方
 
-`avatar` は Rust の `avatar` コンポーネントで人物の丸い画像を描画します。`name` は必須で、スクリーンリーダーが読み上げる名前です。`url` の読み込みが終わるまで、または画像を読み込めない場合は、その最初の文字を描画します。
+`avatar` は Rust の `avatar` コンポーネントで人物の丸い画像を描画します。`name` は必須で、スクリーンリーダーが読み上げる名前です。`image` の読み込みが終わるまで、または画像を読み込めない場合は、その最初の文字を描画します。
 
-`url` は省略でき、egui のローダーが読める任意の画像 `URI` を受け付けます。たとえば `egui_extras` の `http` feature を有効にすると `https://` が使えます。
+`image` は省略でき、egui のローダーが読める任意の画像 `URI` を受け付けます。たとえば `egui_extras` の `http` feature を有効にすると `https://` が使えます。
 
 `size` は `sm`、`md`、`lg`（既定は `md`）で、`fill` と `text_color` はテーマカラーを受け付けます。`avatar` は通常は画像ですが、`@click` で処理するとボタンになり、Tab でフォーカスできます。
 
@@ -39,7 +39,7 @@
 | 属性 | 値 | 既定値 | 説明 |
 | --- | --- | --- | --- |
 | `name` | 文字、補間可 | 必須 | スクリーンリーダーが読む名前。画像が読み込まれるまで頭文字を描く。 |
-| `url` | 文字、補間可 | なし | egui のローダーが読む画像の URI。 |
+| `image` | 文字、補間可 | なし | egui のローダーが読む画像の URI。 |
 | `size` | `sm`、`md`、`lg` | `md` | サイズのプリセット。 |
 
 ### イベント

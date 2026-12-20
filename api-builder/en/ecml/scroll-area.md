@@ -4,10 +4,10 @@ Scrolls its children when they are larger than the room they have.
 
 ```ecml
 <layout item_spacing.y="12.0">
-    <!-- No frame by default; the bare with_frame adds the card frame. The id keeps the
+    <!-- No frame by default; the bare framed adds the card frame. The id keeps the
          scroll position while you edit, and auto_shrink.x="false" spans the width.
          Inside another scroll area, such as this page, min_height keeps the height. -->
-    <scroll_area id="todo_scroll" with_frame min_height="120.0" max_height="120.0" auto_shrink.x="false">
+    <scroll_area id="todo_scroll" framed min_height="120.0" max_height="120.0" auto_shrink.x="false">
         <layout e-for="todo in todos" id="scrolled_row" main_dir="left_to_right" item_spacing.x="8.0">
             <checkbox e-model="todo.done" aria_label="{{ todo.title }}" />
             <text>{{ todo.title }}</text>
@@ -30,7 +30,7 @@ Scrolls its children when they are larger than the room they have.
 
 ## Usage
 
-A scrolled viewport around its children, like the Rust `scroll_area` component. By default it has no frame or padding (`ScrollAreaStyle::from_theme(ui, false)`); the bare `with_frame` uses the card frame (`ScrollAreaStyle::from_theme(ui, true)`). `scroll_axes` is vertical, horizontal or both.
+A scrolled viewport around its children, like the Rust `scroll_area` component. By default it has no frame or padding (`ScrollAreaStyle::builder().build(ui)`); the bare `framed` uses the card frame (`ScrollAreaStyle::builder().framed(true).build(ui)`). `scroll_axes` is vertical, horizontal or both.
 
 `max_height` and `min_height` take `f32` and are optional, so they also take `none`; without `max_height` the area grows at most to the remaining `height`.
 
@@ -48,7 +48,7 @@ Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-
 
 | Attribute | Values | Default | Description |
 | --- | --- | --- | --- |
-| `with_frame` | `true`, `false` | `false` | Draws the card frame around it. Takes no `:` form. |
+| `framed` | `true`, `false` | `false` | Draws the card frame around it. Takes no `:` form. |
 | `scroll_axes` | `vertical`, `horizontal`, `both` | `vertical` | Directions it scrolls in. Takes no `:` form. |
 | `max_height` | length (`f32`), or `none` | the height left | Grows at most to this height. |
 | `min_height` | length (`f32`), or `none` | none | Smallest height. |

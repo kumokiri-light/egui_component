@@ -47,7 +47,7 @@ impl<'a> ColorPicker<'a> {
 | --- | --- |
 | `new` | ピッカーを開く色見本。ユーザーが選ぶと色を書き込む。 |
 | `id_salt` | 同じ `Ui` のカラーピッカーを区別する。 |
-| `style` | 見た目。`from_theme` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
+| `style` | 見た目。`XStyle::builder().build(ui)` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
 | `alpha` | アルファチャンネルを編集して表示する。 |
 | `error_message` | 無効な入力のメッセージ。なければ赤い枠だけを表示する。 |
 | `aria_labels` | ポップアップのスライダーをスクリーンリーダーが読む名前。既定は英語。 |
@@ -86,25 +86,30 @@ pub fn color_picker(ui: &mut Ui, color: &mut Color32) {
 
 ## スタイル
 
-スタイルはただのデータ。`from_theme` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて作る。フィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }` でどれでも変更し、`.style()` に渡す。
+スタイルはただのデータ。`XStyle::builder()` はバリアント、サイズ、色などスタイルを決める選択肢を受け取り、それぞれに既定値がある。`build(ui)` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせてそれらを解決する。結果のフィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::builder().build(ui) }` でどれでも変更し、`.style()` に渡す。
 
 ### `ColorPickerStyle`
 
 ```rust
 impl ColorPickerStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> ColorPickerStyleBuilder
+}
+
+impl ColorPickerStyleBuilder {
+    pub fn build(self, ui: &Ui) -> ColorPickerStyle
 }
 ```
 
 | メソッド | 説明 |
 | --- | --- |
-| `from_theme` | テーマのカラーピッカー：中サイズのボタンと同じ大きさの色見本。 |
+| `builder` | テーマのカラーピッカー：中サイズのボタンと同じ大きさの色見本。 |
+| `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |
 | `width` | `f32` | 幅。 |
 | `height` | `f32` | 高さ。 |
-| `border_stroke` | `Stroke` | 色見本の枠線。 |
+| `stroke` | `Stroke` | 色見本の枠線。 |
 | `corner_radius` | `CornerRadius` | 角丸。 |
 | `focus_ring` | `FocusRing` | キーボードフォーカスがあるときに描くリング。 |
 | `popup_frame` | `egui::Frame` | ポップアップの枠。 |

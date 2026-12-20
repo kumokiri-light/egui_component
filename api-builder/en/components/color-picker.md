@@ -47,7 +47,7 @@ impl<'a> ColorPicker<'a> {
 | --- | --- |
 | `new` | A swatch that opens the picker and writes the color as the user picks. |
 | `id_salt` | Tells color pickers in the same `Ui` apart. |
-| `style` | How it looks. `from_theme` gives the theme's look; change any field before passing it in. |
+| `style` | How it looks. `XStyle::builder().build(ui)` gives the theme's look; change any field before passing it in. |
 | `alpha` | Edits and shows the alpha channel. |
 | `error_message` | Message for an invalid input; without it only a red outline shows. |
 | `aria_labels` | Screen reader names of the popup's sliders; English by default. |
@@ -86,25 +86,30 @@ pub fn color_picker(ui: &mut Ui, color: &mut Color32) {
 
 ## Style
 
-A style is plain data. `from_theme` builds it from the theme set with `egui_component::set_theme`, light or dark as the `Ui` is; every field is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`, and pass it to `.style()`.
+A style is plain data. `XStyle::builder()` takes the choices a style is made from, such as a variant, a size and a color, each with a default, and `build(ui)` resolves them against the theme set with `egui_component::set_theme`, light or dark as the `Ui` is. Every field of the result is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::builder().build(ui) }`, and pass it to `.style()`.
 
 ### `ColorPickerStyle`
 
 ```rust
 impl ColorPickerStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> ColorPickerStyleBuilder
+}
+
+impl ColorPickerStyleBuilder {
+    pub fn build(self, ui: &Ui) -> ColorPickerStyle
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | The theme's color picker: a swatch the size of a medium button. |
+| `builder` | The theme's color picker: a swatch the size of a medium button. |
+| `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
 | --- | --- | --- |
 | `width` | `f32` | Width. |
 | `height` | `f32` | Height. |
-| `border_stroke` | `Stroke` | Border of the swatch. |
+| `stroke` | `Stroke` | Border of the swatch. |
 | `corner_radius` | `CornerRadius` | Corner rounding. |
 | `focus_ring` | `FocusRing` | The ring drawn while it has keyboard focus. |
 | `popup_frame` | `egui::Frame` | Frame of the popup. |

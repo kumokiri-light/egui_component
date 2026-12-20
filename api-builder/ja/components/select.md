@@ -8,13 +8,13 @@ pub fn preview(ui: &mut egui::Ui) {
     with_state(ui, None, |ui, picked: &mut Option<usize>| {
         let style = SelectStyle {
             width: Some(200.0),
-            ..SelectStyle::from_theme(ui, None, SelectSize::Md)
+            ..SelectStyle::builder().build(ui)
         };
         let text = picked.map_or("", |i| fruits[i]);
         // Clicking an item closes the popup.
         Select::new("fruit", text)
             .style(style)
-            .placeholder("Select a fruit")
+            .hint_text("Select a fruit")
             .show(ui, |ui| {
                 for (index, fruit) in fruits.into_iter().enumerate() {
                     if ui.add(SelectItem::new(fruit, *picked == Some(index))).clicked() {
@@ -43,7 +43,7 @@ pub fn sizes(ui: &mut egui::Ui) {
         ] {
             let style = SelectStyle {
                 width: Some(128.0),
-                ..SelectStyle::from_theme(ui, None, size)
+                ..SelectStyle::builder().size(size).build(ui)
             };
             Select::new(label, label).style(style).show(ui, |_| {});
         }
@@ -59,7 +59,7 @@ pub fn sizes(ui: &mut egui::Ui) {
 impl Select {
     pub fn new(id_salt: impl egui::AsIdSalt, selected_text: impl Into<String>) -> Self
     pub fn style(mut self, style: SelectStyle) -> Self
-    pub fn placeholder(mut self, placeholder: impl Into<String>) -> Self
+    pub fn hint_text(mut self, hint_text: impl Into<String>) -> Self
     pub fn invalid(mut self, invalid: bool) -> Self
     pub fn close_behavior(mut self, behavior: PopupCloseBehavior) -> Self
     pub fn aria_label(mut self, label: impl Into<String>) -> Self
@@ -71,8 +71,8 @@ impl Select {
 | メソッド | 説明 |
 | --- | --- |
 | `new` | この文字を表示するセレクト。文字が空ならプレースホルダーを表示する。 |
-| `style` | 見た目。`from_theme` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
-| `placeholder` | 何もないときに表示する。 |
+| `style` | 見た目。`XStyle::builder().build(ui)` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
+| `hint_text` | 何もないときに表示する。 |
 | `invalid` | 無効の枠線を描き、値が無効だとスクリーンリーダーに伝える。 |
 | `close_behavior` | ポップアップが閉じるタイミング。既定ではクリックで閉じる。 |
 | `aria_label` | スクリーンリーダーが読む名前。`aria-label` と同じで、描画されない。 |
@@ -110,29 +110,38 @@ pub fn select(ui: &mut Ui, picked: &mut usize) {
 
 ## スタイル
 
-スタイルはただのデータ。`from_theme` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて作る。フィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }` でどれでも変更し、`.style()` に渡す。
+スタイルはただのデータ。`XStyle::builder()` はバリアント、サイズ、色などスタイルを決める選択肢を受け取り、それぞれに既定値がある。`build(ui)` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせてそれらを解決する。結果のフィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::builder().build(ui) }` でどれでも変更し、`.style()` に渡す。
 
 ### `SelectStyle`
 
 ```rust
 impl SelectStyle {
-    pub fn from_theme(ui: &Ui, color: Option<Color>, size: SelectSize) -> Self
+    pub fn builder() -> SelectStyleBuilder
+}
+
+impl SelectStyleBuilder {
+    pub fn size(mut self, size: SelectSize) -> Self
+    pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn build(self, ui: &Ui) -> SelectStyle
 }
 ```
 
 | メソッド | 説明 |
 | --- | --- |
-| `from_theme` | テーマの色とサイズのセレクト。同じサイズのボタンと同じ高さで、色は開いたときの枠線に使う。 |
+| `builder` | テーマの色とサイズのセレクト。同じサイズのボタンと同じ高さで、色は開いたときの枠線に使う。 |
+| `size` | サイズ。設定しなければ `Md`。 |
+| `color` | テーマの色スケール（`colors.red` など）。`None` で既定の色。 |
+| `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |
 | `focus_ring` | `FocusRing` | キーボードフォーカスがあるときに描くリング。 |
-| `height` | `f32` | 高さ。 |
-| `padding_x` | `f32` | 内容の左右の余白。 |
+| `min_height` | `f32` | 高さ。中身と `inner_margin` がそれ以上を必要とするときは高くなる。 |
+| `inner_margin` | `egui::Margin` | 端と中身の間の余白。上下は `min_height` より高くなるときだけ効く。 |
 | `corner_radius` | `CornerRadius` | 角丸。 |
 | `text_size` | `f32` | 文字サイズ。 |
 | `icon_size` | `f32` | アイコンのサイズ。 |
-| `gap` | `f32` | 文字と矢印の間隔。 |
+| `icon_spacing` | `f32` | 文字と矢印の間隔。 |
 | `width` | `Option<f32>` | 固定幅。`None` なら内容に合わせる。 |
 | `palette` | `InputPalette` | 状態ごとの背景、文字、枠線の色。 |
 | `arrow_icon_size` | `f32` | 矢印のサイズ。 |

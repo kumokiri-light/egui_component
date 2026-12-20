@@ -86,12 +86,12 @@
 | `palette.text_color` | `$theme` の色 |
 | `palette.stroke.width` | 長さ（`f32`） |
 | `palette.stroke.color` | `$theme` の色 |
-| `metrics.height` | 長さ（`f32`） |
-| `metrics.padding_x` | 長さ（`f32`） |
+| `metrics.min_height` | 長さ（`f32`） |
+| `metrics.inner_margin` (`.left` `.right` `.top` `.bottom`) | 余白（`i8`、-128〜127） |
 | `metrics.text_size` | 長さ（`f32`） |
 | `metrics.icon_size` | 長さ（`f32`） |
 | `metrics.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
-| `metrics.gap` | 長さ（`f32`） |
+| `metrics.icon_spacing` | 長さ（`f32`） |
 | `font_weight` | `medium` などのフォントウェイト |
 | `content_align` | `min`、`center`、`max` |
 

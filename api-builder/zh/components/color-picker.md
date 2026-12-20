@@ -47,7 +47,7 @@ impl<'a> ColorPicker<'a> {
 | --- | --- |
 | `new` | 一个色块，点开取色器，用户选色时写入颜色。 |
 | `id_salt` | 区分同一个 `Ui` 里的多个取色器。 |
-| `style` | 外观。`from_theme` 给出主题的外观；传入前可以改任意字段。 |
+| `style` | 外观。`XStyle::builder().build(ui)` 给出主题的外观；传入前可以改任意字段。 |
 | `alpha` | 编辑并显示透明度通道。 |
 | `error_message` | 输入无效时的提示；不设置时只显示红色轮廓。 |
 | `aria_labels` | 弹出层里滑块给屏幕阅读器读的名称；默认英文。 |
@@ -86,25 +86,30 @@ pub fn color_picker(ui: &mut Ui, color: &mut Color32) {
 
 ## 样式
 
-样式是普通数据。`from_theme` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题构建它；所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`，再传给 `.style()`。
+样式是普通数据。`XStyle::builder()` 接收构成样式的选项，比如变体、尺寸和颜色，每项都有默认值；`build(ui)` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题解析出样式。结果的所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::builder().build(ui) }`，再传给 `.style()`。
 
 ### `ColorPickerStyle`
 
 ```rust
 impl ColorPickerStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> ColorPickerStyleBuilder
+}
+
+impl ColorPickerStyleBuilder {
+    pub fn build(self, ui: &Ui) -> ColorPickerStyle
 }
 ```
 
 | 方法 | 说明 |
 | --- | --- |
-| `from_theme` | 主题的取色器：和中号按钮一样大的色块。 |
+| `builder` | 主题的取色器：和中号按钮一样大的色块。 |
+| `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `width` | `f32` | 宽度。 |
 | `height` | `f32` | 高度。 |
-| `border_stroke` | `Stroke` | 色块的边框。 |
+| `stroke` | `Stroke` | 色块的边框。 |
 | `corner_radius` | `CornerRadius` | 圆角。 |
 | `focus_ring` | `FocusRing` | 获得键盘焦点时绘制的焦点环。 |
 | `popup_frame` | `egui::Frame` | 弹出层的框。 |

@@ -23,7 +23,7 @@ pub fn step(ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
             let style = SliderStyle {
                 width: 200.0,
-                ..SliderStyle::from_theme(ui)
+                ..SliderStyle::builder().build(ui)
             };
             let slider = Slider::new(rating, 0.0..=5.0).style(style).step(1.0).aria_label("Rating");
             ui.add(slider);
@@ -49,7 +49,7 @@ impl<'a> Slider<'a> {
 | Method | Description |
 | --- | --- |
 | `new` | Writes the value as the user drags, between the smallest and largest value of the range. |
-| `style` | How it looks. `from_theme` gives the theme's look; change any field before passing it in. |
+| `style` | How it looks. `XStyle::builder().build(ui)` gives the theme's look; change any field before passing it in. |
 | `step` | Amount an arrow key moves it; dragging is not snapped. |
 | `aria_label` | Screen reader name, like `aria-label`; never drawn. |
 
@@ -63,19 +63,24 @@ pub fn slider(ui: &mut Ui, volume: &mut f32) {
 
 ## Style
 
-A style is plain data. `from_theme` builds it from the theme set with `egui_component::set_theme`, light or dark as the `Ui` is; every field is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`, and pass it to `.style()`.
+A style is plain data. `XStyle::builder()` takes the choices a style is made from, such as a variant, a size and a color, each with a default, and `build(ui)` resolves them against the theme set with `egui_component::set_theme`, light or dark as the `Ui` is. Every field of the result is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::builder().build(ui) }`, and pass it to `.style()`.
 
 ### `SliderStyle`
 
 ```rust
 impl SliderStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> SliderStyleBuilder
+}
+
+impl SliderStyleBuilder {
+    pub fn build(self, ui: &Ui) -> SliderStyle
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | The theme's slider: a light knob ringed in the primary color. |
+| `builder` | The theme's slider: a light knob ringed in the primary color. |
+| `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
 | --- | --- | --- |

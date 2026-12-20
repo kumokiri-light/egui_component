@@ -10,7 +10,7 @@ pub fn preview(ui: &mut egui::Ui) {
     let muted = TextStyle {
         size: theme.text_size.sm,
         color: theme.colors.gray.l6,
-        ..TextStyle::from_theme(ui, TextVariant::Body)
+        ..TextStyle::builder().build(ui)
     };
     Divider::new().show(ui, |ui| ui.add(Text::new("OR CONTINUE WITH").style(muted)));
     ui.label("Sign in with a passkey.");

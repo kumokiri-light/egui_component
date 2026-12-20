@@ -56,11 +56,12 @@
 
 | 字段 | 类型 |
 | --- | --- |
-| `box_size` | 长度（`f32`） |
+| `icon_width` | 长度（`f32`） |
 | `corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |
 | `checked_fill` | `$theme` 颜色 |
-| `border_color` | `$theme` 颜色 |
+| `stroke.width` | 长度（`f32`） |
+| `stroke.color` | `$theme` 颜色 |
 | `check_color` | `$theme` 颜色 |
-| `gap` | 长度（`f32`） |
+| `icon_spacing` | 长度（`f32`） |
 
 

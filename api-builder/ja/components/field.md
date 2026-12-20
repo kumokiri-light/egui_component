@@ -7,15 +7,15 @@ pub fn preview(ui: &mut egui::Ui) {
     ui.set_width(320.0);
     let vertical = FieldStyle {
         direction: FieldDirection::Vertical,
-        ..FieldStyle::from_theme(ui)
+        ..FieldStyle::builder().build(ui)
     };
     with_state(ui, String::new(), |ui, email: &mut String| {
         Field::new("Email").style(vertical).show(ui, |ui| {
             let style = TextEditStyle {
                 width: Some(ui.available_width()),
-                ..TextEditStyle::from_theme(ui, TextEditVariant::Outline, None, TextEditSize::Md)
+                ..TextEditStyle::builder().build(ui)
             };
-            ui.add(TextEdit::singleline(email).style(style).placeholder("you@example.com"))
+            ui.add(TextEdit::singleline(email).style(style).hint_text("you@example.com"))
         });
     });
 }
@@ -53,7 +53,7 @@ impl Field {
 | メソッド | 説明 |
 | --- | --- |
 | `new` | このラベルのフィールド。ラベルはスクリーンリーダー用のコントロールの名前にもなる。 |
-| `style` | 見た目。`from_theme` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
+| `style` | 見た目。`XStyle::builder().build(ui)` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
 | `show` | ラベルとコントロールを描く。クロージャはコントロールの `Response` を返す。 |
 
 最小の例：
@@ -66,19 +66,24 @@ pub fn field(ui: &mut Ui, name: &mut String) {
 
 ## スタイル
 
-スタイルはただのデータ。`from_theme` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて作る。フィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }` でどれでも変更し、`.style()` に渡す。
+スタイルはただのデータ。`XStyle::builder()` はバリアント、サイズ、色などスタイルを決める選択肢を受け取り、それぞれに既定値がある。`build(ui)` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせてそれらを解決する。結果のフィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::builder().build(ui) }` でどれでも変更し、`.style()` に渡す。
 
 ### `FieldStyle`
 
 ```rust
 impl FieldStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> FieldStyleBuilder
+}
+
+impl FieldStyleBuilder {
+    pub fn build(self, ui: &Ui) -> FieldStyle
 }
 ```
 
 | メソッド | 説明 |
 | --- | --- |
-| `from_theme` | テーマのフィールド：コントロールの横にラベルの列。 |
+| `builder` | テーマのフィールド：コントロールの横にラベルの列。 |
+| `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |

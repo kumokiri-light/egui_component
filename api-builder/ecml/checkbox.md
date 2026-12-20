@@ -54,11 +54,12 @@ Each field of the component's Rust style struct (such as `ButtonStyle`) is an at
 
 | Field | Type |
 | --- | --- |
-| `box_size` | length (`f32`) |
+| `icon_width` | length (`f32`) |
 | `corner_radius` (`.nw` `.ne` `.sw` `.se`) | radius (`u8`, 0 to 255) |
 | `checked_fill` | `$theme` color |
-| `border_color` | `$theme` color |
+| `stroke.width` | length (`f32`) |
+| `stroke.color` | `$theme` color |
 | `check_color` | `$theme` color |
-| `gap` | length (`f32`) |
+| `icon_spacing` | length (`f32`) |
 
 

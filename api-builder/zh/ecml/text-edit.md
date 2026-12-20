@@ -4,16 +4,16 @@
 
 ```ecml
 <layout item_spacing.y="8.0">
-    <text_edit id="name" e-model="name" placeholder="Your name" width="260.0" />
-    <text_edit e-model="name" variant="subtle" size="sm" width="260.0" placeholder="Same model, subtle" />
-    <text_edit e-model="name" variant="flushed" :disabled="!enabled" width="260.0" placeholder="Enabled by the switch" />
+    <text_edit id="name" e-model="name" hint_text="Your name" width="260.0" />
+    <text_edit e-model="name" variant="subtle" size="sm" width="260.0" hint_text="Same model, subtle" />
+    <text_edit e-model="name" variant="flushed" :disabled="!enabled" width="260.0" hint_text="Enabled by the switch" />
     <text_edit e-model="name" :read_only="!enabled" color="$theme.colors.green" width="260.0"
-               placeholder="Read-only while the switch is off" />
-    <text_edit e-model="name" input_type="password" width="260.0" placeholder="Password" />
-    <text_edit e-model="name" is_invalid width="260.0" placeholder="Invalid" />
+               hint_text="Read-only while the switch is off" />
+    <text_edit e-model="name" password width="260.0" hint_text="Password" />
+    <text_edit e-model="name" invalid width="260.0" hint_text="Invalid" />
     <!-- multiline shows at least rows lines and grows to max_rows, then scrolls. -->
-    <text_edit id="notes" e-model="notes" multiline rows="2" max_rows="4" width="260.0"
-               placeholder="Notes" aria_label="Notes" />
+    <text_edit id="notes" e-model="notes" multiline desired_rows="2" max_rows="4" width="260.0"
+               hint_text="Notes" aria_label="Notes" />
     <layout main_dir="left_to_right" item_spacing.x="8.0" cross_align="center">
         <switch e-model="enabled" />
         <text>Hello, {{ name }}</text>
@@ -23,19 +23,19 @@
 
 ## 用法
 
-`text_edit` 通过 `e-model` 编辑 `String` `model`，支持 `size`、`variant`（`subtle`、`outline`、`flushed`）、`color`（色阶，例如 `$theme.colors.red`）、`width`、`placeholder`、`disabled`、`read_only` 和 `is_invalid`。
+`text_edit` 通过 `e-model` 编辑 `String` `model`，支持 `size`、`variant`（`subtle`、`outline`、`flushed`）、`color`（色阶，例如 `$theme.colors.red`）、`width`、`hint_text`、`disabled`、`read_only` 和 `invalid`。
 
-只读的输入框可以获得焦点、选中和复制，但不能编辑，也不触发事件。`is_invalid` 与 `select` 一样画出红色的无效边框，并告诉读屏器当前值无效。
+只读的输入框可以获得焦点、选中和复制，但不能编辑，也不触发事件。`invalid` 与 `select` 一样画出红色的无效边框，并告诉读屏器当前值无效。
 
-`input_type="password"` 会隐藏文字并加上显示/隐藏切换按钮；`password_toggle_aria_label` 用于本地化这个按钮的读屏器名称（默认 "`Show` `password`"）。
+`password` 会隐藏文字并加上显示/隐藏切换按钮；`password_toggle_aria_label` 用于本地化这个按钮的读屏器名称（默认 "`Show` `password`"）。
 
-`size`、`variant`、`color`、`disabled`、`read_only`、`is_invalid` 和 `input_type` 也可以加冒号写成表达式。`placeholder` 和切换按钮的名称支持插值。未指定 `width` 时会占满可用宽度。
+`size`、`variant`、`color`、`disabled`、`read_only`、`invalid` 和 `password` 也可以加冒号写成表达式。`hint_text` 和切换按钮的名称支持插值。未指定 `width` 时会占满可用宽度。
 
 还支持 `@submit`、`@cancel`、`@blur` 和 `autofocus`，见下方的"事件"。
 
-加上 `multiline` 即为多行输入框：`rows` 设置至少显示的行数（默认 4），`max_rows` 设置最多长到几行，超过后在框内滚动（默认 5，写 `none` 表示不限）；`input_type` 和 `@submit` 只用于单行。
+加上 `multiline` 即为多行输入框：`desired_rows` 设置至少显示的行数（默认 4），`max_rows` 设置最多长到几行，超过后在框内滚动（默认 5，写 `none` 表示不限）；`password` 和 `@submit` 只用于单行。
 
-没有可见标签时，用 `aria_label` 为输入框提供读屏器读出的名称；`placeholder` 不能代替名称，因为输入内容后它就不再显示。可编辑控件应设置显式 `id`，这样修改模板后焦点和光标仍能保留。
+没有可见标签时，用 `aria_label` 为输入框提供读屏器读出的名称；`hint_text` 不能代替名称，因为输入内容后它就不再显示。可编辑控件应设置显式 `id`，这样修改模板后焦点和光标仍能保留。
 
 ## 事件
 
@@ -49,7 +49,7 @@
 
 ```ecml
 <layout item_spacing.y="8.0">
-    <text_edit id="event_name" e-model="name" width="300.0" placeholder="Type, then press Enter, Escape or Tab"
+    <text_edit id="event_name" e-model="name" width="300.0" hint_text="Type, then press Enter, Escape or Tab"
                @submit="submitted" @cancel="cancelled" @blur="blurred" />
     <text>{{ last_event }}</text>
     <layout main_dir="left_to_right" item_spacing.x="8.0" cross_align="center">
@@ -57,7 +57,7 @@
         <text>Show a field with autofocus</text>
     </layout>
     <text_edit e-if="show_focus" id="autofocus" e-model="name" width="300.0" autofocus="true"
-               placeholder="Focused as soon as it appears" />
+               hint_text="Focused as soon as it appears" />
 </layout>
 ```
 
@@ -73,15 +73,15 @@
 | `variant` | `subtle`、`outline`、`flushed` | `outline` | 外观预设。 |
 | `color` | 色阶，例如 `$theme.colors.green` | `primary` | 上色。 |
 | `width` | 长度（`f32`） | 可用宽度 | 固定宽度。 |
-| `placeholder` | 文字，可插值 | 无 | 没有内容时显示。 |
+| `hint_text` | 文字，可插值 | 无 | 没有内容时显示。 |
 | `disabled` | `bool` | `false` | 不响应输入，并画成变暗的样子。 |
 | `read_only` | `bool` | `false` | 可以聚焦、选中和复制，但不能编辑；不触发事件。 |
-| `is_invalid` | `bool` | `false` | 画出无效边框，并告诉屏幕阅读器值无效。 |
-| `input_type` | `text`、`password` | `text` | `password` 隐藏文字并加上显示按钮；仅单行。 |
+| `invalid` | `bool` | `false` | 画出无效边框，并告诉屏幕阅读器值无效。 |
+| `password` | `bool` | `false` | 隐藏文字并加上显示按钮；仅单行。 |
 | `password_toggle_aria_label` | 文字，可插值 | `Show password` | 显示按钮给屏幕阅读器读出的名称。 |
 | `aria_label` | 文字，可插值 | 无 | 屏幕阅读器读出的名称；不会画出来。 |
 | `multiline` | 只写属性名，或 `true`、`false` | `false` | 多行；Enter 换行。 不支持 `:` 写法。 |
-| `rows` | 从 1 起的整数 | `4` | 多行输入框至少显示的行数。 |
+| `desired_rows` | 从 1 起的整数 | `4` | 多行输入框至少显示的行数。 |
 | `max_rows` | 整数，或 `none` | `5` | 多行输入框开始滚动前最多长到的行数。 |
 | `autofocus` | `true`、`false` | `false` | 出现时获得焦点。 不支持 `:` 写法。 |
 
@@ -105,17 +105,17 @@
 
 | 字段 | 类型 |
 | --- | --- |
-| `padding_x` | 长度（`f32`） |
-| `height` | 长度（`f32`） |
+| `inner_margin` (`.left` `.right` `.top` `.bottom`) | 边距（`i8`，-128 到 127） |
+| `min_height` | 长度（`f32`） |
 | `corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |
 | `text_size` | 长度（`f32`） |
 | `palette.fill` | `$theme` 颜色 |
 | `palette.hover_fill` | `$theme` 颜色 |
 | `palette.focus_fill` | `$theme` 颜色 |
 | `palette.text_color` | `$theme` 颜色 |
-| `palette.placeholder_color` | `$theme` 颜色 |
-| `palette.border_stroke.width` | 长度（`f32`） |
-| `palette.border_stroke.color` | `$theme` 颜色 |
+| `palette.hint_text_color` | `$theme` 颜色 |
+| `palette.stroke.width` | 长度（`f32`） |
+| `palette.stroke.color` | `$theme` 颜色 |
 | `palette.hover_stroke.width` | 长度（`f32`） |
 | `palette.hover_stroke.color` | `$theme` 颜色 |
 | `palette.focus_stroke.width` | 长度（`f32`） |

@@ -4,10 +4,10 @@
 
 ```ecml
 <layout item_spacing.y="12.0">
-    <!-- No frame by default; the bare with_frame adds the card frame. The id keeps the
+    <!-- No frame by default; the bare framed adds the card frame. The id keeps the
          scroll position while you edit, and auto_shrink.x="false" spans the width.
          Inside another scroll area, such as this page, min_height keeps the height. -->
-    <scroll_area id="todo_scroll" with_frame min_height="120.0" max_height="120.0" auto_shrink.x="false">
+    <scroll_area id="todo_scroll" framed min_height="120.0" max_height="120.0" auto_shrink.x="false">
         <layout e-for="todo in todos" id="scrolled_row" main_dir="left_to_right" item_spacing.x="8.0">
             <checkbox e-model="todo.done" aria_label="{{ todo.title }}" />
             <text>{{ todo.title }}</text>
@@ -30,7 +30,7 @@
 
 ## 使い方
 
-子要素を囲むスクロール領域で、Rust の `scroll_area` コンポーネントに対応します。既定では枠も余白もありません（`ScrollAreaStyle::from_theme(ui, false)`）。`with_frame` だけを書くとカードの枠を使います（`ScrollAreaStyle::from_theme(ui, true)`）。
+子要素を囲むスクロール領域で、Rust の `scroll_area` コンポーネントに対応します。既定では枠も余白もありません（`ScrollAreaStyle::builder().build(ui)`）。`framed` だけを書くとカードの枠を使います（`ScrollAreaStyle::builder().framed(true).build(ui)`）。
 
 `scroll_axes` は `vertical`、`horizontal`、`both` のいずれかです。`max_height` と `min_height` は `f32` の省略可能な属性なので、`none` も書けます。`max_height` を書かないと、残りの高さまで広がります。
 
@@ -52,7 +52,7 @@
 
 | 属性 | 値 | 既定値 | 説明 |
 | --- | --- | --- | --- |
-| `with_frame` | `true`、`false` | `false` | 周りにカードの枠を描く。 `:` 形式は使えない。 |
+| `framed` | `true`、`false` | `false` | 周りにカードの枠を描く。 `:` 形式は使えない。 |
 | `scroll_axes` | `vertical`、`horizontal`、`both` | `vertical` | スクロールする方向。 `:` 形式は使えない。 |
 | `max_height` | 長さ（`f32`）、または `none` | 残りの高さ | この高さまで伸びる。 |
 | `min_height` | 長さ（`f32`）、または `none` | なし | 最小の高さ。 |

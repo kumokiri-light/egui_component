@@ -8,13 +8,13 @@ pub fn preview(ui: &mut egui::Ui) {
     with_state(ui, None, |ui, picked: &mut Option<usize>| {
         let style = SelectStyle {
             width: Some(200.0),
-            ..SelectStyle::from_theme(ui, None, SelectSize::Md)
+            ..SelectStyle::builder().build(ui)
         };
         let text = picked.map_or("", |i| fruits[i]);
         // Clicking an item closes the popup.
         Select::new("fruit", text)
             .style(style)
-            .placeholder("Select a fruit")
+            .hint_text("Select a fruit")
             .show(ui, |ui| {
                 for (index, fruit) in fruits.into_iter().enumerate() {
                     if ui.add(SelectItem::new(fruit, *picked == Some(index))).clicked() {
@@ -43,7 +43,7 @@ pub fn sizes(ui: &mut egui::Ui) {
         ] {
             let style = SelectStyle {
                 width: Some(128.0),
-                ..SelectStyle::from_theme(ui, None, size)
+                ..SelectStyle::builder().size(size).build(ui)
             };
             Select::new(label, label).style(style).show(ui, |_| {});
         }
@@ -59,7 +59,7 @@ pub fn sizes(ui: &mut egui::Ui) {
 impl Select {
     pub fn new(id_salt: impl egui::AsIdSalt, selected_text: impl Into<String>) -> Self
     pub fn style(mut self, style: SelectStyle) -> Self
-    pub fn placeholder(mut self, placeholder: impl Into<String>) -> Self
+    pub fn hint_text(mut self, hint_text: impl Into<String>) -> Self
     pub fn invalid(mut self, invalid: bool) -> Self
     pub fn close_behavior(mut self, behavior: PopupCloseBehavior) -> Self
     pub fn aria_label(mut self, label: impl Into<String>) -> Self
@@ -71,8 +71,8 @@ impl Select {
 | Method | Description |
 | --- | --- |
 | `new` | A select that shows this text; an empty text shows the placeholder. |
-| `style` | How it looks. `from_theme` gives the theme's look; change any field before passing it in. |
-| `placeholder` | Shown while it holds nothing. |
+| `style` | How it looks. `XStyle::builder().build(ui)` gives the theme's look; change any field before passing it in. |
+| `hint_text` | Shown while it holds nothing. |
 | `invalid` | Draws the invalid border and tells screen readers the value is invalid. |
 | `close_behavior` | When the popup closes; on a click by default. |
 | `aria_label` | Screen reader name, like `aria-label`; never drawn. |
@@ -110,29 +110,38 @@ pub fn select(ui: &mut Ui, picked: &mut usize) {
 
 ## Style
 
-A style is plain data. `from_theme` builds it from the theme set with `egui_component::set_theme`, light or dark as the `Ui` is; every field is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`, and pass it to `.style()`.
+A style is plain data. `XStyle::builder()` takes the choices a style is made from, such as a variant, a size and a color, each with a default, and `build(ui)` resolves them against the theme set with `egui_component::set_theme`, light or dark as the `Ui` is. Every field of the result is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::builder().build(ui) }`, and pass it to `.style()`.
 
 ### `SelectStyle`
 
 ```rust
 impl SelectStyle {
-    pub fn from_theme(ui: &Ui, color: Option<Color>, size: SelectSize) -> Self
+    pub fn builder() -> SelectStyleBuilder
+}
+
+impl SelectStyleBuilder {
+    pub fn size(mut self, size: SelectSize) -> Self
+    pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn build(self, ui: &Ui) -> SelectStyle
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | The theme's select in a color and size, as tall as a button of that size; the color draws the open border. |
+| `builder` | The theme's select in a color and size, as tall as a button of that size; the color draws the open border. |
+| `size` | Which size; `Md` unless set. |
+| `color` | A color scale from the theme, such as `colors.red`, or `None` for the default. |
+| `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
 | --- | --- | --- |
 | `focus_ring` | `FocusRing` | The ring drawn while it has keyboard focus. |
-| `height` | `f32` | Height. |
-| `padding_x` | `f32` | Space left and right of the content. |
+| `min_height` | `f32` | Height, or more when the content and `inner_margin` need it. |
+| `inner_margin` | `egui::Margin` | Space between the edge and the content; top and bottom count only when they make it taller than `min_height`. |
 | `corner_radius` | `CornerRadius` | Corner rounding. |
 | `text_size` | `f32` | Text size. |
 | `icon_size` | `f32` | Size of the icons. |
-| `gap` | `f32` | Space between the text and the arrow. |
+| `icon_spacing` | `f32` | Space between the text and the arrow. |
 | `width` | `Option<f32>` | Fixed width; `None` fits the content. |
 | `palette` | `InputPalette` | Background, text and border colors for each state. |
 | `arrow_icon_size` | `f32` | Size of the arrow. |

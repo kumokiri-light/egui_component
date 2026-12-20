@@ -16,7 +16,7 @@ Picks one option from a list that opens below the control.
     <!-- e-for repeats a choice per row and :value takes the row's value, like <option v-for>.
          picked_project is an Option<String> model: None shows the placeholder. -->
     <layout main_dir="left_to_right" item_spacing.x="8.0" cross_align="center">
-        <select e-model="picked_project" placeholder="Pick a project" width="240.0" :is_invalid="!has_picked_project">
+        <select e-model="picked_project" hint_text="Pick a project" width="240.0" :invalid="!has_picked_project">
             <choice e-for="p in projects" :value="p.name">{{ p.name }} ({{ p.open }} open)</choice>
         </select>
         <button size="sm" variant="ghost" :disabled="!has_picked_project" @click="clear_picked_project">Clear</button>
@@ -28,7 +28,7 @@ Picks one option from a list that opens below the control.
 
 `select` edits a `String` or `Option<String>` model through `e-model` with the Rust select component. Its options are `<choice>` elements, as in `segmented_control`: value is what choosing writes, and the text is the label. A `choice` may repeat with `e-for` and take its value from the row with `:value`, as with Vue's `<option v-for>`, branch with `e-if`, and group inside `<template>`.
 
-The trigger shows the chosen label, or `placeholder` when the model matches no `choice` or is `None`. `size`, `color`, `width` and `popup_max_height` style it; `disabled` and `is_invalid` set its state, and `aria_label` names it for screen readers. Constant duplicate values are load errors; duplicates from loops are reported while drawing, and only the first is kept.
+The trigger shows the chosen label, or `hint_text` when the model matches no `choice` or is `None`. `size`, `color`, `width` and `popup_max_height` style it; `disabled` and `invalid` set its state, and `aria_label` names it for screen readers. Constant duplicate values are load errors; duplicates from loops are reported while drawing, and only the first is kept.
 
 ## Attributes
 
@@ -42,9 +42,9 @@ Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-
 | `color` | color scale, such as `$theme.colors.green` | `primary` | Colors it. |
 | `width` | length (`f32`) | fits the content | Fixed width. |
 | `popup_max_height` | length (`f32`) | `200.0` | The popup scrolls past this height. |
-| `placeholder` | text, interpolated | none | Shown while it holds nothing. |
+| `hint_text` | text, interpolated | none | Shown while it holds nothing. |
 | `disabled` | `bool` | `false` | Ignores input and draws dimmed. |
-| `is_invalid` | `bool` | `false` | Draws the invalid border and tells screen readers the value is invalid. |
+| `invalid` | `bool` | `false` | Draws the invalid border and tells screen readers the value is invalid. |
 | `aria_label` | text, interpolated | none | Screen reader name; never drawn. |
 
 ### Binding
@@ -59,19 +59,19 @@ Each field of the component's Rust style struct (such as `ButtonStyle`) is an at
 
 | Field | Type |
 | --- | --- |
-| `height` | length (`f32`) |
-| `padding_x` | length (`f32`) |
+| `min_height` | length (`f32`) |
+| `inner_margin` (`.left` `.right` `.top` `.bottom`) | margin (`i8`, -128 to 127) |
 | `corner_radius` (`.nw` `.ne` `.sw` `.se`) | radius (`u8`, 0 to 255) |
 | `text_size` | length (`f32`) |
 | `icon_size` | length (`f32`) |
-| `gap` | length (`f32`) |
+| `icon_spacing` | length (`f32`) |
 | `palette.fill` | `$theme` color |
 | `palette.hover_fill` | `$theme` color |
 | `palette.focus_fill` | `$theme` color |
 | `palette.text_color` | `$theme` color |
-| `palette.placeholder_color` | `$theme` color |
-| `palette.border_stroke.width` | length (`f32`) |
-| `palette.border_stroke.color` | `$theme` color |
+| `palette.hint_text_color` | `$theme` color |
+| `palette.stroke.width` | length (`f32`) |
+| `palette.stroke.color` | `$theme` color |
 | `palette.hover_stroke.width` | length (`f32`) |
 | `palette.hover_stroke.color` | `$theme` color |
 | `palette.focus_stroke.width` | length (`f32`) |

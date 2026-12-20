@@ -6,7 +6,7 @@
 pub fn preview(ui: &mut egui::Ui) {
     ui.set_width(280.0);
     with_state(ui, String::new(), |ui, email: &mut String| {
-        ui.add(TextEdit::singleline(email).placeholder("Email"));
+        ui.add(TextEdit::singleline(email).hint_text("Email"));
     });
 }
 ```
@@ -21,7 +21,7 @@ pub fn states(ui: &mut egui::Ui) {
     ui.spacing_mut().item_spacing.y = 12.0;
     let vertical = FieldStyle {
         direction: FieldDirection::Vertical,
-        ..FieldStyle::from_theme(ui)
+        ..FieldStyle::builder().build(ui)
     };
     with_state(ui, String::from("hunter2"), |ui, password: &mut String| {
         Field::new("Password")
@@ -45,8 +45,8 @@ impl<'t> TextEdit<'t> {
     pub fn singleline(text: &'t mut String) -> Self
     pub fn multiline(text: &'t mut String) -> Self
     pub fn style(mut self, style: TextEditStyle) -> Self
-    pub fn placeholder(mut self, placeholder: impl Into<String>) -> Self
-    pub fn rows(mut self, rows: usize) -> Self
+    pub fn hint_text(mut self, hint_text: impl Into<String>) -> Self
+    pub fn desired_rows(mut self, desired_rows: usize) -> Self
     pub fn password(mut self, password: bool) -> Self
     pub fn read_only(mut self, read_only: bool) -> Self
     pub fn invalid(mut self, invalid: bool) -> Self
@@ -59,9 +59,9 @@ impl<'t> TextEdit<'t> {
 | --- | --- |
 | `singleline` | `String` をその場で編集する 1 行の入力。 |
 | `multiline` | `String` をその場で編集する複数行の入力。最低 4 行を表示する。 |
-| `style` | 見た目。`from_theme` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
-| `placeholder` | 何もないときに表示する。 |
-| `rows` | 複数行のみ：最低限表示する行数。`max_rows` まで伸び、その後はスクロールする。 |
+| `style` | 見た目。`XStyle::builder().build(ui)` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
+| `hint_text` | 何もないときに表示する。 |
+| `desired_rows` | 複数行のみ：最低限表示する行数。`max_rows` まで伸び、その後はスクロールする。 |
 | `password` | 1 行のみ：文字を隠し、表示ボタンを付ける。 |
 | `read_only` | フォーカス、選択、コピーはできるが編集はできない。 |
 | `invalid` | 無効の枠線を描き、値が無効だとスクリーンリーダーに伝える。 |
@@ -72,30 +72,41 @@ impl<'t> TextEdit<'t> {
 
 ```rust
 pub fn text_edit(ui: &mut Ui, email: &mut String) {
-    ui.add(TextEdit::singleline(email).placeholder("you@example.com"));
+    ui.add(TextEdit::singleline(email).hint_text("you@example.com"));
 }
 ```
 
 ## スタイル
 
-スタイルはただのデータ。`from_theme` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて作る。フィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }` でどれでも変更し、`.style()` に渡す。
+スタイルはただのデータ。`XStyle::builder()` はバリアント、サイズ、色などスタイルを決める選択肢を受け取り、それぞれに既定値がある。`build(ui)` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせてそれらを解決する。結果のフィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::builder().build(ui) }` でどれでも変更し、`.style()` に渡す。
 
 ### `TextEditStyle`
 
 ```rust
 impl TextEditStyle {
-    pub fn from_theme(ui: &Ui, variant: TextEditVariant, color: Option<Color>, size: TextEditSize) -> Self
+    pub fn builder() -> TextEditStyleBuilder
+}
+
+impl TextEditStyleBuilder {
+    pub fn variant(mut self, variant: TextEditVariant) -> Self
+    pub fn size(mut self, size: TextEditSize) -> Self
+    pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn build(self, ui: &Ui) -> TextEditStyle
 }
 ```
 
 | メソッド | 説明 |
 | --- | --- |
-| `from_theme` | テーマのバリアント、色、サイズの入力。色はフォーカス時の枠線に使う。 |
+| `builder` | テーマのバリアント、色、サイズの入力。色はフォーカス時の枠線に使う。 |
+| `variant` | バリアント。 |
+| `size` | サイズ。設定しなければ `Md`。 |
+| `color` | テーマの色スケール（`colors.red` など）。`None` で既定の色。 |
+| `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `height` | `f32` | 高さ。 |
-| `padding_x` | `f32` | 内容の左右の余白。 |
+| `min_height` | `f32` | 高さ。中身と `inner_margin` がそれ以上を必要とするときは高くなる。 |
+| `inner_margin` | `egui::Margin` | 端と中身の間の余白。上下は `min_height` より高くなるときだけ効く。 |
 | `corner_radius` | `CornerRadius` | 角丸。 |
 | `text_size` | `f32` | 文字サイズ。 |
 | `palette` | `InputPalette` | 状態ごとの背景、文字、枠線の色。 |

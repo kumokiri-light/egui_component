@@ -6,7 +6,7 @@ Text inputs with flexible visual styles and password support.
 pub fn preview(ui: &mut egui::Ui) {
     ui.set_width(280.0);
     with_state(ui, String::new(), |ui, email: &mut String| {
-        ui.add(TextEdit::singleline(email).placeholder("Email"));
+        ui.add(TextEdit::singleline(email).hint_text("Email"));
     });
 }
 ```
@@ -21,7 +21,7 @@ pub fn states(ui: &mut egui::Ui) {
     ui.spacing_mut().item_spacing.y = 12.0;
     let vertical = FieldStyle {
         direction: FieldDirection::Vertical,
-        ..FieldStyle::from_theme(ui)
+        ..FieldStyle::builder().build(ui)
     };
     with_state(ui, String::from("hunter2"), |ui, password: &mut String| {
         Field::new("Password")
@@ -45,8 +45,8 @@ impl<'t> TextEdit<'t> {
     pub fn singleline(text: &'t mut String) -> Self
     pub fn multiline(text: &'t mut String) -> Self
     pub fn style(mut self, style: TextEditStyle) -> Self
-    pub fn placeholder(mut self, placeholder: impl Into<String>) -> Self
-    pub fn rows(mut self, rows: usize) -> Self
+    pub fn hint_text(mut self, hint_text: impl Into<String>) -> Self
+    pub fn desired_rows(mut self, desired_rows: usize) -> Self
     pub fn password(mut self, password: bool) -> Self
     pub fn read_only(mut self, read_only: bool) -> Self
     pub fn invalid(mut self, invalid: bool) -> Self
@@ -59,9 +59,9 @@ impl<'t> TextEdit<'t> {
 | --- | --- |
 | `singleline` | A one-line input that edits the `String` in place. |
 | `multiline` | A multiline input that edits the `String` in place, showing at least 4 rows. |
-| `style` | How it looks. `from_theme` gives the theme's look; change any field before passing it in. |
-| `placeholder` | Shown while it holds nothing. |
-| `rows` | Multiline only: rows shown at least; it grows to `max_rows`, then scrolls. |
+| `style` | How it looks. `XStyle::builder().build(ui)` gives the theme's look; change any field before passing it in. |
+| `hint_text` | Shown while it holds nothing. |
+| `desired_rows` | Multiline only: rows shown at least; it grows to `max_rows`, then scrolls. |
 | `password` | One-line only: hides the text and adds a show button. |
 | `read_only` | Can be focused, selected and copied, not edited. |
 | `invalid` | Draws the invalid border and tells screen readers the value is invalid. |
@@ -72,30 +72,41 @@ A minimal example:
 
 ```rust
 pub fn text_edit(ui: &mut Ui, email: &mut String) {
-    ui.add(TextEdit::singleline(email).placeholder("you@example.com"));
+    ui.add(TextEdit::singleline(email).hint_text("you@example.com"));
 }
 ```
 
 ## Style
 
-A style is plain data. `from_theme` builds it from the theme set with `egui_component::set_theme`, light or dark as the `Ui` is; every field is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`, and pass it to `.style()`.
+A style is plain data. `XStyle::builder()` takes the choices a style is made from, such as a variant, a size and a color, each with a default, and `build(ui)` resolves them against the theme set with `egui_component::set_theme`, light or dark as the `Ui` is. Every field of the result is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::builder().build(ui) }`, and pass it to `.style()`.
 
 ### `TextEditStyle`
 
 ```rust
 impl TextEditStyle {
-    pub fn from_theme(ui: &Ui, variant: TextEditVariant, color: Option<Color>, size: TextEditSize) -> Self
+    pub fn builder() -> TextEditStyleBuilder
+}
+
+impl TextEditStyleBuilder {
+    pub fn variant(mut self, variant: TextEditVariant) -> Self
+    pub fn size(mut self, size: TextEditSize) -> Self
+    pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn build(self, ui: &Ui) -> TextEditStyle
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | The theme's input in a variant, color and size; the color tints the focus border. |
+| `builder` | The theme's input in a variant, color and size; the color tints the focus border. |
+| `variant` | Which variant. |
+| `size` | Which size; `Md` unless set. |
+| `color` | A color scale from the theme, such as `colors.red`, or `None` for the default. |
+| `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `height` | `f32` | Height. |
-| `padding_x` | `f32` | Space left and right of the content. |
+| `min_height` | `f32` | Height, or more when the content and `inner_margin` need it. |
+| `inner_margin` | `egui::Margin` | Space between the edge and the content; top and bottom count only when they make it taller than `min_height`. |
 | `corner_radius` | `CornerRadius` | Corner rounding. |
 | `text_size` | `f32` | Text size. |
 | `palette` | `InputPalette` | Background, text and border colors for each state. |

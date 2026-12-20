@@ -21,18 +21,18 @@ pub fn preview(ui: &mut egui::Ui) {
 
 ## カラー
 
-`SegmentedControlStyle::from_theme(ui, Some(colors.green))` はテーマの任意のカラースケールを使えます。その `selected` と `unselected` フィールドはまるごとの `ButtonStyle` で、選択肢のそれぞれの状態での見た目です。
+`SegmentedControlStyle::builder().color(colors.green).build(ui)` はテーマの任意のカラースケールを使えます。その `selected` と `unselected` フィールドはまるごとの `ButtonStyle` で、選択肢のそれぞれの状態での見た目です。
 
 ```rust
 pub fn colors(ui: &mut egui::Ui) {
     let colors = egui_component::theme::current(ui).colors;
     let choices = [(0, "List"), (1, "Board"), (2, "Calendar")];
     with_state(ui, 1, |ui, view: &mut i32| {
-        let style = SegmentedControlStyle::from_theme(ui, Some(colors.gray));
+        let style = SegmentedControlStyle::builder().color(colors.gray).build(ui);
         ui.add(SegmentedControl::new(view, choices).style(style));
     });
     with_state(ui, 0, |ui, view: &mut i32| {
-        let style = SegmentedControlStyle::from_theme(ui, Some(colors.green));
+        let style = SegmentedControlStyle::builder().color(colors.green).build(ui);
         ui.add(SegmentedControl::new(view, choices).style(style));
     });
 }
@@ -95,7 +95,7 @@ impl<'a, T: Copy + PartialEq> SegmentedControl<'a, T> {
 | メソッド | 説明 |
 | --- | --- |
 | `new` | ユーザーが選ぶと選んだ値を書き込む。選択肢は `(値, ラベル)` の組か `Choice`。 |
-| `style` | 見た目。`from_theme` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
+| `style` | 見た目。`XStyle::builder().build(ui)` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
 
 最小の例：
 
@@ -107,19 +107,26 @@ pub fn segmented_control(ui: &mut Ui, view: &mut u8) {
 
 ## スタイル
 
-スタイルはただのデータ。`from_theme` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて作る。フィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }` でどれでも変更し、`.style()` に渡す。
+スタイルはただのデータ。`XStyle::builder()` はバリアント、サイズ、色などスタイルを決める選択肢を受け取り、それぞれに既定値がある。`build(ui)` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせてそれらを解決する。結果のフィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::builder().build(ui) }` でどれでも変更し、`.style()` に渡す。
 
 ### `SegmentedControlStyle`
 
 ```rust
 impl SegmentedControlStyle {
-    pub fn from_theme(ui: &Ui, color: Option<Color>) -> Self
+    pub fn builder() -> SegmentedControlStyleBuilder
+}
+
+impl SegmentedControlStyleBuilder {
+    pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn build(self, ui: &Ui) -> SegmentedControlStyle
 }
 ```
 
 | メソッド | 説明 |
 | --- | --- |
-| `from_theme` | 淡いトラックの上に選択肢を並べ、選んだものを色のピルに載せる。既定はプライマリ色。 |
+| `builder` | 淡いトラックの上に選択肢を並べ、選んだものを色のピルに載せる。既定はプライマリ色。 |
+| `color` | テーマの色スケール（`colors.red` など）。`None` で既定の色。 |
+| `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |
@@ -128,8 +135,8 @@ impl SegmentedControlStyle {
 | `track_fill` | `Color32` | 選択肢の後ろのトラックの背景。 |
 | `track_stroke` | `Stroke` | トラックの枠線。 |
 | `track_corner_radius` | `CornerRadius` | トラックの角丸。 |
-| `track_padding` | `f32` | トラックの縁と選択肢の間の余白。 |
-| `gap` | `f32` | 選択肢どうしの間隔。 |
+| `track_inner_margin` | `Margin` | トラックの縁と選択肢の間の余白。 |
+| `item_spacing` | `f32` | 選択肢どうしの間隔。 |
 | `animation` | `Option<Spring>` | インジケーターが新しい選択肢へ滑る様子。`None` ならすぐ移る。 |
 
 ## アクセシビリティ

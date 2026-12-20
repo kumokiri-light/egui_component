@@ -21,7 +21,7 @@ Create `ui/counter.ecml` next to your `Cargo.toml`. A template has one root elem
 <!-- ui/counter.ecml -->
 <layout item_spacing.y="8.0">
     <text size="heading">Hello, {{ name }}</text>
-    <text_edit id="name" e-model="name" placeholder="Your name" />
+    <text_edit id="name" e-model="name" hint_text="Your name" />
     <layout main_dir="left_to_right" item_spacing.x="8.0" cross_align="center">
         <button id="increment" @click="increment">Increment</button>
         <text>{{ count }}</text>
@@ -95,7 +95,7 @@ Every example on these pages can be edited: change the template under a preview 
 ```ecml
 <layout item_spacing.y="12.0">
     <text size="heading">Counter</text>
-    <text_edit id="name" e-model="name" placeholder="Your name" width="260.0" />
+    <text_edit id="name" e-model="name" hint_text="Your name" width="260.0" />
     <text>Hello, {{ name }}. Count: {{ count }}</text>
     <layout main_dir="left_to_right" item_spacing.x="8.0" cross_align="center">
         <switch id="enabled" e-model="enabled" />

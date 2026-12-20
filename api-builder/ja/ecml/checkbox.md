@@ -58,11 +58,12 @@
 
 | フィールド | 型 |
 | --- | --- |
-| `box_size` | 長さ（`f32`） |
+| `icon_width` | 長さ（`f32`） |
 | `corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
 | `checked_fill` | `$theme` の色 |
-| `border_color` | `$theme` の色 |
+| `stroke.width` | 長さ（`f32`） |
+| `stroke.color` | `$theme` の色 |
 | `check_color` | `$theme` の色 |
-| `gap` | 長さ（`f32`） |
+| `icon_spacing` | 長さ（`f32`） |
 
 

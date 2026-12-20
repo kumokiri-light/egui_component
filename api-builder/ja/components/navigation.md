@@ -51,7 +51,7 @@ impl NavigationItem {
 | `new` | この文字の項目。 |
 | `current` | 現在のページや場所として示す。 |
 | `current_kind` | 現在の項目をスクリーンリーダーがどう伝えるか：ページ、場所、ステップ。 |
-| `style` | 見た目。既定は `NavigationItemStyle::from_theme`。 |
+| `style` | 見た目。既定は `NavigationItemStyle::builder().build(ui)`。 |
 
 最小の例：
 
@@ -70,25 +70,30 @@ pub fn navigation(ui: &mut Ui, page: &mut usize) {
 
 ## スタイル
 
-スタイルはただのデータ。`from_theme` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて作る。フィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }` でどれでも変更し、`.style()` に渡す。
+スタイルはただのデータ。`XStyle::builder()` はバリアント、サイズ、色などスタイルを決める選択肢を受け取り、それぞれに既定値がある。`build(ui)` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせてそれらを解決する。結果のフィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::builder().build(ui) }` でどれでも変更し、`.style()` に渡す。
 
 ### `NavigationItemStyle`
 
 ```rust
 impl NavigationItemStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> NavigationItemStyleBuilder
+}
+
+impl NavigationItemStyleBuilder {
+    pub fn build(self, ui: &Ui) -> NavigationItemStyle
 }
 ```
 
 | メソッド | 説明 |
 | --- | --- |
-| `from_theme` | `set_theme` で設定したテーマが、`Ui` のライトまたはダークに合わせて返す見た目。 |
+| `builder` | テーマの見た目。選ぶものはない。 |
+| `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |
 | `focus_ring` | `FocusRing` | キーボードフォーカスがあるときに描くリング。 |
-| `height` | `f32` | 項目の高さ。 |
-| `padding_x` | `f32` | 文字の左右の余白。 |
+| `min_height` | `f32` | 高さ。中身と `inner_margin` がそれ以上を必要とするときは高くなる。 |
+| `inner_margin` | `egui::Margin` | 端と中身の間の余白。上下は `min_height` より高くなるときだけ効く。 |
 | `corner_radius` | `CornerRadius` | 角丸。 |
 | `text` | `text::TextStyle` | 文字のスタイル。 |
 | `selected_fill` | `Color32` | 現在の項目の背景。 |

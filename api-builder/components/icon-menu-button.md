@@ -37,7 +37,7 @@ impl<'a> IconMenuButton<'a> {
 | --- | --- |
 | `new` | The main icon first, then the ones in the menu. |
 | `id_salt` | Names the menu, to find it with `popup_id`. |
-| `style` | How it looks. `from_theme` gives the theme's look; change any field before passing it in. |
+| `style` | How it looks. `XStyle::builder().build(ui)` gives the theme's look; change any field before passing it in. |
 | `menu_handle_aria_label` | Screen reader name of the menu handle. |
 | `close_behavior` | When the popup closes; on a click by default. |
 | `popup_id` | The id of the menu of a button given `id_salt` in this `Ui`. |
@@ -77,26 +77,31 @@ impl<'a> IconWithTooltip<'a> {
 
 ## Style
 
-A style is plain data. `from_theme` builds it from the theme set with `egui_component::set_theme`, light or dark as the `Ui` is; every field is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`, and pass it to `.style()`.
+A style is plain data. `XStyle::builder()` takes the choices a style is made from, such as a variant, a size and a color, each with a default, and `build(ui)` resolves them against the theme set with `egui_component::set_theme`, light or dark as the `Ui` is. Every field of the result is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::builder().build(ui) }`, and pass it to `.style()`.
 
 ### `IconMenuButtonStyle`
 
 ```rust
 impl IconMenuButtonStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> IconMenuButtonStyleBuilder
+}
+
+impl IconMenuButtonStyleBuilder {
+    pub fn build(self, ui: &Ui) -> IconMenuButtonStyle
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | The look the theme set with `set_theme` gives, for the `Ui`'s light or dark mode. |
+| `builder` | The theme's look, with no choices to make. |
+| `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
 | --- | --- | --- |
 | `button` | `icon_button::IconButtonStyle` | Style of the main icon button. |
 | `menu` | `MenuStyle` | Style of the menu. |
 | `tooltip` | `tooltip::TooltipStyle` | Style of the tooltips. |
-| `gap` | `f32` | Space between the button and the menu handle. |
+| `item_spacing` | `f32` | Space between the button and the menu handle. |
 | `menu_handle_width` | `f32` | Width of the handle that opens the menu. |
 | `menu_handle_icon_size` | `f32` | Size of the handle's arrow. |
 

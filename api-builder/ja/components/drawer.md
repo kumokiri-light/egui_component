@@ -4,7 +4,7 @@
 
 ```rust
 pub fn preview(ui: &mut egui::Ui) {
-    let outline = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, ButtonSize::Md);
+    let outline = ButtonStyle::builder().variant(ButtonVariant::Outline).build(ui);
     with_state(ui, false, |ui, open: &mut bool| {
         if ui.add(Button::new("Open filters").style(outline)).clicked() {
             *open = true;
@@ -56,7 +56,7 @@ impl<'a> Drawer<'a> {
 | メソッド | 説明 |
 | --- | --- |
 | `new` | この id のドロワー。id は一意で、フレーム間で変えない。 |
-| `style` | 見た目。`from_theme` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
+| `style` | 見た目。`XStyle::builder().build(ui)` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
 | `side` | 滑り込んでくる辺。既定は右。 |
 | `width` | 余白を含むパネルの幅。既定は 320。 |
 | `open` | `bool` が `true` の間表示し、閉じるよう求められたら `false` にする。なければ常に表示し、閉じる要求を報告するだけ。 |
@@ -92,19 +92,24 @@ pub fn drawer(ui: &mut Ui, open: &mut bool) {
 
 ## スタイル
 
-スタイルはただのデータ。`from_theme` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて作る。フィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }` でどれでも変更し、`.style()` に渡す。
+スタイルはただのデータ。`XStyle::builder()` はバリアント、サイズ、色などスタイルを決める選択肢を受け取り、それぞれに既定値がある。`build(ui)` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせてそれらを解決する。結果のフィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::builder().build(ui) }` でどれでも変更し、`.style()` に渡す。
 
 ### `DrawerStyle`
 
 ```rust
 impl DrawerStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> DrawerStyleBuilder
+}
+
+impl DrawerStyleBuilder {
+    pub fn build(self, ui: &Ui) -> DrawerStyle
 }
 ```
 
 | メソッド | 説明 |
 | --- | --- |
-| `from_theme` | `set_theme` で設定したテーマが、`Ui` のライトまたはダークに合わせて返す見た目。 |
+| `builder` | テーマの見た目。選ぶものはない。 |
+| `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |
@@ -117,19 +122,19 @@ impl DrawerStyle {
 
 ```rust
 impl ModalHeaderStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> ModalHeaderStyleBuilder
 }
 ```
 
 | メソッド | 説明 |
 | --- | --- |
-| `from_theme` | `set_theme` で設定したテーマが、`Ui` のライトまたはダークに合わせて返す見た目。 |
+| `builder` | テーマの見た目。選ぶものはない。 |
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |
 | `title` | `super::text::TextStyle` | タイトル文字のスタイル。 |
 | `close_button` | `super::icon_button::IconButtonStyle` | 閉じるボタンのスタイル。 |
-| `gap` | `f32` | タイトルと閉じるボタンの間隔。 |
+| `item_spacing` | `f32` | タイトルと閉じるボタンの間隔。 |
 
 ## アクセシビリティ
 

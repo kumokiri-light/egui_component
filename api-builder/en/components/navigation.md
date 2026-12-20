@@ -51,7 +51,7 @@ impl NavigationItem {
 | `new` | An item with this text. |
 | `current` | Marks it as the current page or location. |
 | `current_kind` | How screen readers announce the current item: page, location or step. |
-| `style` | How it looks; `NavigationItemStyle::from_theme` by default. |
+| `style` | How it looks; `NavigationItemStyle::builder().build(ui)` by default. |
 
 A minimal example:
 
@@ -70,25 +70,30 @@ pub fn navigation(ui: &mut Ui, page: &mut usize) {
 
 ## Style
 
-A style is plain data. `from_theme` builds it from the theme set with `egui_component::set_theme`, light or dark as the `Ui` is; every field is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`, and pass it to `.style()`.
+A style is plain data. `XStyle::builder()` takes the choices a style is made from, such as a variant, a size and a color, each with a default, and `build(ui)` resolves them against the theme set with `egui_component::set_theme`, light or dark as the `Ui` is. Every field of the result is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::builder().build(ui) }`, and pass it to `.style()`.
 
 ### `NavigationItemStyle`
 
 ```rust
 impl NavigationItemStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> NavigationItemStyleBuilder
+}
+
+impl NavigationItemStyleBuilder {
+    pub fn build(self, ui: &Ui) -> NavigationItemStyle
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | The look the theme set with `set_theme` gives, for the `Ui`'s light or dark mode. |
+| `builder` | The theme's look, with no choices to make. |
+| `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
 | --- | --- | --- |
 | `focus_ring` | `FocusRing` | The ring drawn while it has keyboard focus. |
-| `height` | `f32` | Height of an item. |
-| `padding_x` | `f32` | Space left and right of the text. |
+| `min_height` | `f32` | Height, or more when the content and `inner_margin` need it. |
+| `inner_margin` | `egui::Margin` | Space between the edge and the content; top and bottom count only when they make it taller than `min_height`. |
 | `corner_radius` | `CornerRadius` | Corner rounding. |
 | `text` | `text::TextStyle` | Style of the text. |
 | `selected_fill` | `Color32` | Background of the current item. |

@@ -16,7 +16,7 @@
     <!-- e-for repeats a choice per row and :value takes the row's value, like <option v-for>.
          picked_project is an Option<String> model: None shows the placeholder. -->
     <layout main_dir="left_to_right" item_spacing.x="8.0" cross_align="center">
-        <select e-model="picked_project" placeholder="Pick a project" width="240.0" :is_invalid="!has_picked_project">
+        <select e-model="picked_project" hint_text="Pick a project" width="240.0" :invalid="!has_picked_project">
             <choice e-for="p in projects" :value="p.name">{{ p.name }} ({{ p.open }} open)</choice>
         </select>
         <button size="sm" variant="ghost" :disabled="!has_picked_project" @click="clear_picked_project">Clear</button>
@@ -28,9 +28,9 @@
 
 `select` 使用 Rust `select` 组件，通过 `e-model` 编辑 `String` 或 `Option<String>` `model`。选项和 `segmented_control` 一样写成 `<choice>`：`value` 是选中时写入的值，文字是标签。
 
-`choice` 可以像 `Vue` 的 `<option v-for>` 一样用 `e-for` 重复，并用 `:value` 取这一行的值；也可以用 `e-if` 按条件显示，或放进 `<template>` 分组。触发器显示选中项的标签；`model` 与所有选项都不匹配或为 `None` 时，显示 `placeholder`。
+`choice` 可以像 `Vue` 的 `<option v-for>` 一样用 `e-for` 重复，并用 `:value` 取这一行的值；也可以用 `e-if` 按条件显示，或放进 `<template>` 分组。触发器显示选中项的标签；`model` 与所有选项都不匹配或为 `None` 时，显示 `hint_text`。
 
-`size`、`color`、`width` 和 `popup_max_height` 设置样式，`disabled` 和 `is_invalid` 设置状态，`aria_label` 为它提供读屏器读出的名称。常量 `value` 重复会在加载时报错；循环产生的重复在绘制时报告，只保留第一个。
+`size`、`color`、`width` 和 `popup_max_height` 设置样式，`disabled` 和 `invalid` 设置状态，`aria_label` 为它提供读屏器读出的名称。常量 `value` 重复会在加载时报错；循环产生的重复在绘制时报告，只保留第一个。
 
 ## 属性
 
@@ -44,9 +44,9 @@
 | `color` | 色阶，例如 `$theme.colors.green` | `primary` | 上色。 |
 | `width` | 长度（`f32`） | 按内容决定 | 固定宽度。 |
 | `popup_max_height` | 长度（`f32`） | `200.0` | 超过这个高度时弹出层滚动。 |
-| `placeholder` | 文字，可插值 | 无 | 没有内容时显示。 |
+| `hint_text` | 文字，可插值 | 无 | 没有内容时显示。 |
 | `disabled` | `bool` | `false` | 不响应输入，并画成变暗的样子。 |
-| `is_invalid` | `bool` | `false` | 画出无效边框，并告诉屏幕阅读器值无效。 |
+| `invalid` | `bool` | `false` | 画出无效边框，并告诉屏幕阅读器值无效。 |
 | `aria_label` | 文字，可插值 | 无 | 屏幕阅读器读出的名称；不会画出来。 |
 
 ### 绑定
@@ -61,19 +61,19 @@
 
 | 字段 | 类型 |
 | --- | --- |
-| `height` | 长度（`f32`） |
-| `padding_x` | 长度（`f32`） |
+| `min_height` | 长度（`f32`） |
+| `inner_margin` (`.left` `.right` `.top` `.bottom`) | 边距（`i8`，-128 到 127） |
 | `corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |
 | `text_size` | 长度（`f32`） |
 | `icon_size` | 长度（`f32`） |
-| `gap` | 长度（`f32`） |
+| `icon_spacing` | 长度（`f32`） |
 | `palette.fill` | `$theme` 颜色 |
 | `palette.hover_fill` | `$theme` 颜色 |
 | `palette.focus_fill` | `$theme` 颜色 |
 | `palette.text_color` | `$theme` 颜色 |
-| `palette.placeholder_color` | `$theme` 颜色 |
-| `palette.border_stroke.width` | 长度（`f32`） |
-| `palette.border_stroke.color` | `$theme` 颜色 |
+| `palette.hint_text_color` | `$theme` 颜色 |
+| `palette.stroke.width` | 长度（`f32`） |
+| `palette.stroke.color` | `$theme` 颜色 |
 | `palette.hover_stroke.width` | 长度（`f32`） |
 | `palette.hover_stroke.color` | `$theme` 颜色 |
 | `palette.focus_stroke.width` | 长度（`f32`） |

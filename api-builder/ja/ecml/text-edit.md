@@ -4,16 +4,16 @@ String の model にバインドする 1 行または複数行の入力欄。
 
 ```ecml
 <layout item_spacing.y="8.0">
-    <text_edit id="name" e-model="name" placeholder="Your name" width="260.0" />
-    <text_edit e-model="name" variant="subtle" size="sm" width="260.0" placeholder="Same model, subtle" />
-    <text_edit e-model="name" variant="flushed" :disabled="!enabled" width="260.0" placeholder="Enabled by the switch" />
+    <text_edit id="name" e-model="name" hint_text="Your name" width="260.0" />
+    <text_edit e-model="name" variant="subtle" size="sm" width="260.0" hint_text="Same model, subtle" />
+    <text_edit e-model="name" variant="flushed" :disabled="!enabled" width="260.0" hint_text="Enabled by the switch" />
     <text_edit e-model="name" :read_only="!enabled" color="$theme.colors.green" width="260.0"
-               placeholder="Read-only while the switch is off" />
-    <text_edit e-model="name" input_type="password" width="260.0" placeholder="Password" />
-    <text_edit e-model="name" is_invalid width="260.0" placeholder="Invalid" />
+               hint_text="Read-only while the switch is off" />
+    <text_edit e-model="name" password width="260.0" hint_text="Password" />
+    <text_edit e-model="name" invalid width="260.0" hint_text="Invalid" />
     <!-- multiline shows at least rows lines and grows to max_rows, then scrolls. -->
-    <text_edit id="notes" e-model="notes" multiline rows="2" max_rows="4" width="260.0"
-               placeholder="Notes" aria_label="Notes" />
+    <text_edit id="notes" e-model="notes" multiline desired_rows="2" max_rows="4" width="260.0"
+               hint_text="Notes" aria_label="Notes" />
     <layout main_dir="left_to_right" item_spacing.x="8.0" cross_align="center">
         <switch e-model="enabled" />
         <text>Hello, {{ name }}</text>
@@ -23,19 +23,19 @@ String の model にバインドする 1 行または複数行の入力欄。
 
 ## 使い方
 
-`text_edit` は `e-model` で `String` の `model` を編集し、`size`、`variant`（`subtle`、`outline`、`flushed`）、`color`（`$theme.colors.red` のようなカラースケール）、`width`、`placeholder`、`disabled`、`read_only`、`is_invalid` を受け付けます。
+`text_edit` は `e-model` で `String` の `model` を編集し、`size`、`variant`（`subtle`、`outline`、`flushed`）、`color`（`$theme.colors.red` のようなカラースケール）、`width`、`hint_text`、`disabled`、`read_only`、`invalid` を受け付けます。
 
-読み取り専用の入力欄はフォーカス、選択、コピーができますが、編集はできず、イベントも発火しません。`is_invalid` は `select` と同じく赤い無効状態の枠線を描き、値が無効であることをスクリーンリーダーに伝えます。
+読み取り専用の入力欄はフォーカス、選択、コピーができますが、編集はできず、イベントも発火しません。`invalid` は `select` と同じく赤い無効状態の枠線を描き、値が無効であることをスクリーンリーダーに伝えます。
 
-`input_type="password"` はテキストを隠し、表示切り替えボタンを追加します。`password_toggle_aria_label` でそのボタンのスクリーンリーダー向けの名前をローカライズできます（既定は "`Show` `password`"）。
+`password` はテキストを隠し、表示切り替えボタンを追加します。`password_toggle_aria_label` でそのボタンのスクリーンリーダー向けの名前をローカライズできます（既定は "`Show` `password`"）。
 
-`size`、`variant`、`color`、`disabled`、`read_only`、`is_invalid`、`input_type` はコロンを付けても使えます。`placeholder` と切り替えボタンの名前は補間に対応しています。`width` を指定しない場合は利用可能な幅を使います。
+`size`、`variant`、`color`、`disabled`、`read_only`、`invalid`、`password` はコロンを付けても使えます。`hint_text` と切り替えボタンの名前は補間に対応しています。`width` を指定しない場合は利用可能な幅を使います。
 
 `@submit`、`@cancel`、`@blur`、`autofocus` にも対応しています。下の「イベント」を参照してください。`multiline` を付けると複数行の入力欄になります。
 
-`rows` は最低限表示する行数（既定は 4）、`max_rows` は枠内でスクロールし始めるまでに伸びる行数です（既定は 5、`none` で無制限）。`input_type` と `@submit` は単一行のみです。見えるラベルがない場合は、`aria_label` でスクリーンリーダー向けの名前を付けます。
+`desired_rows` は最低限表示する行数（既定は 4）、`max_rows` は枠内でスクロールし始めるまでに伸びる行数です（既定は 5、`none` で無制限）。`password` と `@submit` は単一行のみです。見えるラベルがない場合は、`aria_label` でスクリーンリーダー向けの名前を付けます。
 
-`placeholder` は入力すると消えるので名前の代わりにはなりません。編集可能なコントロールには明示的な `id` を付けると、テンプレートを編集してもフォーカスとカーソルが保たれます。
+`hint_text` は入力すると消えるので名前の代わりにはなりません。編集可能なコントロールには明示的な `id` を付けると、テンプレートを編集してもフォーカスとカーソルが保たれます。
 
 ## イベント
 
@@ -49,7 +49,7 @@ String の model にバインドする 1 行または複数行の入力欄。
 
 ```ecml
 <layout item_spacing.y="8.0">
-    <text_edit id="event_name" e-model="name" width="300.0" placeholder="Type, then press Enter, Escape or Tab"
+    <text_edit id="event_name" e-model="name" width="300.0" hint_text="Type, then press Enter, Escape or Tab"
                @submit="submitted" @cancel="cancelled" @blur="blurred" />
     <text>{{ last_event }}</text>
     <layout main_dir="left_to_right" item_spacing.x="8.0" cross_align="center">
@@ -57,7 +57,7 @@ String の model にバインドする 1 行または複数行の入力欄。
         <text>Show a field with autofocus</text>
     </layout>
     <text_edit e-if="show_focus" id="autofocus" e-model="name" width="300.0" autofocus="true"
-               placeholder="Focused as soon as it appears" />
+               hint_text="Focused as soon as it appears" />
 </layout>
 ```
 
@@ -73,15 +73,15 @@ String の model にバインドする 1 行または複数行の入力欄。
 | `variant` | `subtle`、`outline`、`flushed` | `outline` | 見た目のプリセット。 |
 | `color` | `$theme.colors.green` などのカラースケール | `primary` | 色を付ける。 |
 | `width` | 長さ（`f32`） | 使える幅 | 固定幅。 |
-| `placeholder` | 文字、補間可 | なし | 何も入っていないときに表示する。 |
+| `hint_text` | 文字、補間可 | なし | 何も入っていないときに表示する。 |
 | `disabled` | `bool` | `false` | 入力を受け付けず、薄く描く。 |
 | `read_only` | `bool` | `false` | フォーカス、選択、コピーはできるが編集はできない。イベントは発生しない。 |
-| `is_invalid` | `bool` | `false` | 無効な値の枠線を描き、スクリーンリーダーに値が無効だと伝える。 |
-| `input_type` | `text`、`password` | `text` | `password` は文字を隠し、表示ボタンを付ける。1 行のみ。 |
+| `invalid` | `bool` | `false` | 無効な値の枠線を描き、スクリーンリーダーに値が無効だと伝える。 |
+| `password` | `bool` | `false` | 文字を隠し、表示ボタンを付ける。1 行のみ。 |
 | `password_toggle_aria_label` | 文字、補間可 | `Show password` | 表示ボタンのスクリーンリーダー用の名前。 |
 | `aria_label` | 文字、補間可 | なし | スクリーンリーダー用の名前。描画はされない。 |
 | `multiline` | 属性名だけ、または `true`、`false` | `false` | 複数行。Enter で改行する。 `:` 形式は使えない。 |
-| `rows` | 1 以上の整数 | `4` | 複数行の入力欄が最低限表示する行数。 |
+| `desired_rows` | 1 以上の整数 | `4` | 複数行の入力欄が最低限表示する行数。 |
 | `max_rows` | 整数、または `none` | `5` | 複数行の入力欄がスクロールし始めるまでに伸びる行数。 |
 | `autofocus` | `true`、`false` | `false` | 表示されたときにフォーカスを取る。 `:` 形式は使えない。 |
 
@@ -105,17 +105,17 @@ String の model にバインドする 1 行または複数行の入力欄。
 
 | フィールド | 型 |
 | --- | --- |
-| `padding_x` | 長さ（`f32`） |
-| `height` | 長さ（`f32`） |
+| `inner_margin` (`.left` `.right` `.top` `.bottom`) | 余白（`i8`、-128〜127） |
+| `min_height` | 長さ（`f32`） |
 | `corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
 | `text_size` | 長さ（`f32`） |
 | `palette.fill` | `$theme` の色 |
 | `palette.hover_fill` | `$theme` の色 |
 | `palette.focus_fill` | `$theme` の色 |
 | `palette.text_color` | `$theme` の色 |
-| `palette.placeholder_color` | `$theme` の色 |
-| `palette.border_stroke.width` | 長さ（`f32`） |
-| `palette.border_stroke.color` | `$theme` の色 |
+| `palette.hint_text_color` | `$theme` の色 |
+| `palette.stroke.width` | 長さ（`f32`） |
+| `palette.stroke.color` | `$theme` の色 |
 | `palette.hover_stroke.width` | 長さ（`f32`） |
 | `palette.hover_stroke.color` | `$theme` の色 |
 | `palette.focus_stroke.width` | 長さ（`f32`） |

@@ -7,9 +7,9 @@ pub fn preview(ui: &mut egui::Ui) {
     ui.set_width(220.0);
     let heading = TextStyle {
         size: egui_component::theme::current(ui).text_size.md,
-        ..TextStyle::from_theme(ui, TextVariant::Body)
+        ..TextStyle::builder().build(ui)
     };
-    let framed = ScrollAreaStyle::from_theme(ui, true);
+    let framed = ScrollAreaStyle::builder().framed(true).build(ui);
     ScrollArea::vertical()
         .id_salt("tags")
         .style(framed)
@@ -54,7 +54,7 @@ impl ScrollArea {
 | `horizontal` | An area that scrolls left and right. |
 | `both` | An area that scrolls both ways. |
 | `id_salt` | Tells scroll areas in the same `Ui` apart and keeps the scroll position. |
-| `style` | How it looks. `from_theme` gives the theme's look; change any field before passing it in. |
+| `style` | How it looks. `XStyle::builder().build(ui)` gives the theme's look; change any field before passing it in. |
 | `max_height` | Grows at most to this height; the space left by default. |
 | `min_height` | Smallest height. |
 | `auto_shrink` | Whether each axis shrinks to fit small content. |
@@ -94,19 +94,26 @@ pub fn scroll_area(ui: &mut Ui) {
 
 ## Style
 
-A style is plain data. `from_theme` builds it from the theme set with `egui_component::set_theme`, light or dark as the `Ui` is; every field is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`, and pass it to `.style()`.
+A style is plain data. `XStyle::builder()` takes the choices a style is made from, such as a variant, a size and a color, each with a default, and `build(ui)` resolves them against the theme set with `egui_component::set_theme`, light or dark as the `Ui` is. Every field of the result is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::builder().build(ui) }`, and pass it to `.style()`.
 
 ### `ScrollAreaStyle`
 
 ```rust
 impl ScrollAreaStyle {
-    pub fn from_theme(ui: &Ui, framed: bool) -> Self
+    pub fn builder() -> ScrollAreaStyleBuilder
+}
+
+impl ScrollAreaStyleBuilder {
+    pub fn framed(mut self, framed: bool) -> Self
+    pub fn build(self, ui: &Ui) -> ScrollAreaStyle
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | A plain viewport, or one inside the theme's card frame when `framed`. |
+| `builder` | A plain viewport, or one inside the theme's card frame when `framed`. |
+| `framed` | Inside the theme's card frame with a little padding; a plain viewport unless set. |
+| `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
 | --- | --- | --- |

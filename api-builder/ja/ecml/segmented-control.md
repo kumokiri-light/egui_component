@@ -68,12 +68,12 @@
 | `selected.palette.text_color` | `$theme` の色 |
 | `selected.palette.stroke.width` | 長さ（`f32`） |
 | `selected.palette.stroke.color` | `$theme` の色 |
-| `selected.metrics.height` | 長さ（`f32`） |
-| `selected.metrics.padding_x` | 長さ（`f32`） |
+| `selected.metrics.min_height` | 長さ（`f32`） |
+| `selected.metrics.inner_margin` (`.left` `.right` `.top` `.bottom`) | 余白（`i8`、-128〜127） |
 | `selected.metrics.text_size` | 長さ（`f32`） |
 | `selected.metrics.icon_size` | 長さ（`f32`） |
 | `selected.metrics.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
-| `selected.metrics.gap` | 長さ（`f32`） |
+| `selected.metrics.icon_spacing` | 長さ（`f32`） |
 | `selected.font_weight` | `medium` などのフォントウェイト |
 | `unselected.palette.fill` | `$theme` の色 |
 | `unselected.palette.hover_fill` | `$theme` の色 |
@@ -81,19 +81,19 @@
 | `unselected.palette.text_color` | `$theme` の色 |
 | `unselected.palette.stroke.width` | 長さ（`f32`） |
 | `unselected.palette.stroke.color` | `$theme` の色 |
-| `unselected.metrics.height` | 長さ（`f32`） |
-| `unselected.metrics.padding_x` | 長さ（`f32`） |
+| `unselected.metrics.min_height` | 長さ（`f32`） |
+| `unselected.metrics.inner_margin` (`.left` `.right` `.top` `.bottom`) | 余白（`i8`、-128〜127） |
 | `unselected.metrics.text_size` | 長さ（`f32`） |
 | `unselected.metrics.icon_size` | 長さ（`f32`） |
 | `unselected.metrics.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
-| `unselected.metrics.gap` | 長さ（`f32`） |
+| `unselected.metrics.icon_spacing` | 長さ（`f32`） |
 | `unselected.font_weight` | `medium` などのフォントウェイト |
 | `track_fill` | `$theme` の色 |
 | `track_stroke.width` | 長さ（`f32`） |
 | `track_stroke.color` | `$theme` の色 |
 | `track_corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
-| `track_padding` | 長さ（`f32`） |
-| `gap` | 長さ（`f32`） |
+| `track_inner_margin` (`.left` `.right` `.top` `.bottom`) | 余白（`i8`、-128〜127） |
+| `item_spacing` | 長さ（`f32`） |
 
 
 

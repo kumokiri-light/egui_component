@@ -4,10 +4,10 @@
 
 ```rust
 pub fn preview(ui: &mut egui::Ui) {
-    let outline = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, ButtonSize::Md);
+    let outline = ButtonStyle::builder().variant(ButtonVariant::Outline).build(ui);
     let muted = TextStyle {
         color: egui_component::theme::current(ui).colors.gray.l6,
-        ..TextStyle::from_theme(ui, TextVariant::Body)
+        ..TextStyle::builder().build(ui)
     };
     with_state(ui, false, |ui, open: &mut bool| {
         if ui.add(Button::new("Edit profile").style(outline)).clicked() {
@@ -60,7 +60,7 @@ impl<'a> Dialog<'a> {
 | 方法 | 说明 |
 | --- | --- |
 | `new` | 带这个 id 的对话框；id 必须唯一，并且每帧保持不变。 |
-| `style` | 外观。`from_theme` 给出主题的外观；传入前可以改任意字段。 |
+| `style` | 外观。`XStyle::builder().build(ui)` 给出主题的外观；传入前可以改任意字段。 |
 | `width` | 内容宽度；默认 400，`0.0` 按内容决定。 |
 | `height` | 内容高度；默认 `0.0`，按内容决定，最高到屏幕高度。 |
 | `open` | `bool` 为 `true` 时显示，被请求关闭时设为 `false`。不设置时总是显示，只报告关闭请求。 |
@@ -96,19 +96,24 @@ pub fn dialog(ui: &mut Ui, open: &mut bool) {
 
 ## 样式
 
-样式是普通数据。`from_theme` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题构建它；所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`，再传给 `.style()`。
+样式是普通数据。`XStyle::builder()` 接收构成样式的选项，比如变体、尺寸和颜色，每项都有默认值；`build(ui)` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题解析出样式。结果的所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::builder().build(ui) }`，再传给 `.style()`。
 
 ### `DialogStyle`
 
 ```rust
 impl DialogStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> DialogStyleBuilder
+}
+
+impl DialogStyleBuilder {
+    pub fn build(self, ui: &Ui) -> DialogStyle
 }
 ```
 
 | 方法 | 说明 |
 | --- | --- |
-| `from_theme` | 用 `set_theme` 设置的主题，按 `Ui` 当前的浅色或深色模式给出的外观。 |
+| `builder` | 主题的外观，没有可选项。 |
+| `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
@@ -120,19 +125,19 @@ impl DialogStyle {
 
 ```rust
 impl ModalHeaderStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> ModalHeaderStyleBuilder
 }
 ```
 
 | 方法 | 说明 |
 | --- | --- |
-| `from_theme` | 用 `set_theme` 设置的主题，按 `Ui` 当前的浅色或深色模式给出的外观。 |
+| `builder` | 主题的外观，没有可选项。 |
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `title` | `super::text::TextStyle` | 标题文字的样式。 |
 | `close_button` | `super::icon_button::IconButtonStyle` | 关闭按钮的样式。 |
-| `gap` | `f32` | 标题和关闭按钮之间的间距。 |
+| `item_spacing` | `f32` | 标题和关闭按钮之间的间距。 |
 
 ## 无障碍
 

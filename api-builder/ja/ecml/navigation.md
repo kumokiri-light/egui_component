@@ -60,8 +60,8 @@
 
 | フィールド | 型 |
 | --- | --- |
-| `height` | 長さ（`f32`） |
-| `padding_x` | 長さ（`f32`） |
+| `min_height` | 長さ（`f32`） |
+| `inner_margin` (`.left` `.right` `.top` `.bottom`) | 余白（`i8`、-128〜127） |
 | `corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
 | `selected_fill` | `$theme` の色 |
 | `hover_fill` | `$theme` の色 |

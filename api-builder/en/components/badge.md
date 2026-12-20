@@ -6,12 +6,12 @@ A small rounded label for a status, a count or a version. Three variants in one 
 pub fn preview(ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
         ui.add(Badge::new("Badge"));
-        let surface = BadgeStyle::from_theme(ui, BadgeVariant::Surface, None);
+        let surface = BadgeStyle::builder().build(ui);
         ui.add(Badge::new("Secondary").style(surface));
         let red = egui_component::theme::current(ui).colors.red;
-        let destructive = BadgeStyle::from_theme(ui, BadgeVariant::Surface, Some(red));
+        let destructive = BadgeStyle::builder().color(red).build(ui);
         ui.add(Badge::new("Destructive").style(destructive));
-        let outline = BadgeStyle::from_theme(ui, BadgeVariant::Outline, None);
+        let outline = BadgeStyle::builder().variant(BadgeVariant::Outline).build(ui);
         ui.add(Badge::new("Outline").style(outline));
     });
 }
@@ -24,9 +24,9 @@ An icon can sit on either side of the text.
 ```rust
 pub fn icons(ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
-        let surface = BadgeStyle::from_theme(ui, BadgeVariant::Surface, None);
+        let surface = BadgeStyle::builder().build(ui);
         ui.add(Badge::new("Verified").style(surface).icon_left(lucide::BADGE_CHECK));
-        let outline = BadgeStyle::from_theme(ui, BadgeVariant::Outline, None);
+        let outline = BadgeStyle::builder().variant(BadgeVariant::Outline).build(ui);
         ui.add(Badge::new("Bookmark").style(outline).icon_right(lucide::BOOKMARK));
     });
 }
@@ -41,9 +41,9 @@ pub fn loading(ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
         // The spinner takes the place of the icon on its side.
         let red = egui_component::theme::current(ui).colors.red;
-        let style = BadgeStyle::from_theme(ui, BadgeVariant::Surface, Some(red));
+        let style = BadgeStyle::builder().color(red).build(ui);
         ui.add(Badge::new("Deleting").style(style).loading(true));
-        let surface = BadgeStyle::from_theme(ui, BadgeVariant::Surface, None);
+        let surface = BadgeStyle::builder().build(ui);
         let generating = Badge::new("Generating").style(surface).loading(true);
         ui.add(generating.spinner_side(Side::End));
     });
@@ -52,14 +52,14 @@ pub fn loading(ui: &mut egui::Ui) {
 
 ## Colors
 
-`BadgeStyle::from_theme(ui, BadgeVariant::Surface, Some(colors.blue))` takes a color scale from the theme.
+`BadgeStyle::builder().color(colors.blue).build(ui)` takes a color scale from the theme.
 
 ```rust
 pub fn colors(ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
         let colors = egui_component::theme::current(ui).colors;
         for (name, color) in [("Blue", colors.blue), ("Green", colors.green), ("Red", colors.red)] {
-            let style = BadgeStyle::from_theme(ui, BadgeVariant::Surface, Some(color));
+            let style = BadgeStyle::builder().color(color).build(ui);
             ui.add(Badge::new(name).style(style));
         }
     });
@@ -90,7 +90,7 @@ impl<'a> Badge<'a> {
 | Method | Description |
 | --- | --- |
 | `new` | A badge with this text. |
-| `style` | How it looks. `from_theme` gives the theme's look; change any field before passing it in. |
+| `style` | How it looks. `XStyle::builder().build(ui)` gives the theme's look; change any field before passing it in. |
 | `icon_left` | Icon before the text. |
 | `icon_right` | Icon after the text. |
 | `loading` | Shows a spinner in place of an icon. |
@@ -103,36 +103,48 @@ A minimal example:
 ```rust
 pub fn badge(ui: &mut Ui) {
     let green = egui_component::theme::current(ui).colors.green;
-    let style = BadgeStyle::from_theme(ui, BadgeVariant::Solid, Some(green));
+    let style = BadgeStyle::builder()
+        .variant(BadgeVariant::Solid)
+        .color(green)
+        .build(ui);
     ui.add(Badge::new("Active").style(style));
 }
 ```
 
 ## Style
 
-A style is plain data. `from_theme` builds it from the theme set with `egui_component::set_theme`, light or dark as the `Ui` is; every field is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`, and pass it to `.style()`.
+A style is plain data. `XStyle::builder()` takes the choices a style is made from, such as a variant, a size and a color, each with a default, and `build(ui)` resolves them against the theme set with `egui_component::set_theme`, light or dark as the `Ui` is. Every field of the result is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::builder().build(ui) }`, and pass it to `.style()`.
 
 ### `BadgeStyle`
 
 ```rust
 impl BadgeStyle {
-    pub fn from_theme(ui: &Ui, variant: BadgeVariant, color: Option<Color>) -> Self
+    pub fn builder() -> BadgeStyleBuilder
+}
+
+impl BadgeStyleBuilder {
+    pub fn variant(mut self, variant: BadgeVariant) -> Self
+    pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn build(self, ui: &Ui) -> BadgeStyle
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | The theme's badge in a variant and color; without a color it takes the foreground and grays. |
+| `builder` | The theme's badge in a variant and color; without a color it takes the foreground and grays. |
+| `variant` | Which variant. |
+| `color` | A color scale from the theme, such as `colors.red`, or `None` for the default. |
+| `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
 | --- | --- | --- |
 | `palette` | `BadgePalette` | Background, text and border colors for each state. |
-| `height` | `f32` | Height. |
-| `padding_x` | `f32` | Space left and right of the content. |
+| `min_height` | `f32` | Height, or more when the content and `inner_margin` need it. |
+| `inner_margin` | `egui::Margin` | Space between the edge and the content; top and bottom count only when they make it taller than `min_height`. |
 | `text_size` | `f32` | Text size. |
 | `font_weight` | `FontWeight` | Weight of the text. |
 | `icon_size` | `f32` | Size of the icons. |
-| `gap` | `f32` | Space between the icon and the text. |
+| `icon_spacing` | `f32` | Space between the icon and the text. |
 | `corner_radius` | `CornerRadius` | Corner rounding. |
 | `focus_ring` | `FocusRing` | The ring drawn while it has keyboard focus. |
 

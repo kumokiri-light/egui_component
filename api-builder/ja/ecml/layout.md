@@ -56,7 +56,7 @@ egui の Layout：子要素の方向、揃え、折り返し、間隔。
     <!-- The parent centers a layout capped by max_width; the input inside fills it. -->
     <layout cross_align="center">
         <layout max_width="320.0">
-            <text_edit e-model="name" placeholder="At most 320 points wide" />
+            <text_edit e-model="name" hint_text="At most 320 points wide" />
         </layout>
     </layout>
 </layout>

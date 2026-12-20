@@ -37,7 +37,7 @@ impl<'a> IconMenuButton<'a> {
 | --- | --- |
 | `new` | 最初がメインのアイコン、続いてメニューのアイコン。 |
 | `id_salt` | メニューに名前を付け、`popup_id` で見つけられるようにする。 |
-| `style` | 見た目。`from_theme` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
+| `style` | 見た目。`XStyle::builder().build(ui)` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
 | `menu_handle_aria_label` | メニューハンドルをスクリーンリーダーが読む名前。 |
 | `close_behavior` | ポップアップが閉じるタイミング。既定ではクリックで閉じる。 |
 | `popup_id` | この `Ui` の `id_salt` を付けたボタンのメニューの id。 |
@@ -77,26 +77,31 @@ impl<'a> IconWithTooltip<'a> {
 
 ## スタイル
 
-スタイルはただのデータ。`from_theme` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて作る。フィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }` でどれでも変更し、`.style()` に渡す。
+スタイルはただのデータ。`XStyle::builder()` はバリアント、サイズ、色などスタイルを決める選択肢を受け取り、それぞれに既定値がある。`build(ui)` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせてそれらを解決する。結果のフィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::builder().build(ui) }` でどれでも変更し、`.style()` に渡す。
 
 ### `IconMenuButtonStyle`
 
 ```rust
 impl IconMenuButtonStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> IconMenuButtonStyleBuilder
+}
+
+impl IconMenuButtonStyleBuilder {
+    pub fn build(self, ui: &Ui) -> IconMenuButtonStyle
 }
 ```
 
 | メソッド | 説明 |
 | --- | --- |
-| `from_theme` | `set_theme` で設定したテーマが、`Ui` のライトまたはダークに合わせて返す見た目。 |
+| `builder` | テーマの見た目。選ぶものはない。 |
+| `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |
 | `button` | `icon_button::IconButtonStyle` | メインのアイコンボタンのスタイル。 |
 | `menu` | `MenuStyle` | メニューのスタイル。 |
 | `tooltip` | `tooltip::TooltipStyle` | ツールチップのスタイル。 |
-| `gap` | `f32` | ボタンとメニューハンドルの間隔。 |
+| `item_spacing` | `f32` | ボタンとメニューハンドルの間隔。 |
 | `menu_handle_width` | `f32` | メニューを開くハンドルの幅。 |
 | `menu_handle_icon_size` | `f32` | ハンドルの矢印のサイズ。 |
 

@@ -30,7 +30,7 @@ impl<'t> Code<'t> {
     pub fn new(code: &'t mut dyn TextBuffer, language: impl Into<String>) -> Self
     pub fn style(mut self, style: CodeStyle) -> Self
     pub fn selectable(mut self, selectable: bool) -> Self
-    pub fn rows(mut self, rows: usize) -> Self
+    pub fn desired_rows(mut self, desired_rows: usize) -> Self
     pub fn aria_label(mut self, label: impl Into<String>) -> Self
 }
 ```
@@ -38,9 +38,9 @@ impl<'t> Code<'t> {
 | 方法 | 说明 |
 | --- | --- |
 | `new` | 显示某种语言的代码，例如 `"rust"` 或 `"rs"`；`String` 可编辑，`&str` 只显示。 |
-| `style` | 外观。`from_theme` 给出主题的外观；传入前可以改任意字段。 |
+| `style` | 外观。`XStyle::builder().build(ui)` 给出主题的外观；传入前可以改任意字段。 |
 | `selectable` | 只显示的代码能否选中复制；默认可以。 |
-| `rows` | 编辑器至少显示的行数。 |
+| `desired_rows` | 编辑器至少显示的行数。 |
 | `aria_label` | 编辑器给屏幕阅读器读的名称。 |
 
 最小示例：
@@ -48,25 +48,30 @@ impl<'t> Code<'t> {
 ```rust
 pub fn code(ui: &mut Ui, source: &mut String) {
     // A `String` is edited; pass `&mut "..."` for code that only shows.
-    ui.add(Code::new(source, "rust").rows(6));
+    ui.add(Code::new(source, "rust").desired_rows(6));
 }
 ```
 
 ## 样式
 
-样式是普通数据。`from_theme` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题构建它；所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`，再传给 `.style()`。
+样式是普通数据。`XStyle::builder()` 接收构成样式的选项，比如变体、尺寸和颜色，每项都有默认值；`build(ui)` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题解析出样式。结果的所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::builder().build(ui) }`，再传给 `.style()`。
 
 ### `CodeStyle`
 
 ```rust
 impl CodeStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> CodeStyleBuilder
+}
+
+impl CodeStyleBuilder {
+    pub fn build(self, ui: &Ui) -> CodeStyle
 }
 ```
 
 | 方法 | 说明 |
 | --- | --- |
-| `from_theme` | 主题的代码：正文字号，高亮随浅色或深色模式变化。 |
+| `builder` | 主题的代码：正文字号，高亮随浅色或深色模式变化。 |
+| `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |

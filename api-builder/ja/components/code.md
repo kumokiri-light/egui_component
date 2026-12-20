@@ -30,7 +30,7 @@ impl<'t> Code<'t> {
     pub fn new(code: &'t mut dyn TextBuffer, language: impl Into<String>) -> Self
     pub fn style(mut self, style: CodeStyle) -> Self
     pub fn selectable(mut self, selectable: bool) -> Self
-    pub fn rows(mut self, rows: usize) -> Self
+    pub fn desired_rows(mut self, desired_rows: usize) -> Self
     pub fn aria_label(mut self, label: impl Into<String>) -> Self
 }
 ```
@@ -38,9 +38,9 @@ impl<'t> Code<'t> {
 | メソッド | 説明 |
 | --- | --- |
 | `new` | `"rust"` や `"rs"` などの言語のコードを表示する。`String` は編集でき、`&str` は表示だけ。 |
-| `style` | 見た目。`from_theme` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
+| `style` | 見た目。`XStyle::builder().build(ui)` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
 | `selectable` | 表示だけのコードを選択してコピーできるか。既定でできる。 |
-| `rows` | エディターが最低限表示する行数。 |
+| `desired_rows` | エディターが最低限表示する行数。 |
 | `aria_label` | エディターをスクリーンリーダーが読む名前。 |
 
 最小の例：
@@ -48,25 +48,30 @@ impl<'t> Code<'t> {
 ```rust
 pub fn code(ui: &mut Ui, source: &mut String) {
     // A `String` is edited; pass `&mut "..."` for code that only shows.
-    ui.add(Code::new(source, "rust").rows(6));
+    ui.add(Code::new(source, "rust").desired_rows(6));
 }
 ```
 
 ## スタイル
 
-スタイルはただのデータ。`from_theme` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて作る。フィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }` でどれでも変更し、`.style()` に渡す。
+スタイルはただのデータ。`XStyle::builder()` はバリアント、サイズ、色などスタイルを決める選択肢を受け取り、それぞれに既定値がある。`build(ui)` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせてそれらを解決する。結果のフィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::builder().build(ui) }` でどれでも変更し、`.style()` に渡す。
 
 ### `CodeStyle`
 
 ```rust
 impl CodeStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> CodeStyleBuilder
+}
+
+impl CodeStyleBuilder {
+    pub fn build(self, ui: &Ui) -> CodeStyle
 }
 ```
 
 | メソッド | 説明 |
 | --- | --- |
-| `from_theme` | テーマのコード：本文の文字サイズ。ハイライトはライトとダークに合わせる。 |
+| `builder` | テーマのコード：本文の文字サイズ。ハイライトはライトとダークに合わせる。 |
+| `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |

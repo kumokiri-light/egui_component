@@ -5,7 +5,7 @@ A compact action with an icon and customizable interaction states.
 ```rust
 pub fn preview(ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
-        let style = |ui: &egui::Ui, variant| IconButtonStyle::from_theme(ui, variant, None, ButtonSize::Md);
+        let style = |ui: &egui::Ui, variant| IconButtonStyle::builder().variant(variant).build(ui);
         ui.add(IconButton::new(lucide::PLUS, "Add"));
         ui.add(IconButton::new(lucide::PENCIL, "Edit").style(style(ui, ButtonVariant::Surface)));
         ui.add(IconButton::new(lucide::SHARE, "Share").style(style(ui, ButtonVariant::Outline)));
@@ -27,7 +27,7 @@ pub fn sizes(ui: &mut egui::Ui) {
     let row = egui::Layout::left_to_right(egui::Align::Center);
     ui.allocate_ui_with_layout(egui::vec2(ui.available_width(), 36.0), row, |ui| {
         for size in [ButtonSize::Xs, ButtonSize::Sm, ButtonSize::Md, ButtonSize::Lg] {
-            let style = IconButtonStyle::from_theme(ui, ButtonVariant::Outline, None, size);
+            let style = IconButtonStyle::builder().variant(ButtonVariant::Outline).size(size).build(ui);
             ui.add(IconButton::new(lucide::SETTINGS, "Settings").style(style));
         }
     });
@@ -48,7 +48,7 @@ impl<'a> IconButton<'a> {
 | Method | Description |
 | --- | --- |
 | `new` | A button with this icon and a screen reader name, required as it shows no text. |
-| `style` | How it looks. `from_theme` gives the theme's look; change any field before passing it in. |
+| `style` | How it looks. `XStyle::builder().build(ui)` gives the theme's look; change any field before passing it in. |
 
 A minimal example:
 
@@ -62,19 +62,30 @@ pub fn icon_button(ui: &mut Ui) {
 
 ## Style
 
-A style is plain data. `from_theme` builds it from the theme set with `egui_component::set_theme`, light or dark as the `Ui` is; every field is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`, and pass it to `.style()`.
+A style is plain data. `XStyle::builder()` takes the choices a style is made from, such as a variant, a size and a color, each with a default, and `build(ui)` resolves them against the theme set with `egui_component::set_theme`, light or dark as the `Ui` is. Every field of the result is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::builder().build(ui) }`, and pass it to `.style()`.
 
 ### `IconButtonStyle`
 
 ```rust
 impl IconButtonStyle {
-    pub fn from_theme(ui: &Ui, variant: ButtonVariant, color: Option<Color>, size: ButtonSize) -> Self
+    pub fn builder() -> IconButtonStyleBuilder
+}
+
+impl IconButtonStyleBuilder {
+    pub fn variant(mut self, variant: ButtonVariant) -> Self
+    pub fn size(mut self, size: ButtonSize) -> Self
+    pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn build(self, ui: &Ui) -> IconButtonStyle
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | The theme's icon button in a variant, color and size; without a color it takes the foreground. |
+| `builder` | The theme's icon button in a variant, color and size; without a color it takes the foreground. |
+| `variant` | Which variant. |
+| `size` | Which size; `Md` unless set. |
+| `color` | A color scale from the theme, such as `colors.red`, or `None` for the default. |
+| `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
 | --- | --- | --- |

@@ -5,7 +5,7 @@
 ```rust
 pub fn preview(ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
-        let style = |ui: &egui::Ui, variant| IconButtonStyle::from_theme(ui, variant, None, ButtonSize::Md);
+        let style = |ui: &egui::Ui, variant| IconButtonStyle::builder().variant(variant).build(ui);
         ui.add(IconButton::new(lucide::PLUS, "Add"));
         ui.add(IconButton::new(lucide::PENCIL, "Edit").style(style(ui, ButtonVariant::Surface)));
         ui.add(IconButton::new(lucide::SHARE, "Share").style(style(ui, ButtonVariant::Outline)));
@@ -27,7 +27,7 @@ pub fn sizes(ui: &mut egui::Ui) {
     let row = egui::Layout::left_to_right(egui::Align::Center);
     ui.allocate_ui_with_layout(egui::vec2(ui.available_width(), 36.0), row, |ui| {
         for size in [ButtonSize::Xs, ButtonSize::Sm, ButtonSize::Md, ButtonSize::Lg] {
-            let style = IconButtonStyle::from_theme(ui, ButtonVariant::Outline, None, size);
+            let style = IconButtonStyle::builder().variant(ButtonVariant::Outline).size(size).build(ui);
             ui.add(IconButton::new(lucide::SETTINGS, "Settings").style(style));
         }
     });
@@ -48,7 +48,7 @@ impl<'a> IconButton<'a> {
 | メソッド | 説明 |
 | --- | --- |
 | `new` | このアイコンとスクリーンリーダー用の名前のボタン。文字がないので名前は必須。 |
-| `style` | 見た目。`from_theme` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
+| `style` | 見た目。`XStyle::builder().build(ui)` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
 
 最小の例：
 
@@ -62,19 +62,30 @@ pub fn icon_button(ui: &mut Ui) {
 
 ## スタイル
 
-スタイルはただのデータ。`from_theme` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて作る。フィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }` でどれでも変更し、`.style()` に渡す。
+スタイルはただのデータ。`XStyle::builder()` はバリアント、サイズ、色などスタイルを決める選択肢を受け取り、それぞれに既定値がある。`build(ui)` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせてそれらを解決する。結果のフィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::builder().build(ui) }` でどれでも変更し、`.style()` に渡す。
 
 ### `IconButtonStyle`
 
 ```rust
 impl IconButtonStyle {
-    pub fn from_theme(ui: &Ui, variant: ButtonVariant, color: Option<Color>, size: ButtonSize) -> Self
+    pub fn builder() -> IconButtonStyleBuilder
+}
+
+impl IconButtonStyleBuilder {
+    pub fn variant(mut self, variant: ButtonVariant) -> Self
+    pub fn size(mut self, size: ButtonSize) -> Self
+    pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn build(self, ui: &Ui) -> IconButtonStyle
 }
 ```
 
 | メソッド | 説明 |
 | --- | --- |
-| `from_theme` | テーマのバリアント、色、サイズのアイコンボタン。色がなければ前景色。 |
+| `builder` | テーマのバリアント、色、サイズのアイコンボタン。色がなければ前景色。 |
+| `variant` | バリアント。 |
+| `size` | サイズ。設定しなければ `Md`。 |
+| `color` | テーマの色スケール（`colors.red` など）。`None` で既定の色。 |
+| `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |

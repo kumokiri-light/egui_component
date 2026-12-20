@@ -65,12 +65,12 @@
 
 | 字段 | 类型 |
 | --- | --- |
-| `height` | 长度（`f32`） |
-| `padding_x` | 长度（`f32`） |
+| `min_height` | 长度（`f32`） |
+| `inner_margin` (`.left` `.right` `.top` `.bottom`) | 边距（`i8`，-128 到 127） |
 | `text_size` | 长度（`f32`） |
 | `font_weight` | 字重，例如 `medium` |
 | `icon_size` | 长度（`f32`） |
-| `gap` | 长度（`f32`） |
+| `icon_spacing` | 长度（`f32`） |
 | `corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |
 | `palette.fill` | `$theme` 颜色 |
 | `palette.text_color` | `$theme` 颜色 |

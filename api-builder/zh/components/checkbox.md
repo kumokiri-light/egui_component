@@ -57,7 +57,7 @@ impl<'a> Checkbox<'a> {
 | --- | --- |
 | `new` | 旁边带标签的复选框；点击翻转 `bool`，点标签也一样。 |
 | `without_text` | 只有方框，没有标签。 |
-| `style` | 外观。`from_theme` 给出主题的外观；传入前可以改任意字段。 |
+| `style` | 外观。`XStyle::builder().build(ui)` 给出主题的外观；传入前可以改任意字段。 |
 | `indeterminate` | 显示一条横线，表示一组里部分勾选；点击会勾选。 |
 | `aria_label` | 给屏幕阅读器读的名称，类似 `aria-label`；不会绘制出来。 |
 
@@ -71,29 +71,38 @@ pub fn checkbox(ui: &mut Ui, agreed: &mut bool) {
 
 ## 样式
 
-样式是普通数据。`from_theme` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题构建它；所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`，再传给 `.style()`。
+样式是普通数据。`XStyle::builder()` 接收构成样式的选项，比如变体、尺寸和颜色，每项都有默认值；`build(ui)` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题解析出样式。结果的所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::builder().build(ui) }`，再传给 `.style()`。
 
 ### `CheckboxStyle`
 
 ```rust
 impl CheckboxStyle {
-    pub fn from_theme(ui: &Ui, size: CheckboxSize, color: Option<Color>) -> Self
+    pub fn builder() -> CheckboxStyleBuilder
+}
+
+impl CheckboxStyleBuilder {
+    pub fn size(mut self, size: CheckboxSize) -> Self
+    pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn build(self, ui: &Ui) -> CheckboxStyle
 }
 ```
 
 | 方法 | 说明 |
 | --- | --- |
-| `from_theme` | 主题在某个尺寸下的复选框，勾选时填充某个颜色；默认主色。 |
+| `builder` | 主题在某个尺寸下的复选框，勾选时填充某个颜色；默认主色。 |
+| `size` | 尺寸；不设置时为 `Md`。 |
+| `color` | 主题里的一个色阶，比如 `colors.red`，或 `None` 用默认颜色。 |
+| `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
-| `box_size` | `f32` | 方框大小。 |
+| `icon_width` | `f32` | 方框大小。 |
 | `corner_radius` | `CornerRadius` | 圆角。 |
 | `checked_fill` | `Color32` | 勾选时方框的颜色。 |
-| `border_color` | `Color32` | 未勾选时方框的边框。 |
+| `stroke` | `Stroke` | 未勾选时方框的边框。 |
 | `check_color` | `Color32` | 勾号颜色。 |
 | `label_style` | `text::TextStyle` | 标签文字的样式。 |
-| `gap` | `f32` | 方框和标签之间的间距。 |
+| `icon_spacing` | `f32` | 方框和标签之间的间距。 |
 | `focus_ring` | `FocusRing` | 获得键盘焦点时绘制的焦点环。 |
 
 ## 无障碍

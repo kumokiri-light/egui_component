@@ -5,7 +5,7 @@ ECML 是什么、为什么要有它、它怎样设计，以及它要走向哪里
 ```ecml
 <layout item_spacing.y="8.0">
     <layout main_dir="left_to_right" item_spacing.x="8.0">
-        <text_edit id="new_todo" e-model="new_title" placeholder="What needs doing?" width="200.0" />
+        <text_edit id="new_todo" e-model="new_title" hint_text="What needs doing?" width="200.0" />
         <button :disabled="!can_add" @click="add">Add</button>
     </layout>
     <layout e-for="todo in todos" id="todo_row" main_dir="left_to_right" item_spacing.x="8.0" cross_align="center">

@@ -9,10 +9,10 @@ pub fn preview(ui: &mut egui::Ui) {
     ui.allocate_ui_with_layout(egui::vec2(ui.available_width(), 40.0), row, |ui| {
         ui.spacing_mut().item_spacing.x = 12.0;
         // With no image, or until it loads, the avatar shows the name's initial.
-        let sm = AvatarStyle::from_theme(ui, AvatarSize::Sm);
+        let sm = AvatarStyle::builder().size(AvatarSize::Sm).build(ui);
         ui.add(Avatar::new("Ada Lovelace").style(sm));
         ui.add(Avatar::new("Grace Hopper"));
-        let lg = AvatarStyle::from_theme(ui, AvatarSize::Lg);
+        let lg = AvatarStyle::builder().size(AvatarSize::Lg).build(ui);
         ui.add(Avatar::new("Katherine Johnson").style(lg));
         let primary = egui_component::theme::current(ui).colors.primary;
         let style = AvatarStyle {
@@ -43,7 +43,7 @@ impl<'a> Avatar<'a> {
 | --- | --- |
 | `new` | An avatar for this person; the first letter of the name shows until the image loads. |
 | `image` | The picture's URI; loading it needs the matching `egui_extras` image loader. |
-| `style` | How it looks. `from_theme` gives the theme's look; change any field before passing it in. |
+| `style` | How it looks. `XStyle::builder().build(ui)` gives the theme's look; change any field before passing it in. |
 | `sense` | What input it reacts to; `Sense::click()` makes it a button that Tab reaches. |
 
 A minimal example:
@@ -57,19 +57,26 @@ pub fn avatar(ui: &mut Ui) {
 
 ## Style
 
-A style is plain data. `from_theme` builds it from the theme set with `egui_component::set_theme`, light or dark as the `Ui` is; every field is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`, and pass it to `.style()`.
+A style is plain data. `XStyle::builder()` takes the choices a style is made from, such as a variant, a size and a color, each with a default, and `build(ui)` resolves them against the theme set with `egui_component::set_theme`, light or dark as the `Ui` is. Every field of the result is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::builder().build(ui) }`, and pass it to `.style()`.
 
 ### `AvatarStyle`
 
 ```rust
 impl AvatarStyle {
-    pub fn from_theme(ui: &Ui, size: AvatarSize) -> Self
+    pub fn builder() -> AvatarStyleBuilder
+}
+
+impl AvatarStyleBuilder {
+    pub fn size(mut self, size: AvatarSize) -> Self
+    pub fn build(self, ui: &Ui) -> AvatarStyle
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | The theme's avatar at a size: a muted circle with the initial. |
+| `builder` | The theme's avatar at a size: a muted circle with the initial. |
+| `size` | Which size; `Md` unless set. |
+| `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
 | --- | --- | --- |

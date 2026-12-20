@@ -60,8 +60,8 @@
 
 | 字段 | 类型 |
 | --- | --- |
-| `height` | 长度（`f32`） |
-| `padding_x` | 长度（`f32`） |
+| `min_height` | 长度（`f32`） |
+| `inner_margin` (`.left` `.right` `.top` `.bottom`) | 边距（`i8`，-128 到 127） |
 | `corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |
 | `selected_fill` | `$theme` 颜色 |
 | `hover_fill` | `$theme` 颜色 |

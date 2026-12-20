@@ -51,7 +51,7 @@ impl NavigationItem {
 | `new` | 带这段文字的导航项。 |
 | `current` | 标记为当前页面或位置。 |
 | `current_kind` | 屏幕阅读器怎么读出当前项：页面、位置或步骤。 |
-| `style` | 外观；默认 `NavigationItemStyle::from_theme`。 |
+| `style` | 外观；默认 `NavigationItemStyle::builder().build(ui)`。 |
 
 最小示例：
 
@@ -70,25 +70,30 @@ pub fn navigation(ui: &mut Ui, page: &mut usize) {
 
 ## 样式
 
-样式是普通数据。`from_theme` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题构建它；所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`，再传给 `.style()`。
+样式是普通数据。`XStyle::builder()` 接收构成样式的选项，比如变体、尺寸和颜色，每项都有默认值；`build(ui)` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题解析出样式。结果的所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::builder().build(ui) }`，再传给 `.style()`。
 
 ### `NavigationItemStyle`
 
 ```rust
 impl NavigationItemStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> NavigationItemStyleBuilder
+}
+
+impl NavigationItemStyleBuilder {
+    pub fn build(self, ui: &Ui) -> NavigationItemStyle
 }
 ```
 
 | 方法 | 说明 |
 | --- | --- |
-| `from_theme` | 用 `set_theme` 设置的主题，按 `Ui` 当前的浅色或深色模式给出的外观。 |
+| `builder` | 主题的外观，没有可选项。 |
+| `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `focus_ring` | `FocusRing` | 获得键盘焦点时绘制的焦点环。 |
-| `height` | `f32` | 每一项的高度。 |
-| `padding_x` | `f32` | 文字左右的留白。 |
+| `min_height` | `f32` | 高度；内容加上 `inner_margin` 更高时会变高。 |
+| `inner_margin` | `egui::Margin` | 边缘和内容之间的空白；上下两边只在让它高于 `min_height` 时才起作用。 |
 | `corner_radius` | `CornerRadius` | 圆角。 |
 | `text` | `text::TextStyle` | 文字的样式。 |
 | `selected_fill` | `Color32` | 当前项的背景。 |

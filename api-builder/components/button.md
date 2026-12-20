@@ -11,7 +11,7 @@ pub fn preview(ui: &mut egui::Ui) {
             ("Outline", ButtonVariant::Outline),
             ("Ghost", ButtonVariant::Ghost),
         ] {
-            let style = ButtonStyle::from_theme(ui, variant, None, ButtonSize::Md);
+            let style = ButtonStyle::builder().variant(variant).build(ui);
             ui.add(Button::new(text).style(style));
         }
     });
@@ -33,7 +33,7 @@ pub fn sizes(ui: &mut egui::Ui) {
             ("Medium", ButtonSize::Md),
             ("Large", ButtonSize::Lg),
         ] {
-            let style = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, size);
+            let style = ButtonStyle::builder().variant(ButtonVariant::Outline).size(size).build(ui);
             ui.add(Button::new(text).style(style));
         }
     });
@@ -47,7 +47,7 @@ An icon can sit on either side of the text.
 ```rust
 pub fn icons(ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
-        let outline = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, ButtonSize::Md);
+        let outline = ButtonStyle::builder().variant(ButtonVariant::Outline).build(ui);
         ui.add(Button::new("New branch").style(outline).icon_left(lucide::GIT_BRANCH));
         ui.add(Button::new("Continue").icon_right(lucide::ARROW_RIGHT));
     });
@@ -61,7 +61,7 @@ A disabled button is added with `ui.add_enabled(false, ..)`, and `.loading(true)
 ```rust
 pub fn states(ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
-        let outline = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, ButtonSize::Md);
+        let outline = ButtonStyle::builder().variant(ButtonVariant::Outline).build(ui);
         ui.add_enabled(false, Button::new("Disabled").style(outline));
         ui.add(Button::new("Saving").loading(true));
         // The spinner can go at the end instead, in place of the icon there.
@@ -77,13 +77,13 @@ pub fn states(ui: &mut egui::Ui) {
 
 ## Variants
 
-`ButtonStyle::from_theme` takes a variant, a size and an optional color scale. The variants are neutral grays by default, and a scale from the theme, such as `colors.red`, colors them:
+`ButtonStyle::builder()` takes a variant, a size and an optional color scale. The variants are neutral grays by default, and a scale from the theme, such as `colors.red`, colors them:
 
 ```rust
-let solid = ButtonStyle::from_theme(ui, ButtonVariant::Solid, None, ButtonSize::Md);
-let outline = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, ButtonSize::Md);
+let solid = ButtonStyle::builder().build(ui);
+let outline = ButtonStyle::builder().variant(ButtonVariant::Outline).build(ui);
 let red = theme::current(ui).colors.red;
-let danger = ButtonStyle::from_theme(ui, ButtonVariant::Solid, Some(red), ButtonSize::Md);
+let danger = ButtonStyle::builder().color(red).build(ui);
 ```
 
 > [!TIP]
@@ -111,7 +111,7 @@ impl<'a> Button<'a> {
 | Method | Description |
 | --- | --- |
 | `new` | A button with this text; an empty text makes an icon-only button. |
-| `style` | How it looks. `from_theme` gives the theme's look; change any field before passing it in. |
+| `style` | How it looks. `XStyle::builder().build(ui)` gives the theme's look; change any field before passing it in. |
 | `icon_left` | Icon before the text. |
 | `icon_right` | Icon after the text. |
 | `width` | Fixed width; text that does not fit ends in an ellipsis. Without it the button fits its content. |
@@ -132,19 +132,30 @@ pub fn button(ui: &mut Ui) {
 
 ## Style
 
-A style is plain data. `from_theme` builds it from the theme set with `egui_component::set_theme`, light or dark as the `Ui` is; every field is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`, and pass it to `.style()`.
+A style is plain data. `XStyle::builder()` takes the choices a style is made from, such as a variant, a size and a color, each with a default, and `build(ui)` resolves them against the theme set with `egui_component::set_theme`, light or dark as the `Ui` is. Every field of the result is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::builder().build(ui) }`, and pass it to `.style()`.
 
 ### `ButtonStyle`
 
 ```rust
 impl ButtonStyle {
-    pub fn from_theme(ui: &Ui, variant: ButtonVariant, color: Option<Color>, size: ButtonSize) -> Self
+    pub fn builder() -> ButtonStyleBuilder
+}
+
+impl ButtonStyleBuilder {
+    pub fn variant(mut self, variant: ButtonVariant) -> Self
+    pub fn size(mut self, size: ButtonSize) -> Self
+    pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn build(self, ui: &Ui) -> ButtonStyle
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | The theme's button in a variant, color and size; without a color it takes the foreground. |
+| `builder` | The theme's button in a variant, color and size; without a color it takes the foreground. |
+| `variant` | Which variant. |
+| `size` | Which size; `Md` unless set. |
+| `color` | A color scale from the theme, such as `colors.red`, or `None` for the default. |
+| `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
 | --- | --- | --- |

@@ -23,7 +23,7 @@ pub fn step(ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
             let style = SliderStyle {
                 width: 200.0,
-                ..SliderStyle::from_theme(ui)
+                ..SliderStyle::builder().build(ui)
             };
             let slider = Slider::new(rating, 0.0..=5.0).style(style).step(1.0).aria_label("Rating");
             ui.add(slider);
@@ -49,7 +49,7 @@ impl<'a> Slider<'a> {
 | 方法 | 说明 |
 | --- | --- |
 | `new` | 用户拖动时写入值，范围是区间的最小值到最大值。 |
-| `style` | 外观。`from_theme` 给出主题的外观；传入前可以改任意字段。 |
+| `style` | 外观。`XStyle::builder().build(ui)` 给出主题的外观；传入前可以改任意字段。 |
 | `step` | 方向键每次移动的量；拖动不吸附。 |
 | `aria_label` | 给屏幕阅读器读的名称，类似 `aria-label`；不会绘制出来。 |
 
@@ -63,19 +63,24 @@ pub fn slider(ui: &mut Ui, volume: &mut f32) {
 
 ## 样式
 
-样式是普通数据。`from_theme` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题构建它；所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`，再传给 `.style()`。
+样式是普通数据。`XStyle::builder()` 接收构成样式的选项，比如变体、尺寸和颜色，每项都有默认值；`build(ui)` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题解析出样式。结果的所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::builder().build(ui) }`，再传给 `.style()`。
 
 ### `SliderStyle`
 
 ```rust
 impl SliderStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> SliderStyleBuilder
+}
+
+impl SliderStyleBuilder {
+    pub fn build(self, ui: &Ui) -> SliderStyle
 }
 ```
 
 | 方法 | 说明 |
 | --- | --- |
-| `from_theme` | 主题的滑块：浅色滑钮，外圈是主色。 |
+| `builder` | 主题的滑块：浅色滑钮，外圈是主色。 |
+| `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |

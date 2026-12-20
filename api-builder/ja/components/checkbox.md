@@ -57,7 +57,7 @@ impl<'a> Checkbox<'a> {
 | --- | --- |
 | `new` | 横にラベルのあるチェックボックス。クリックで `bool` を反転し、ラベルのクリックでも同じ。 |
 | `without_text` | ラベルのない箱だけ。 |
-| `style` | 見た目。`from_theme` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
+| `style` | 見た目。`XStyle::builder().build(ui)` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
 | `indeterminate` | 一部だけチェックされたグループとして横線を表示する。クリックするとチェックされる。 |
 | `aria_label` | スクリーンリーダーが読む名前。`aria-label` と同じで、描画されない。 |
 
@@ -71,29 +71,38 @@ pub fn checkbox(ui: &mut Ui, agreed: &mut bool) {
 
 ## スタイル
 
-スタイルはただのデータ。`from_theme` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて作る。フィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }` でどれでも変更し、`.style()` に渡す。
+スタイルはただのデータ。`XStyle::builder()` はバリアント、サイズ、色などスタイルを決める選択肢を受け取り、それぞれに既定値がある。`build(ui)` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせてそれらを解決する。結果のフィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::builder().build(ui) }` でどれでも変更し、`.style()` に渡す。
 
 ### `CheckboxStyle`
 
 ```rust
 impl CheckboxStyle {
-    pub fn from_theme(ui: &Ui, size: CheckboxSize, color: Option<Color>) -> Self
+    pub fn builder() -> CheckboxStyleBuilder
+}
+
+impl CheckboxStyleBuilder {
+    pub fn size(mut self, size: CheckboxSize) -> Self
+    pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn build(self, ui: &Ui) -> CheckboxStyle
 }
 ```
 
 | メソッド | 説明 |
 | --- | --- |
-| `from_theme` | テーマのサイズ別のチェックボックス。チェック時は色で塗る。既定はプライマリ色。 |
+| `builder` | テーマのサイズ別のチェックボックス。チェック時は色で塗る。既定はプライマリ色。 |
+| `size` | サイズ。設定しなければ `Md`。 |
+| `color` | テーマの色スケール（`colors.red` など）。`None` で既定の色。 |
+| `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `box_size` | `f32` | 箱のサイズ。 |
+| `icon_width` | `f32` | 箱のサイズ。 |
 | `corner_radius` | `CornerRadius` | 角丸。 |
 | `checked_fill` | `Color32` | チェック時の箱の色。 |
-| `border_color` | `Color32` | 未チェック時の箱の枠線。 |
+| `stroke` | `Stroke` | 未チェック時の箱の枠線。 |
 | `check_color` | `Color32` | チェックマークの色。 |
 | `label_style` | `text::TextStyle` | ラベル文字のスタイル。 |
-| `gap` | `f32` | 箱とラベルの間隔。 |
+| `icon_spacing` | `f32` | 箱とラベルの間隔。 |
 | `focus_ring` | `FocusRing` | キーボードフォーカスがあるときに描くリング。 |
 
 ## アクセシビリティ

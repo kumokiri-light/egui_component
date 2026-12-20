@@ -65,12 +65,12 @@
 
 | フィールド | 型 |
 | --- | --- |
-| `height` | 長さ（`f32`） |
-| `padding_x` | 長さ（`f32`） |
+| `min_height` | 長さ（`f32`） |
+| `inner_margin` (`.left` `.right` `.top` `.bottom`) | 余白（`i8`、-128〜127） |
 | `text_size` | 長さ（`f32`） |
 | `font_weight` | `medium` などのフォントウェイト |
 | `icon_size` | 長さ（`f32`） |
-| `gap` | 長さ（`f32`） |
+| `icon_spacing` | 長さ（`f32`） |
 | `corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
 | `palette.fill` | `$theme` の色 |
 | `palette.text_color` | `$theme` の色 |

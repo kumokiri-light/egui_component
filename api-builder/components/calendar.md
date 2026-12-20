@@ -67,7 +67,7 @@ impl<'a> Calendar<'a> {
 | --- | --- |
 | `new` | A calendar that writes the picked date or range into `selection` and keeps the month shown in `month`. |
 | `id_salt` | Tells calendars in the same `Ui` apart. |
-| `style` | How it looks. `from_theme` gives the theme's look; change any field before passing it in. |
+| `style` | How it looks. `XStyle::builder().build(ui)` gives the theme's look; change any field before passing it in. |
 | `first_weekday` | The day each week starts on; Sunday by default. |
 | `number_of_months` | Months shown side by side, from 1 to 12. |
 | `fixed_weeks` | Always shows six weeks, so the height never changes. |
@@ -101,19 +101,24 @@ pub fn calendar(ui: &mut Ui, selection: &mut Selection, month: &mut YearMonth) {
 
 ## Style
 
-A style is plain data. `from_theme` builds it from the theme set with `egui_component::set_theme`, light or dark as the `Ui` is; every field is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`, and pass it to `.style()`.
+A style is plain data. `XStyle::builder()` takes the choices a style is made from, such as a variant, a size and a color, each with a default, and `build(ui)` resolves them against the theme set with `egui_component::set_theme`, light or dark as the `Ui` is. Every field of the result is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::builder().build(ui) }`, and pass it to `.style()`.
 
 ### `CalendarStyle`
 
 ```rust
 impl CalendarStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> CalendarStyleBuilder
+}
+
+impl CalendarStyleBuilder {
+    pub fn build(self, ui: &Ui) -> CalendarStyle
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | The look the theme set with `set_theme` gives, for the `Ui`'s light or dark mode. |
+| `builder` | The theme's look, with no choices to make. |
+| `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -123,10 +128,10 @@ impl CalendarStyle {
 | `caption_text` | `text::TextStyle` | Style of the month label. |
 | `nav_button` | `icon_button::IconButtonStyle` | Style of the previous and next month buttons. |
 | `day_size` | `f32` | Smallest size of a day cell. |
-| `row_gap` | `f32` | Space between weeks. |
-| `month_gap` | `f32` | Space between months shown side by side. |
-| `header_gap` | `f32` | Space between the header's controls. |
-| `padding` | `i8` | Space around the calendar. |
+| `row_spacing` | `f32` | Space between weeks. |
+| `month_spacing` | `f32` | Space between months shown side by side. |
+| `header_spacing` | `f32` | Space between the header's controls. |
+| `inner_margin` | `egui::Margin` | Space around the calendar. |
 | `text_size` | `f32` | Text size. |
 | `corner_radius` | `egui::CornerRadius` | Corner rounding. |
 | `fill` | `Color32` | Background. |
@@ -139,7 +144,7 @@ impl CalendarStyle {
 | `selected_text_color` | `Color32` | Text color of a picked day. |
 | `range_fill` | `Color32` | Background of the days inside a range. |
 | `today_stroke` | `Stroke` | Border around today. |
-| `border_stroke` | `Stroke` | Border around the calendar. |
+| `stroke` | `Stroke` | Border around the calendar. |
 | `focus_ring` | `FocusRing` | The ring drawn while it has keyboard focus. |
 
 ## Accessibility

@@ -4,7 +4,7 @@
 
 ```rust
 pub fn preview(ui: &mut egui::Ui) {
-    let outline = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, ButtonSize::Md);
+    let outline = ButtonStyle::builder().variant(ButtonVariant::Outline).build(ui);
     with_state(ui, false, |ui, open: &mut bool| {
         if ui.add(Button::new("Open window").style(outline)).clicked() {
             *open = true;
@@ -58,7 +58,7 @@ impl<'a> Window<'a> {
 | `new` | 带这个标题的窗口；没设 `id` 时标题也用来生成 id。 |
 | `id` | 它的 id，用于标题相同的窗口。 |
 | `open` | `bool` 为 `true` 时显示；关闭按钮把它设为 `false`。不设置时没有关闭按钮。 |
-| `style` | 外观。`from_theme` 给出主题的外观；传入前可以改任意字段。 |
+| `style` | 外观。`XStyle::builder().build(ui)` 给出主题的外观；传入前可以改任意字段。 |
 | `default_pos` | 第一次出现的位置。 |
 | `collapsible` | 能否折叠。 |
 | `width` | 固定宽度；这时只能上下调整大小。 |
@@ -81,19 +81,24 @@ pub fn window(ctx: &egui::Context, open: &mut bool) {
 
 ## 样式
 
-样式是普通数据。`from_theme` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题构建它；所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`，再传给 `.style()`。
+样式是普通数据。`XStyle::builder()` 接收构成样式的选项，比如变体、尺寸和颜色，每项都有默认值；`build(ui)` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题解析出样式。结果的所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::builder().build(ui) }`，再传给 `.style()`。
 
 ### `WindowStyle`
 
 ```rust
 impl WindowStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> WindowStyleBuilder
+}
+
+impl WindowStyleBuilder {
+    pub fn build(self, ui: &Ui) -> WindowStyle
 }
 ```
 
 | 方法 | 说明 |
 | --- | --- |
-| `from_theme` | 用 `set_theme` 设置的主题，按 `Ui` 当前的浅色或深色模式给出的外观。 |
+| `builder` | 主题的外观，没有可选项。 |
+| `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |

@@ -21,18 +21,18 @@ pub fn preview(ui: &mut egui::Ui) {
 
 ## 颜色
 
-`SegmentedControlStyle::from_theme(ui, Some(colors.green))` 可以使用主题中的任意色阶。它的 `selected` 和 `unselected` 字段是完整的 `ButtonStyle`，也就是选项在两种状态下的外观。
+`SegmentedControlStyle::builder().color(colors.green).build(ui)` 可以使用主题中的任意色阶。它的 `selected` 和 `unselected` 字段是完整的 `ButtonStyle`，也就是选项在两种状态下的外观。
 
 ```rust
 pub fn colors(ui: &mut egui::Ui) {
     let colors = egui_component::theme::current(ui).colors;
     let choices = [(0, "List"), (1, "Board"), (2, "Calendar")];
     with_state(ui, 1, |ui, view: &mut i32| {
-        let style = SegmentedControlStyle::from_theme(ui, Some(colors.gray));
+        let style = SegmentedControlStyle::builder().color(colors.gray).build(ui);
         ui.add(SegmentedControl::new(view, choices).style(style));
     });
     with_state(ui, 0, |ui, view: &mut i32| {
-        let style = SegmentedControlStyle::from_theme(ui, Some(colors.green));
+        let style = SegmentedControlStyle::builder().color(colors.green).build(ui);
         ui.add(SegmentedControl::new(view, choices).style(style));
     });
 }
@@ -95,7 +95,7 @@ impl<'a, T: Copy + PartialEq> SegmentedControl<'a, T> {
 | 方法 | 说明 |
 | --- | --- |
 | `new` | 用户选择时写入选中的值；选项是 `(值, 标签)` 对或 `Choice`。 |
-| `style` | 外观。`from_theme` 给出主题的外观；传入前可以改任意字段。 |
+| `style` | 外观。`XStyle::builder().build(ui)` 给出主题的外观；传入前可以改任意字段。 |
 
 最小示例：
 
@@ -107,19 +107,26 @@ pub fn segmented_control(ui: &mut Ui, view: &mut u8) {
 
 ## 样式
 
-样式是普通数据。`from_theme` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题构建它；所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`，再传给 `.style()`。
+样式是普通数据。`XStyle::builder()` 接收构成样式的选项，比如变体、尺寸和颜色，每项都有默认值；`build(ui)` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题解析出样式。结果的所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::builder().build(ui) }`，再传给 `.style()`。
 
 ### `SegmentedControlStyle`
 
 ```rust
 impl SegmentedControlStyle {
-    pub fn from_theme(ui: &Ui, color: Option<Color>) -> Self
+    pub fn builder() -> SegmentedControlStyleBuilder
+}
+
+impl SegmentedControlStyleBuilder {
+    pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn build(self, ui: &Ui) -> SegmentedControlStyle
 }
 ```
 
 | 方法 | 说明 |
 | --- | --- |
-| `from_theme` | 淡色轨道上的选项，选中项在某个颜色的胶囊上；默认主色。 |
+| `builder` | 淡色轨道上的选项，选中项在某个颜色的胶囊上；默认主色。 |
+| `color` | 主题里的一个色阶，比如 `colors.red`，或 `None` 用默认颜色。 |
+| `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
@@ -128,8 +135,8 @@ impl SegmentedControlStyle {
 | `track_fill` | `Color32` | 选项后面轨道的背景。 |
 | `track_stroke` | `Stroke` | 轨道的边框。 |
 | `track_corner_radius` | `CornerRadius` | 轨道的圆角。 |
-| `track_padding` | `f32` | 轨道边缘和选项之间的留白。 |
-| `gap` | `f32` | 两个选项之间的间距。 |
+| `track_inner_margin` | `Margin` | 轨道边缘和选项之间的留白。 |
+| `item_spacing` | `f32` | 两个选项之间的间距。 |
 | `animation` | `Option<Spring>` | 指示块滑到新选项的方式；`None` 立即移动。 |
 
 ## 无障碍

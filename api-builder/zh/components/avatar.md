@@ -9,10 +9,10 @@ pub fn preview(ui: &mut egui::Ui) {
     ui.allocate_ui_with_layout(egui::vec2(ui.available_width(), 40.0), row, |ui| {
         ui.spacing_mut().item_spacing.x = 12.0;
         // With no image, or until it loads, the avatar shows the name's initial.
-        let sm = AvatarStyle::from_theme(ui, AvatarSize::Sm);
+        let sm = AvatarStyle::builder().size(AvatarSize::Sm).build(ui);
         ui.add(Avatar::new("Ada Lovelace").style(sm));
         ui.add(Avatar::new("Grace Hopper"));
-        let lg = AvatarStyle::from_theme(ui, AvatarSize::Lg);
+        let lg = AvatarStyle::builder().size(AvatarSize::Lg).build(ui);
         ui.add(Avatar::new("Katherine Johnson").style(lg));
         let primary = egui_component::theme::current(ui).colors.primary;
         let style = AvatarStyle {
@@ -43,7 +43,7 @@ impl<'a> Avatar<'a> {
 | --- | --- |
 | `new` | 这个人的头像；图片加载出来前显示名字的首字母。 |
 | `image` | 图片 URI；加载需要对应的 `egui_extras` 图片加载器。 |
-| `style` | 外观。`from_theme` 给出主题的外观；传入前可以改任意字段。 |
+| `style` | 外观。`XStyle::builder().build(ui)` 给出主题的外观；传入前可以改任意字段。 |
 | `sense` | 响应哪些输入；`Sense::click()` 让它成为 Tab 能到达的按钮。 |
 
 最小示例：
@@ -57,19 +57,26 @@ pub fn avatar(ui: &mut Ui) {
 
 ## 样式
 
-样式是普通数据。`from_theme` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题构建它；所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`，再传给 `.style()`。
+样式是普通数据。`XStyle::builder()` 接收构成样式的选项，比如变体、尺寸和颜色，每项都有默认值；`build(ui)` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题解析出样式。结果的所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::builder().build(ui) }`，再传给 `.style()`。
 
 ### `AvatarStyle`
 
 ```rust
 impl AvatarStyle {
-    pub fn from_theme(ui: &Ui, size: AvatarSize) -> Self
+    pub fn builder() -> AvatarStyleBuilder
+}
+
+impl AvatarStyleBuilder {
+    pub fn size(mut self, size: AvatarSize) -> Self
+    pub fn build(self, ui: &Ui) -> AvatarStyle
 }
 ```
 
 | 方法 | 说明 |
 | --- | --- |
-| `from_theme` | 主题在某个尺寸下的头像：带首字母的淡色圆。 |
+| `builder` | 主题在某个尺寸下的头像：带首字母的淡色圆。 |
+| `size` | 尺寸；不设置时为 `Md`。 |
+| `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |

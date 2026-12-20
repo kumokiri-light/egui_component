@@ -9,10 +9,10 @@ pub fn preview(ui: &mut egui::Ui) {
     ui.allocate_ui_with_layout(egui::vec2(ui.available_width(), 40.0), row, |ui| {
         ui.spacing_mut().item_spacing.x = 12.0;
         // With no image, or until it loads, the avatar shows the name's initial.
-        let sm = AvatarStyle::from_theme(ui, AvatarSize::Sm);
+        let sm = AvatarStyle::builder().size(AvatarSize::Sm).build(ui);
         ui.add(Avatar::new("Ada Lovelace").style(sm));
         ui.add(Avatar::new("Grace Hopper"));
-        let lg = AvatarStyle::from_theme(ui, AvatarSize::Lg);
+        let lg = AvatarStyle::builder().size(AvatarSize::Lg).build(ui);
         ui.add(Avatar::new("Katherine Johnson").style(lg));
         let primary = egui_component::theme::current(ui).colors.primary;
         let style = AvatarStyle {
@@ -43,7 +43,7 @@ impl<'a> Avatar<'a> {
 | --- | --- |
 | `new` | この人のアバター。画像が読み込まれるまで名前の頭文字を表示する。 |
 | `image` | 画像の URI。読み込むには対応する `egui_extras` の画像ローダーが必要。 |
-| `style` | 見た目。`from_theme` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
+| `style` | 見た目。`XStyle::builder().build(ui)` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
 | `sense` | 反応する入力。`Sense::click()` で Tab が届くボタンになる。 |
 
 最小の例：
@@ -57,19 +57,26 @@ pub fn avatar(ui: &mut Ui) {
 
 ## スタイル
 
-スタイルはただのデータ。`from_theme` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて作る。フィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }` でどれでも変更し、`.style()` に渡す。
+スタイルはただのデータ。`XStyle::builder()` はバリアント、サイズ、色などスタイルを決める選択肢を受け取り、それぞれに既定値がある。`build(ui)` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせてそれらを解決する。結果のフィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::builder().build(ui) }` でどれでも変更し、`.style()` に渡す。
 
 ### `AvatarStyle`
 
 ```rust
 impl AvatarStyle {
-    pub fn from_theme(ui: &Ui, size: AvatarSize) -> Self
+    pub fn builder() -> AvatarStyleBuilder
+}
+
+impl AvatarStyleBuilder {
+    pub fn size(mut self, size: AvatarSize) -> Self
+    pub fn build(self, ui: &Ui) -> AvatarStyle
 }
 ```
 
 | メソッド | 説明 |
 | --- | --- |
-| `from_theme` | テーマのサイズ別のアバター：頭文字の入った淡い円。 |
+| `builder` | テーマのサイズ別のアバター：頭文字の入った淡い円。 |
+| `size` | サイズ。設定しなければ `Md`。 |
+| `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |

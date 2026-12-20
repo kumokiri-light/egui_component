@@ -15,7 +15,7 @@ pub fn preview(ui: &mut egui::Ui) {
             icon_size: 20.0,
             box_size: 20.0,
             color: red,
-            ..IconStyle::from_theme(ui)
+            ..IconStyle::builder().build(ui)
         };
         ui.add(Icon::new(lucide::HEART).style(style).aria_label("Favorite"));
     });
@@ -38,7 +38,7 @@ impl<'a> Icon<'a> {
 | Method | Description |
 | --- | --- |
 | `new` | An icon, such as `lucide::HEART`. |
-| `style` | How it looks. `from_theme` gives the theme's look; change any field before passing it in. |
+| `style` | How it looks. `XStyle::builder().build(ui)` gives the theme's look; change any field before passing it in. |
 | `aria_label` | Screen reader name; without it the icon is skipped as decoration. |
 | `sense` | What input it reacts to; `Sense::click()` makes it a button that Tab reaches. |
 
@@ -52,19 +52,24 @@ pub fn icon(ui: &mut Ui) {
 
 ## Style
 
-A style is plain data. `from_theme` builds it from the theme set with `egui_component::set_theme`, light or dark as the `Ui` is; every field is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`, and pass it to `.style()`.
+A style is plain data. `XStyle::builder()` takes the choices a style is made from, such as a variant, a size and a color, each with a default, and `build(ui)` resolves them against the theme set with `egui_component::set_theme`, light or dark as the `Ui` is. Every field of the result is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::builder().build(ui) }`, and pass it to `.style()`.
 
 ### `IconStyle`
 
 ```rust
 impl IconStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> IconStyleBuilder
+}
+
+impl IconStyleBuilder {
+    pub fn build(self, ui: &Ui) -> IconStyle
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | The theme's icon: body text size in the text color. |
+| `builder` | The theme's icon: body text size in the text color. |
+| `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
 | --- | --- | --- |

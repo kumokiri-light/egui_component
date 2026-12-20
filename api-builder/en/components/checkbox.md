@@ -57,7 +57,7 @@ impl<'a> Checkbox<'a> {
 | --- | --- |
 | `new` | A checkbox with a label beside it; a click flips the `bool`, also on the label. |
 | `without_text` | Only the box, with no label. |
-| `style` | How it looks. `from_theme` gives the theme's look; change any field before passing it in. |
+| `style` | How it looks. `XStyle::builder().build(ui)` gives the theme's look; change any field before passing it in. |
 | `indeterminate` | Shows a dash for a partly checked group; a click checks it. |
 | `aria_label` | Screen reader name, like `aria-label`; never drawn. |
 
@@ -71,29 +71,38 @@ pub fn checkbox(ui: &mut Ui, agreed: &mut bool) {
 
 ## Style
 
-A style is plain data. `from_theme` builds it from the theme set with `egui_component::set_theme`, light or dark as the `Ui` is; every field is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`, and pass it to `.style()`.
+A style is plain data. `XStyle::builder()` takes the choices a style is made from, such as a variant, a size and a color, each with a default, and `build(ui)` resolves them against the theme set with `egui_component::set_theme`, light or dark as the `Ui` is. Every field of the result is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::builder().build(ui) }`, and pass it to `.style()`.
 
 ### `CheckboxStyle`
 
 ```rust
 impl CheckboxStyle {
-    pub fn from_theme(ui: &Ui, size: CheckboxSize, color: Option<Color>) -> Self
+    pub fn builder() -> CheckboxStyleBuilder
+}
+
+impl CheckboxStyleBuilder {
+    pub fn size(mut self, size: CheckboxSize) -> Self
+    pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn build(self, ui: &Ui) -> CheckboxStyle
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | The theme's checkbox at a size, filled with a color when checked; the primary color by default. |
+| `builder` | The theme's checkbox at a size, filled with a color when checked; the primary color by default. |
+| `size` | Which size; `Md` unless set. |
+| `color` | A color scale from the theme, such as `colors.red`, or `None` for the default. |
+| `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `box_size` | `f32` | Size of the box. |
+| `icon_width` | `f32` | Size of the box. |
 | `corner_radius` | `CornerRadius` | Corner rounding. |
 | `checked_fill` | `Color32` | Box color while checked. |
-| `border_color` | `Color32` | Box border while unchecked. |
+| `stroke` | `Stroke` | Box border while unchecked. |
 | `check_color` | `Color32` | Color of the check mark. |
 | `label_style` | `text::TextStyle` | Style of the label text. |
-| `gap` | `f32` | Space between the box and the label. |
+| `icon_spacing` | `f32` | Space between the box and the label. |
 | `focus_ring` | `FocusRing` | The ring drawn while it has keyboard focus. |
 
 ## Accessibility

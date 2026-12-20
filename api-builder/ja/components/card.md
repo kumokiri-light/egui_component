@@ -7,7 +7,7 @@ pub fn preview(ui: &mut egui::Ui) {
     Card::new().show(ui, |ui| {
         ui.set_width(320.0);
         let theme = egui_component::theme::current(ui);
-        let body = TextStyle::from_theme(ui, TextVariant::Body);
+        let body = TextStyle::builder().build(ui);
         let title = TextStyle {
             size: theme.text_size.lg,
             font_weight: FontWeight::Medium,
@@ -22,16 +22,16 @@ pub fn preview(ui: &mut egui::Ui) {
         ui.add_space(12.0);
         let vertical = FieldStyle {
             direction: FieldDirection::Vertical,
-            ..FieldStyle::from_theme(ui)
+            ..FieldStyle::builder().build(ui)
         };
         with_state(ui, String::new(), |ui, name: &mut String| {
             Field::new("Name").style(vertical).show(ui, |ui| {
-                ui.add(TextEdit::singleline(name).placeholder("My project"))
+                ui.add(TextEdit::singleline(name).hint_text("My project"))
             });
         });
         ui.add_space(12.0);
         ui.horizontal(|ui| {
-            let outline = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, ButtonSize::Md);
+            let outline = ButtonStyle::builder().variant(ButtonVariant::Outline).build(ui);
             ui.add(Button::new("Cancel").style(outline));
             ui.add(Button::new("Deploy"));
         });
@@ -51,7 +51,7 @@ pub fn sizes(ui: &mut egui::Ui) {
             ("Medium", CardSize::Md),
             ("Large", CardSize::Lg),
         ] {
-            let style = CardStyle::from_theme(ui, size);
+            let style = CardStyle::builder().size(size).build(ui);
             Card::new().style(style).show(ui, |ui| ui.label(label));
         }
     });
@@ -73,7 +73,7 @@ impl Card {
 | メソッド | 説明 |
 | --- | --- |
 | `new` | カード。 |
-| `style` | 見た目。`from_theme` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
+| `style` | 見た目。`XStyle::builder().build(ui)` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
 | `show` | カードの枠の中に内容を描く。クロージャの値とカード全体のレスポンスを返す。 |
 
 最小の例：
@@ -81,26 +81,33 @@ impl Card {
 ```rust
 pub fn card(ui: &mut Ui) {
     Card::new()
-        .style(CardStyle::from_theme(ui, CardSize::Md))
+        .style(CardStyle::builder().build(ui))
         .show(ui, |ui| ui.label("Inside a card"));
 }
 ```
 
 ## スタイル
 
-スタイルはただのデータ。`from_theme` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて作る。フィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }` でどれでも変更し、`.style()` に渡す。
+スタイルはただのデータ。`XStyle::builder()` はバリアント、サイズ、色などスタイルを決める選択肢を受け取り、それぞれに既定値がある。`build(ui)` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせてそれらを解決する。結果のフィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::builder().build(ui) }` でどれでも変更し、`.style()` に渡す。
 
 ### `CardStyle`
 
 ```rust
 impl CardStyle {
-    pub fn from_theme(ui: &Ui, size: CardSize) -> Self
+    pub fn builder() -> CardStyleBuilder
+}
+
+impl CardStyleBuilder {
+    pub fn size(mut self, size: CardSize) -> Self
+    pub fn build(self, ui: &Ui) -> CardStyle
 }
 ```
 
 | メソッド | 説明 |
 | --- | --- |
-| `from_theme` | テーマのサイズ別のカード。サイズとともに余白と角丸が大きくなる。 |
+| `builder` | テーマのサイズ別のカード。サイズとともに余白と角丸が大きくなる。 |
+| `size` | サイズ。設定しなければ `Md`。 |
+| `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |

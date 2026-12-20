@@ -6,12 +6,12 @@
 pub fn preview(ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
         ui.add(Badge::new("Badge"));
-        let surface = BadgeStyle::from_theme(ui, BadgeVariant::Surface, None);
+        let surface = BadgeStyle::builder().build(ui);
         ui.add(Badge::new("Secondary").style(surface));
         let red = egui_component::theme::current(ui).colors.red;
-        let destructive = BadgeStyle::from_theme(ui, BadgeVariant::Surface, Some(red));
+        let destructive = BadgeStyle::builder().color(red).build(ui);
         ui.add(Badge::new("Destructive").style(destructive));
-        let outline = BadgeStyle::from_theme(ui, BadgeVariant::Outline, None);
+        let outline = BadgeStyle::builder().variant(BadgeVariant::Outline).build(ui);
         ui.add(Badge::new("Outline").style(outline));
     });
 }
@@ -24,9 +24,9 @@ pub fn preview(ui: &mut egui::Ui) {
 ```rust
 pub fn icons(ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
-        let surface = BadgeStyle::from_theme(ui, BadgeVariant::Surface, None);
+        let surface = BadgeStyle::builder().build(ui);
         ui.add(Badge::new("Verified").style(surface).icon_left(lucide::BADGE_CHECK));
-        let outline = BadgeStyle::from_theme(ui, BadgeVariant::Outline, None);
+        let outline = BadgeStyle::builder().variant(BadgeVariant::Outline).build(ui);
         ui.add(Badge::new("Bookmark").style(outline).icon_right(lucide::BOOKMARK));
     });
 }
@@ -41,9 +41,9 @@ pub fn loading(ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
         // The spinner takes the place of the icon on its side.
         let red = egui_component::theme::current(ui).colors.red;
-        let style = BadgeStyle::from_theme(ui, BadgeVariant::Surface, Some(red));
+        let style = BadgeStyle::builder().color(red).build(ui);
         ui.add(Badge::new("Deleting").style(style).loading(true));
-        let surface = BadgeStyle::from_theme(ui, BadgeVariant::Surface, None);
+        let surface = BadgeStyle::builder().build(ui);
         let generating = Badge::new("Generating").style(surface).loading(true);
         ui.add(generating.spinner_side(Side::End));
     });
@@ -52,14 +52,14 @@ pub fn loading(ui: &mut egui::Ui) {
 
 ## カラー
 
-`BadgeStyle::from_theme(ui, BadgeVariant::Surface, Some(colors.blue))` は、テーマのカラースケールを使います。
+`BadgeStyle::builder().color(colors.blue).build(ui)` は、テーマのカラースケールを使います。
 
 ```rust
 pub fn colors(ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
         let colors = egui_component::theme::current(ui).colors;
         for (name, color) in [("Blue", colors.blue), ("Green", colors.green), ("Red", colors.red)] {
-            let style = BadgeStyle::from_theme(ui, BadgeVariant::Surface, Some(color));
+            let style = BadgeStyle::builder().color(color).build(ui);
             ui.add(Badge::new(name).style(style));
         }
     });
@@ -90,7 +90,7 @@ impl<'a> Badge<'a> {
 | メソッド | 説明 |
 | --- | --- |
 | `new` | この文字のバッジ。 |
-| `style` | 見た目。`from_theme` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
+| `style` | 見た目。`XStyle::builder().build(ui)` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
 | `icon_left` | 文字の前のアイコン。 |
 | `icon_right` | 文字の後のアイコン。 |
 | `loading` | アイコンの代わりにスピナーを表示する。 |
@@ -103,36 +103,48 @@ impl<'a> Badge<'a> {
 ```rust
 pub fn badge(ui: &mut Ui) {
     let green = egui_component::theme::current(ui).colors.green;
-    let style = BadgeStyle::from_theme(ui, BadgeVariant::Solid, Some(green));
+    let style = BadgeStyle::builder()
+        .variant(BadgeVariant::Solid)
+        .color(green)
+        .build(ui);
     ui.add(Badge::new("Active").style(style));
 }
 ```
 
 ## スタイル
 
-スタイルはただのデータ。`from_theme` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて作る。フィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }` でどれでも変更し、`.style()` に渡す。
+スタイルはただのデータ。`XStyle::builder()` はバリアント、サイズ、色などスタイルを決める選択肢を受け取り、それぞれに既定値がある。`build(ui)` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせてそれらを解決する。結果のフィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::builder().build(ui) }` でどれでも変更し、`.style()` に渡す。
 
 ### `BadgeStyle`
 
 ```rust
 impl BadgeStyle {
-    pub fn from_theme(ui: &Ui, variant: BadgeVariant, color: Option<Color>) -> Self
+    pub fn builder() -> BadgeStyleBuilder
+}
+
+impl BadgeStyleBuilder {
+    pub fn variant(mut self, variant: BadgeVariant) -> Self
+    pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn build(self, ui: &Ui) -> BadgeStyle
 }
 ```
 
 | メソッド | 説明 |
 | --- | --- |
-| `from_theme` | テーマのバリアントと色のバッジ。色がなければ前景色とグレーを使う。 |
+| `builder` | テーマのバリアントと色のバッジ。色がなければ前景色とグレーを使う。 |
+| `variant` | バリアント。 |
+| `color` | テーマの色スケール（`colors.red` など）。`None` で既定の色。 |
+| `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |
 | `palette` | `BadgePalette` | 状態ごとの背景、文字、枠線の色。 |
-| `height` | `f32` | 高さ。 |
-| `padding_x` | `f32` | 内容の左右の余白。 |
+| `min_height` | `f32` | 高さ。中身と `inner_margin` がそれ以上を必要とするときは高くなる。 |
+| `inner_margin` | `egui::Margin` | 端と中身の間の余白。上下は `min_height` より高くなるときだけ効く。 |
 | `text_size` | `f32` | 文字サイズ。 |
 | `font_weight` | `FontWeight` | 文字の太さ。 |
 | `icon_size` | `f32` | アイコンのサイズ。 |
-| `gap` | `f32` | アイコンと文字の間隔。 |
+| `icon_spacing` | `f32` | アイコンと文字の間隔。 |
 | `corner_radius` | `CornerRadius` | 角丸。 |
 | `focus_ring` | `FocusRing` | キーボードフォーカスがあるときに描くリング。 |
 

@@ -11,7 +11,7 @@ pub fn preview(ui: &mut egui::Ui) {
             ("Outline", ButtonVariant::Outline),
             ("Ghost", ButtonVariant::Ghost),
         ] {
-            let style = ButtonStyle::from_theme(ui, variant, None, ButtonSize::Md);
+            let style = ButtonStyle::builder().variant(variant).build(ui);
             ui.add(Button::new(text).style(style));
         }
     });
@@ -33,7 +33,7 @@ pub fn sizes(ui: &mut egui::Ui) {
             ("Medium", ButtonSize::Md),
             ("Large", ButtonSize::Lg),
         ] {
-            let style = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, size);
+            let style = ButtonStyle::builder().variant(ButtonVariant::Outline).size(size).build(ui);
             ui.add(Button::new(text).style(style));
         }
     });
@@ -47,7 +47,7 @@ pub fn sizes(ui: &mut egui::Ui) {
 ```rust
 pub fn icons(ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
-        let outline = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, ButtonSize::Md);
+        let outline = ButtonStyle::builder().variant(ButtonVariant::Outline).build(ui);
         ui.add(Button::new("New branch").style(outline).icon_left(lucide::GIT_BRANCH));
         ui.add(Button::new("Continue").icon_right(lucide::ARROW_RIGHT));
     });
@@ -61,7 +61,7 @@ pub fn icons(ui: &mut egui::Ui) {
 ```rust
 pub fn states(ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
-        let outline = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, ButtonSize::Md);
+        let outline = ButtonStyle::builder().variant(ButtonVariant::Outline).build(ui);
         ui.add_enabled(false, Button::new("Disabled").style(outline));
         ui.add(Button::new("Saving").loading(true));
         // The spinner can go at the end instead, in place of the icon there.
@@ -77,13 +77,13 @@ pub fn states(ui: &mut egui::Ui) {
 
 ## バリアント
 
-`ButtonStyle::from_theme` はバリアント、サイズ、省略できるカラースケールを取ります。既定はニュートラルなグレーで、`colors.red` のようなテーマのスケールを渡すとその色になります：
+`ButtonStyle::builder()` はバリアント、サイズ、省略できるカラースケールを取ります。既定はニュートラルなグレーで、`colors.red` のようなテーマのスケールを渡すとその色になります：
 
 ```rust
-let solid = ButtonStyle::from_theme(ui, ButtonVariant::Solid, None, ButtonSize::Md);
-let outline = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, ButtonSize::Md);
+let solid = ButtonStyle::builder().build(ui);
+let outline = ButtonStyle::builder().variant(ButtonVariant::Outline).build(ui);
 let red = theme::current(ui).colors.red;
-let danger = ButtonStyle::from_theme(ui, ButtonVariant::Solid, Some(red), ButtonSize::Md);
+let danger = ButtonStyle::builder().color(red).build(ui);
 ```
 
 > [!TIP]
@@ -110,7 +110,7 @@ impl<'a> Button<'a> {
 | メソッド | 説明 |
 | --- | --- |
 | `new` | この文字のボタン。文字が空ならアイコンだけのボタンになる。 |
-| `style` | 見た目。`from_theme` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
+| `style` | 見た目。`XStyle::builder().build(ui)` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
 | `icon_left` | 文字の前のアイコン。 |
 | `icon_right` | 文字の後のアイコン。 |
 | `width` | 固定幅。収まらない文字は省略記号で終わる。なければ内容に合わせる。 |
@@ -131,19 +131,30 @@ pub fn button(ui: &mut Ui) {
 
 ## スタイル
 
-スタイルはただのデータ。`from_theme` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて作る。フィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }` でどれでも変更し、`.style()` に渡す。
+スタイルはただのデータ。`XStyle::builder()` はバリアント、サイズ、色などスタイルを決める選択肢を受け取り、それぞれに既定値がある。`build(ui)` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせてそれらを解決する。結果のフィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::builder().build(ui) }` でどれでも変更し、`.style()` に渡す。
 
 ### `ButtonStyle`
 
 ```rust
 impl ButtonStyle {
-    pub fn from_theme(ui: &Ui, variant: ButtonVariant, color: Option<Color>, size: ButtonSize) -> Self
+    pub fn builder() -> ButtonStyleBuilder
+}
+
+impl ButtonStyleBuilder {
+    pub fn variant(mut self, variant: ButtonVariant) -> Self
+    pub fn size(mut self, size: ButtonSize) -> Self
+    pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn build(self, ui: &Ui) -> ButtonStyle
 }
 ```
 
 | メソッド | 説明 |
 | --- | --- |
-| `from_theme` | テーマのバリアント、色、サイズのボタン。色がなければ前景色。 |
+| `builder` | テーマのバリアント、色、サイズのボタン。色がなければ前景色。 |
+| `variant` | バリアント。 |
+| `size` | サイズ。設定しなければ `Md`。 |
+| `color` | テーマの色スケール（`colors.red` など）。`None` で既定の色。 |
+| `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |

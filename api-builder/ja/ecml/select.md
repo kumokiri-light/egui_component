@@ -16,7 +16,7 @@
     <!-- e-for repeats a choice per row and :value takes the row's value, like <option v-for>.
          picked_project is an Option<String> model: None shows the placeholder. -->
     <layout main_dir="left_to_right" item_spacing.x="8.0" cross_align="center">
-        <select e-model="picked_project" placeholder="Pick a project" width="240.0" :is_invalid="!has_picked_project">
+        <select e-model="picked_project" hint_text="Pick a project" width="240.0" :invalid="!has_picked_project">
             <choice e-for="p in projects" :value="p.name">{{ p.name }} ({{ p.open }} open)</choice>
         </select>
         <button size="sm" variant="ghost" :disabled="!has_picked_project" @click="clear_picked_project">Clear</button>
@@ -30,9 +30,9 @@
 
 `value` は選んだときに書き込まれる値で、テキストがラベルです。`choice` は `Vue` の `<option v-for>` のように `e-for` で繰り返し、`:value` でその行の値を使えます。`e-if` で条件付きにしたり、`<template>` でまとめたりもできます。
 
-トリガーには選んだ選択肢のラベルが表示され、`model` がどの選択肢とも一致しないか `None` のときは `placeholder` が表示されます。
+トリガーには選んだ選択肢のラベルが表示され、`model` がどの選択肢とも一致しないか `None` のときは `hint_text` が表示されます。
 
-`size`、`color`、`width`、`popup_max_height` で見た目を、`disabled` と `is_invalid` で状態を設定し、`aria_label` でスクリーンリーダー向けの名前を付けます。定数の `value` の重複は読み込み時にエラーになります。
+`size`、`color`、`width`、`popup_max_height` で見た目を、`disabled` と `invalid` で状態を設定し、`aria_label` でスクリーンリーダー向けの名前を付けます。定数の `value` の重複は読み込み時にエラーになります。
 
 ループで生じた重複は描画時に報告され、最初のものだけが残ります。
 
@@ -48,9 +48,9 @@
 | `color` | `$theme.colors.green` などのカラースケール | `primary` | 色を付ける。 |
 | `width` | 長さ（`f32`） | 内容に合わせる | 固定幅。 |
 | `popup_max_height` | 長さ（`f32`） | `200.0` | この高さを超えるとポップアップがスクロールする。 |
-| `placeholder` | 文字、補間可 | なし | 何も入っていないときに表示する。 |
+| `hint_text` | 文字、補間可 | なし | 何も入っていないときに表示する。 |
 | `disabled` | `bool` | `false` | 入力を受け付けず、薄く描く。 |
-| `is_invalid` | `bool` | `false` | 無効な値の枠線を描き、スクリーンリーダーに値が無効だと伝える。 |
+| `invalid` | `bool` | `false` | 無効な値の枠線を描き、スクリーンリーダーに値が無効だと伝える。 |
 | `aria_label` | 文字、補間可 | なし | スクリーンリーダー用の名前。描画はされない。 |
 
 ### バインディング
@@ -65,19 +65,19 @@
 
 | フィールド | 型 |
 | --- | --- |
-| `height` | 長さ（`f32`） |
-| `padding_x` | 長さ（`f32`） |
+| `min_height` | 長さ（`f32`） |
+| `inner_margin` (`.left` `.right` `.top` `.bottom`) | 余白（`i8`、-128〜127） |
 | `corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
 | `text_size` | 長さ（`f32`） |
 | `icon_size` | 長さ（`f32`） |
-| `gap` | 長さ（`f32`） |
+| `icon_spacing` | 長さ（`f32`） |
 | `palette.fill` | `$theme` の色 |
 | `palette.hover_fill` | `$theme` の色 |
 | `palette.focus_fill` | `$theme` の色 |
 | `palette.text_color` | `$theme` の色 |
-| `palette.placeholder_color` | `$theme` の色 |
-| `palette.border_stroke.width` | 長さ（`f32`） |
-| `palette.border_stroke.color` | `$theme` の色 |
+| `palette.hint_text_color` | `$theme` の色 |
+| `palette.stroke.width` | 長さ（`f32`） |
+| `palette.stroke.color` | `$theme` の色 |
 | `palette.hover_stroke.width` | 長さ（`f32`） |
 | `palette.hover_stroke.color` | `$theme` の色 |
 | `palette.focus_stroke.width` | 長さ（`f32`） |

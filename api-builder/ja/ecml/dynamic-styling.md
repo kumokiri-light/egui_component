@@ -36,7 +36,7 @@
     <!-- Style fields: any field of the component's Rust Style, by its field path, over the
          preset. A part such as corner_radius.ne wins over the whole corner_radius. -->
     <layout main_dir="left_to_right" item_spacing.x="8.0" cross_align="center">
-        <button metrics.height="40.0" metrics.padding_x="20.0" metrics.corner_radius="20" metrics.corner_radius.ne="4"
+        <button metrics.min_height="40.0" metrics.inner_margin.left="20" metrics.inner_margin.right="20" metrics.corner_radius="20" metrics.corner_radius.ne="4"
                 palette.fill="$theme.colors.orange.l5"
                 :palette.hover_fill="enabled ? $theme.colors.orange.l6 : $theme.colors.gray.l6"
                 palette.text_color="$theme.colors.orange.foreground">Pill button</button>
@@ -47,7 +47,7 @@
     </layout>
     <!-- Text attributes take quoted text in an expression; it may interpolate with {{ }}. -->
     <text_edit e-model="name" width="260.0" :disabled="!enabled"
-               :placeholder="enabled ? 'Type your name' : 'Turn the switch on to type'" />
+               :hint_text="enabled ? 'Type your name' : 'Turn the switch on to type'" />
 </layout>
 ```
 
@@ -67,7 +67,7 @@
 
 たとえば `:inner_margin.left="indent"` で、`indent` は `i8` として登録します。Rust で値を計算し、テンプレートはそれを使います。負の幅のように egui が許す範囲を外れた binding の値は、範囲内に収めて報告されます。
 
-テキスト属性（`placeholder`、`aria_label`、`password_toggle_aria_label`）には引用符で囲んだテキストを書き、`text` 要素と同じように補間されます。
+テキスト属性（`hint_text`、`aria_label`、`password_toggle_aria_label`）には引用符で囲んだテキストを書き、`text` 要素と同じように補間されます。
 
 たとえば `:placeholder="enabled ? 'Your name' : 'Typing is off'"` です。引用符の中の ' は `\'` と書きます。算術、比較、関数呼び出しはありません。計算は Rust の `bind` getter で行ってください。
 

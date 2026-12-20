@@ -4,10 +4,10 @@
 
 ```ecml
 <layout item_spacing.y="12.0">
-    <!-- No frame by default; the bare with_frame adds the card frame. The id keeps the
+    <!-- No frame by default; the bare framed adds the card frame. The id keeps the
          scroll position while you edit, and auto_shrink.x="false" spans the width.
          Inside another scroll area, such as this page, min_height keeps the height. -->
-    <scroll_area id="todo_scroll" with_frame min_height="120.0" max_height="120.0" auto_shrink.x="false">
+    <scroll_area id="todo_scroll" framed min_height="120.0" max_height="120.0" auto_shrink.x="false">
         <layout e-for="todo in todos" id="scrolled_row" main_dir="left_to_right" item_spacing.x="8.0">
             <checkbox e-model="todo.done" aria_label="{{ todo.title }}" />
             <text>{{ todo.title }}</text>
@@ -30,7 +30,7 @@
 
 ## 用法
 
-包住子元素的滚动区域，对应 Rust 的 `scroll_area` 组件。默认没有外框和内边距（`ScrollAreaStyle::from_theme(ui, false)`）；只写 `with_frame` 时使用卡片外框（`ScrollAreaStyle::from_theme(ui, true)`）。`scroll_axes` 可以是 `vertical`、`horizontal` 或 `both`。
+包住子元素的滚动区域，对应 Rust 的 `scroll_area` 组件。默认没有外框和内边距（`ScrollAreaStyle::builder().build(ui)`）；只写 `framed` 时使用卡片外框（`ScrollAreaStyle::builder().framed(true).build(ui)`）。`scroll_axes` 可以是 `vertical`、`horizontal` 或 `both`。
 
 `max_height` 和 `min_height` 是 `f32` 类型的可选属性，因此也可以写 `none`；不写 `max_height` 时，最多占满剩余的高度。`auto_shrink` 同时设置两个方向，`auto_shrink.x` 和 `auto_shrink.y` 设置单个方向，默认都是 `true`。
 
@@ -50,7 +50,7 @@
 
 | 属性 | 取值 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `with_frame` | `true`、`false` | `false` | 在外面画卡片边框。 不支持 `:` 写法。 |
+| `framed` | `true`、`false` | `false` | 在外面画卡片边框。 不支持 `:` 写法。 |
 | `scroll_axes` | `vertical`、`horizontal`、`both` | `vertical` | 滚动方向。 不支持 `:` 写法。 |
 | `max_height` | 长度（`f32`），或 `none` | 剩余高度 | 最多长到这个高度。 |
 | `min_height` | 长度（`f32`），或 `none` | 无 | 最小高度。 |

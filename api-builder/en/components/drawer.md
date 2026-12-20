@@ -4,7 +4,7 @@ Animated side panels with a scrollable body and fixed actions.
 
 ```rust
 pub fn preview(ui: &mut egui::Ui) {
-    let outline = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, ButtonSize::Md);
+    let outline = ButtonStyle::builder().variant(ButtonVariant::Outline).build(ui);
     with_state(ui, false, |ui, open: &mut bool| {
         if ui.add(Button::new("Open filters").style(outline)).clicked() {
             *open = true;
@@ -56,7 +56,7 @@ impl<'a> Drawer<'a> {
 | Method | Description |
 | --- | --- |
 | `new` | A drawer with this id, which must be unique and stay the same between frames. |
-| `style` | How it looks. `from_theme` gives the theme's look; change any field before passing it in. |
+| `style` | How it looks. `XStyle::builder().build(ui)` gives the theme's look; change any field before passing it in. |
 | `side` | The edge it slides in from; the right by default. |
 | `width` | Width of the panel, padding included; 320 by default. |
 | `open` | Shows it while the `bool` is `true`, and sets it to `false` when asked to close. Without it, it always shows and only reports close requests. |
@@ -92,19 +92,24 @@ pub fn drawer(ui: &mut Ui, open: &mut bool) {
 
 ## Style
 
-A style is plain data. `from_theme` builds it from the theme set with `egui_component::set_theme`, light or dark as the `Ui` is; every field is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`, and pass it to `.style()`.
+A style is plain data. `XStyle::builder()` takes the choices a style is made from, such as a variant, a size and a color, each with a default, and `build(ui)` resolves them against the theme set with `egui_component::set_theme`, light or dark as the `Ui` is. Every field of the result is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::builder().build(ui) }`, and pass it to `.style()`.
 
 ### `DrawerStyle`
 
 ```rust
 impl DrawerStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> DrawerStyleBuilder
+}
+
+impl DrawerStyleBuilder {
+    pub fn build(self, ui: &Ui) -> DrawerStyle
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | The look the theme set with `set_theme` gives, for the `Ui`'s light or dark mode. |
+| `builder` | The theme's look, with no choices to make. |
+| `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -117,19 +122,19 @@ impl DrawerStyle {
 
 ```rust
 impl ModalHeaderStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> ModalHeaderStyleBuilder
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | The look the theme set with `set_theme` gives, for the `Ui`'s light or dark mode. |
+| `builder` | The theme's look, with no choices to make. |
 
 | Field | Type | Description |
 | --- | --- | --- |
 | `title` | `super::text::TextStyle` | Style of the title text. |
 | `close_button` | `super::icon_button::IconButtonStyle` | Style of the close button. |
-| `gap` | `f32` | Space between the title and the close button. |
+| `item_spacing` | `f32` | Space between the title and the close button. |
 
 ## Accessibility
 

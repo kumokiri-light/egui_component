@@ -27,7 +27,7 @@ pub fn sizes(ui: &mut egui::Ui) {
             (SwitchSize::Lg, None),
             (SwitchSize::Md, Some(green)),
         ] {
-            let style = SwitchStyle::from_theme(ui, size, color);
+            let style = SwitchStyle::builder().size(size).color(color).build(ui);
             with_state(ui, true, |ui, on: &mut bool| {
                 ui.add(Switch::new(on).style(style).aria_label("Wi-Fi"));
             });
@@ -53,7 +53,7 @@ impl<'a> Switch<'a> {
 | 方法 | 说明 |
 | --- | --- |
 | `new` | 开关；点击翻转 `bool`。 |
-| `style` | 外观。`from_theme` 给出主题的外观；传入前可以改任意字段。 |
+| `style` | 外观。`XStyle::builder().build(ui)` 给出主题的外观；传入前可以改任意字段。 |
 | `aria_label` | 给屏幕阅读器读的名称，类似 `aria-label`；不会绘制出来。 |
 
 最小示例：
@@ -66,19 +66,28 @@ pub fn switch(ui: &mut Ui, dark_mode: &mut bool) {
 
 ## 样式
 
-样式是普通数据。`from_theme` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题构建它；所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`，再传给 `.style()`。
+样式是普通数据。`XStyle::builder()` 接收构成样式的选项，比如变体、尺寸和颜色，每项都有默认值；`build(ui)` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题解析出样式。结果的所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::builder().build(ui) }`，再传给 `.style()`。
 
 ### `SwitchStyle`
 
 ```rust
 impl SwitchStyle {
-    pub fn from_theme(ui: &Ui, size: SwitchSize, color: Option<Color>) -> Self
+    pub fn builder() -> SwitchStyleBuilder
+}
+
+impl SwitchStyleBuilder {
+    pub fn size(mut self, size: SwitchSize) -> Self
+    pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn build(self, ui: &Ui) -> SwitchStyle
 }
 ```
 
 | 方法 | 说明 |
 | --- | --- |
-| `from_theme` | 主题在某个尺寸下的开关，打开时填充某个颜色；默认主色。 |
+| `builder` | 主题在某个尺寸下的开关，打开时填充某个颜色；默认主色。 |
+| `size` | 尺寸；不设置时为 `Md`。 |
+| `color` | 主题里的一个色阶，比如 `colors.red`，或 `None` 用默认颜色。 |
+| `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |

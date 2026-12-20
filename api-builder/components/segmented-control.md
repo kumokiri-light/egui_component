@@ -21,18 +21,18 @@ pub fn preview(ui: &mut egui::Ui) {
 
 ## Colors
 
-`SegmentedControlStyle::from_theme(ui, Some(colors.green))` takes any color scale from the theme. Its `selected` and `unselected` fields are whole `ButtonStyle`s, the look of a choice in either state.
+`SegmentedControlStyle::builder().color(colors.green).build(ui)` takes any color scale from the theme. Its `selected` and `unselected` fields are whole `ButtonStyle`s, the look of a choice in either state.
 
 ```rust
 pub fn colors(ui: &mut egui::Ui) {
     let colors = egui_component::theme::current(ui).colors;
     let choices = [(0, "List"), (1, "Board"), (2, "Calendar")];
     with_state(ui, 1, |ui, view: &mut i32| {
-        let style = SegmentedControlStyle::from_theme(ui, Some(colors.gray));
+        let style = SegmentedControlStyle::builder().color(colors.gray).build(ui);
         ui.add(SegmentedControl::new(view, choices).style(style));
     });
     with_state(ui, 0, |ui, view: &mut i32| {
-        let style = SegmentedControlStyle::from_theme(ui, Some(colors.green));
+        let style = SegmentedControlStyle::builder().color(colors.green).build(ui);
         ui.add(SegmentedControl::new(view, choices).style(style));
     });
 }
@@ -95,7 +95,7 @@ impl<'a, T: Copy + PartialEq> SegmentedControl<'a, T> {
 | Method | Description |
 | --- | --- |
 | `new` | Writes the picked value as the user picks; the choices are `(value, label)` pairs or `Choice`. |
-| `style` | How it looks. `from_theme` gives the theme's look; change any field before passing it in. |
+| `style` | How it looks. `XStyle::builder().build(ui)` gives the theme's look; change any field before passing it in. |
 
 A minimal example:
 
@@ -107,19 +107,26 @@ pub fn segmented_control(ui: &mut Ui, view: &mut u8) {
 
 ## Style
 
-A style is plain data. `from_theme` builds it from the theme set with `egui_component::set_theme`, light or dark as the `Ui` is; every field is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`, and pass it to `.style()`.
+A style is plain data. `XStyle::builder()` takes the choices a style is made from, such as a variant, a size and a color, each with a default, and `build(ui)` resolves them against the theme set with `egui_component::set_theme`, light or dark as the `Ui` is. Every field of the result is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::builder().build(ui) }`, and pass it to `.style()`.
 
 ### `SegmentedControlStyle`
 
 ```rust
 impl SegmentedControlStyle {
-    pub fn from_theme(ui: &Ui, color: Option<Color>) -> Self
+    pub fn builder() -> SegmentedControlStyleBuilder
+}
+
+impl SegmentedControlStyleBuilder {
+    pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn build(self, ui: &Ui) -> SegmentedControlStyle
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | Choices on a muted track, the picked one on a pill in a color; the primary color by default. |
+| `builder` | Choices on a muted track, the picked one on a pill in a color; the primary color by default. |
+| `color` | A color scale from the theme, such as `colors.red`, or `None` for the default. |
+| `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -128,8 +135,8 @@ impl SegmentedControlStyle {
 | `track_fill` | `Color32` | Background of the track behind the choices. |
 | `track_stroke` | `Stroke` | Border of the track. |
 | `track_corner_radius` | `CornerRadius` | Corner rounding of the track. |
-| `track_padding` | `f32` | Space between the track's edge and the choices. |
-| `gap` | `f32` | Space between two choices. |
+| `track_inner_margin` | `Margin` | Space between the track's edge and the choices. |
+| `item_spacing` | `f32` | Space between two choices. |
 | `animation` | `Option<Spring>` | How the indicator slides to a new choice; `None` moves it at once. |
 
 ## Accessibility

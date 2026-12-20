@@ -23,7 +23,7 @@ pub fn step(ui: &mut egui::Ui) {
         ui.horizontal(|ui| {
             let style = SliderStyle {
                 width: 200.0,
-                ..SliderStyle::from_theme(ui)
+                ..SliderStyle::builder().build(ui)
             };
             let slider = Slider::new(rating, 0.0..=5.0).style(style).step(1.0).aria_label("Rating");
             ui.add(slider);
@@ -49,7 +49,7 @@ impl<'a> Slider<'a> {
 | メソッド | 説明 |
 | --- | --- |
 | `new` | ユーザーがドラッグすると、範囲の最小値から最大値の間で値を書き込む。 |
-| `style` | 見た目。`from_theme` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
+| `style` | 見た目。`XStyle::builder().build(ui)` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
 | `step` | 矢印キー 1 回で動く量。ドラッグは刻みに合わせない。 |
 | `aria_label` | スクリーンリーダーが読む名前。`aria-label` と同じで、描画されない。 |
 
@@ -63,19 +63,24 @@ pub fn slider(ui: &mut Ui, volume: &mut f32) {
 
 ## スタイル
 
-スタイルはただのデータ。`from_theme` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて作る。フィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }` でどれでも変更し、`.style()` に渡す。
+スタイルはただのデータ。`XStyle::builder()` はバリアント、サイズ、色などスタイルを決める選択肢を受け取り、それぞれに既定値がある。`build(ui)` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせてそれらを解決する。結果のフィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::builder().build(ui) }` でどれでも変更し、`.style()` に渡す。
 
 ### `SliderStyle`
 
 ```rust
 impl SliderStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> SliderStyleBuilder
+}
+
+impl SliderStyleBuilder {
+    pub fn build(self, ui: &Ui) -> SliderStyle
 }
 ```
 
 | メソッド | 説明 |
 | --- | --- |
-| `from_theme` | テーマのスライダー：プライマリ色で縁取った明るいつまみ。 |
+| `builder` | テーマのスライダー：プライマリ色で縁取った明るいつまみ。 |
+| `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |

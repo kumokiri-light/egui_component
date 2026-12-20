@@ -8,13 +8,13 @@ pub fn preview(ui: &mut egui::Ui) {
     with_state(ui, None, |ui, picked: &mut Option<usize>| {
         let style = SelectStyle {
             width: Some(200.0),
-            ..SelectStyle::from_theme(ui, None, SelectSize::Md)
+            ..SelectStyle::builder().build(ui)
         };
         let text = picked.map_or("", |i| fruits[i]);
         // Clicking an item closes the popup.
         Select::new("fruit", text)
             .style(style)
-            .placeholder("Select a fruit")
+            .hint_text("Select a fruit")
             .show(ui, |ui| {
                 for (index, fruit) in fruits.into_iter().enumerate() {
                     if ui.add(SelectItem::new(fruit, *picked == Some(index))).clicked() {
@@ -43,7 +43,7 @@ pub fn sizes(ui: &mut egui::Ui) {
         ] {
             let style = SelectStyle {
                 width: Some(128.0),
-                ..SelectStyle::from_theme(ui, None, size)
+                ..SelectStyle::builder().size(size).build(ui)
             };
             Select::new(label, label).style(style).show(ui, |_| {});
         }
@@ -59,7 +59,7 @@ pub fn sizes(ui: &mut egui::Ui) {
 impl Select {
     pub fn new(id_salt: impl egui::AsIdSalt, selected_text: impl Into<String>) -> Self
     pub fn style(mut self, style: SelectStyle) -> Self
-    pub fn placeholder(mut self, placeholder: impl Into<String>) -> Self
+    pub fn hint_text(mut self, hint_text: impl Into<String>) -> Self
     pub fn invalid(mut self, invalid: bool) -> Self
     pub fn close_behavior(mut self, behavior: PopupCloseBehavior) -> Self
     pub fn aria_label(mut self, label: impl Into<String>) -> Self
@@ -71,8 +71,8 @@ impl Select {
 | 方法 | 说明 |
 | --- | --- |
 | `new` | 显示这段文字的下拉选择；文字为空时显示占位文字。 |
-| `style` | 外观。`from_theme` 给出主题的外观；传入前可以改任意字段。 |
-| `placeholder` | 没有内容时显示。 |
+| `style` | 外观。`XStyle::builder().build(ui)` 给出主题的外观；传入前可以改任意字段。 |
+| `hint_text` | 没有内容时显示。 |
 | `invalid` | 绘制无效边框，并告诉屏幕阅读器值无效。 |
 | `close_behavior` | 弹出层何时关闭；默认点击时关闭。 |
 | `aria_label` | 给屏幕阅读器读的名称，类似 `aria-label`；不会绘制出来。 |
@@ -110,29 +110,38 @@ pub fn select(ui: &mut Ui, picked: &mut usize) {
 
 ## 样式
 
-样式是普通数据。`from_theme` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题构建它；所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`，再传给 `.style()`。
+样式是普通数据。`XStyle::builder()` 接收构成样式的选项，比如变体、尺寸和颜色，每项都有默认值；`build(ui)` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题解析出样式。结果的所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::builder().build(ui) }`，再传给 `.style()`。
 
 ### `SelectStyle`
 
 ```rust
 impl SelectStyle {
-    pub fn from_theme(ui: &Ui, color: Option<Color>, size: SelectSize) -> Self
+    pub fn builder() -> SelectStyleBuilder
+}
+
+impl SelectStyleBuilder {
+    pub fn size(mut self, size: SelectSize) -> Self
+    pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn build(self, ui: &Ui) -> SelectStyle
 }
 ```
 
 | 方法 | 说明 |
 | --- | --- |
-| `from_theme` | 主题在某个颜色和尺寸下的下拉选择，和同尺寸的按钮一样高；颜色用于打开时的边框。 |
+| `builder` | 主题在某个颜色和尺寸下的下拉选择，和同尺寸的按钮一样高；颜色用于打开时的边框。 |
+| `size` | 尺寸；不设置时为 `Md`。 |
+| `color` | 主题里的一个色阶，比如 `colors.red`，或 `None` 用默认颜色。 |
+| `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `focus_ring` | `FocusRing` | 获得键盘焦点时绘制的焦点环。 |
-| `height` | `f32` | 高度。 |
-| `padding_x` | `f32` | 内容左右的留白。 |
+| `min_height` | `f32` | 高度；内容加上 `inner_margin` 更高时会变高。 |
+| `inner_margin` | `egui::Margin` | 边缘和内容之间的空白；上下两边只在让它高于 `min_height` 时才起作用。 |
 | `corner_radius` | `CornerRadius` | 圆角。 |
 | `text_size` | `f32` | 文字大小。 |
 | `icon_size` | `f32` | 图标大小。 |
-| `gap` | `f32` | 文字和箭头之间的间距。 |
+| `icon_spacing` | `f32` | 文字和箭头之间的间距。 |
 | `width` | `Option<f32>` | 固定宽度；`None` 按内容决定。 |
 | `palette` | `InputPalette` | 各状态下的背景、文字和边框颜色。 |
 | `arrow_icon_size` | `f32` | 箭头大小。 |

@@ -4,7 +4,7 @@
 
 ```rust
 pub fn preview(ui: &mut egui::Ui) {
-    let outline = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, ButtonSize::Md);
+    let outline = ButtonStyle::builder().variant(ButtonVariant::Outline).build(ui);
     let response = ui.add(Button::new("Hover").style(outline));
     Tooltip::new(&response).show(|ui| ui.add(Text::new("Add to library")));
 }
@@ -26,7 +26,7 @@ impl<'a> Tooltip<'a> {
 | メソッド | 説明 |
 | --- | --- |
 | `new` | このレスポンスのツールチップ。 |
-| `style` | 見た目。`from_theme` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
+| `style` | 見た目。`XStyle::builder().build(ui)` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
 | `close_behavior` | ポップアップが閉じるタイミング。既定ではクリックで閉じる。 |
 | `show` | 表示されている間内容を描く。隠れている間は `None`。 |
 
@@ -43,19 +43,24 @@ pub fn tooltip(ui: &mut Ui) {
 
 ## スタイル
 
-スタイルはただのデータ。`from_theme` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて作る。フィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }` でどれでも変更し、`.style()` に渡す。
+スタイルはただのデータ。`XStyle::builder()` はバリアント、サイズ、色などスタイルを決める選択肢を受け取り、それぞれに既定値がある。`build(ui)` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせてそれらを解決する。結果のフィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::builder().build(ui) }` でどれでも変更し、`.style()` に渡す。
 
 ### `TooltipStyle`
 
 ```rust
 impl TooltipStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> TooltipStyleBuilder
+}
+
+impl TooltipStyleBuilder {
+    pub fn build(self, ui: &Ui) -> TooltipStyle
 }
 ```
 
 | メソッド | 説明 |
 | --- | --- |
-| `from_theme` | `set_theme` で設定したテーマが、`Ui` のライトまたはダークに合わせて返す見た目。 |
+| `builder` | テーマの見た目。選ぶものはない。 |
+| `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |

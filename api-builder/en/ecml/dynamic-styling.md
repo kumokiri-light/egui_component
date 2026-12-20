@@ -36,7 +36,7 @@ Attributes take constants or, with a colon, expressions chosen while drawing.
     <!-- Style fields: any field of the component's Rust Style, by its field path, over the
          preset. A part such as corner_radius.ne wins over the whole corner_radius. -->
     <layout main_dir="left_to_right" item_spacing.x="8.0" cross_align="center">
-        <button metrics.height="40.0" metrics.padding_x="20.0" metrics.corner_radius="20" metrics.corner_radius.ne="4"
+        <button metrics.min_height="40.0" metrics.inner_margin.left="20" metrics.inner_margin.right="20" metrics.corner_radius="20" metrics.corner_radius.ne="4"
                 palette.fill="$theme.colors.orange.l5"
                 :palette.hover_fill="enabled ? $theme.colors.orange.l6 : $theme.colors.gray.l6"
                 palette.text_color="$theme.colors.orange.foreground">Pill button</button>
@@ -47,7 +47,7 @@ Attributes take constants or, with a colon, expressions chosen while drawing.
     </layout>
     <!-- Text attributes take quoted text in an expression; it may interpolate with {{ }}. -->
     <text_edit e-model="name" width="260.0" :disabled="!enabled"
-               :placeholder="enabled ? 'Type your name' : 'Turn the switch on to type'" />
+               :hint_text="enabled ? 'Type your name' : 'Turn the switch on to type'" />
 </layout>
 ```
 
@@ -63,7 +63,7 @@ Numeric attributes such as `width`, `item_spacing.y` and `inner_margin` take a R
 
 With a colon they also take a binding of exactly that type, as in `:inner_margin.left="indent"` with indent registered as `i8`, so Rust computes a value and the template uses it. A binding outside the range egui allows, such as a negative `width`, is clamped and reported.
 
-Text attributes (`placeholder`, `aria_label`, `password_toggle_aria_label`) take quoted text, interpolated as in a text element, as in `:placeholder="enabled ? 'Your name' : 'Typing is off'"`; write `\'` for a quote inside. There is no arithmetic, comparison or function call: compute in a Rust `bind` getter. A constant and its `:attribute` cannot be combined on one element.
+Text attributes (`hint_text`, `aria_label`, `password_toggle_aria_label`) take quoted text, interpolated as in a text element, as in `:placeholder="enabled ? 'Your name' : 'Typing is off'"`; write `\'` for a quote inside. There is no arithmetic, comparison or function call: compute in a Rust `bind` getter. A constant and its `:attribute` cannot be combined on one element.
 
 Conditions may also be `$contains_pointer.<id>`: `true` while the pointer is over that element, as egui's `contains_pointer()`, so a child button still counts. It reads the element's area from the last frame, so an element may follow a later one, a frame late. The `id` must name one element here: one outside loops, or one in the same loop row.
 

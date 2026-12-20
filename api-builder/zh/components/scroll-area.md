@@ -7,9 +7,9 @@ pub fn preview(ui: &mut egui::Ui) {
     ui.set_width(220.0);
     let heading = TextStyle {
         size: egui_component::theme::current(ui).text_size.md,
-        ..TextStyle::from_theme(ui, TextVariant::Body)
+        ..TextStyle::builder().build(ui)
     };
-    let framed = ScrollAreaStyle::from_theme(ui, true);
+    let framed = ScrollAreaStyle::builder().framed(true).build(ui);
     ScrollArea::vertical()
         .id_salt("tags")
         .style(framed)
@@ -54,7 +54,7 @@ impl ScrollArea {
 | `horizontal` | 左右滚动的区域。 |
 | `both` | 两个方向都能滚动的区域。 |
 | `id_salt` | 区分同一个 `Ui` 里的多个滚动区域，并保存滚动位置。 |
-| `style` | 外观。`from_theme` 给出主题的外观；传入前可以改任意字段。 |
+| `style` | 外观。`XStyle::builder().build(ui)` 给出主题的外观；传入前可以改任意字段。 |
 | `max_height` | 最多长到这个高度；默认是剩余空间。 |
 | `min_height` | 最小高度。 |
 | `auto_shrink` | 每个方向上内容少时是否收缩。 |
@@ -94,19 +94,26 @@ pub fn scroll_area(ui: &mut Ui) {
 
 ## 样式
 
-样式是普通数据。`from_theme` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题构建它；所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`，再传给 `.style()`。
+样式是普通数据。`XStyle::builder()` 接收构成样式的选项，比如变体、尺寸和颜色，每项都有默认值；`build(ui)` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题解析出样式。结果的所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::builder().build(ui) }`，再传给 `.style()`。
 
 ### `ScrollAreaStyle`
 
 ```rust
 impl ScrollAreaStyle {
-    pub fn from_theme(ui: &Ui, framed: bool) -> Self
+    pub fn builder() -> ScrollAreaStyleBuilder
+}
+
+impl ScrollAreaStyleBuilder {
+    pub fn framed(mut self, framed: bool) -> Self
+    pub fn build(self, ui: &Ui) -> ScrollAreaStyle
 }
 ```
 
 | 方法 | 说明 |
 | --- | --- |
-| `from_theme` | 普通视口；`framed` 时放在主题的卡片框里。 |
+| `builder` | 普通视口；`framed` 时放在主题的卡片框里。 |
+| `framed` | 放进主题的卡片边框里并留一点内边距；不设置时是普通视口。 |
+| `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |

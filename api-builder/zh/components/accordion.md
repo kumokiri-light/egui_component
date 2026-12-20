@@ -42,7 +42,7 @@ pub fn independent(ui: &mut egui::Ui) {
     // Without `open`, egui remembers each item's state by its ID.
     let style = AccordionStyle {
         show_body_guide: true,
-        ..AccordionStyle::from_theme(ui)
+        ..AccordionStyle::builder().build(ui)
     };
     Accordion::new("Shipping")
         .description("Times and costs")
@@ -82,7 +82,7 @@ impl<'a> Accordion<'a> {
 | --- | --- |
 | `new` | 带这个标题的折叠面板；没设 `id_salt` 时，标题也用来区分它。 |
 | `id_salt` | 区分标题相同的折叠面板。 |
-| `style` | 外观。`from_theme` 给出主题的外观；传入前可以改任意字段。 |
+| `style` | 外观。`XStyle::builder().build(ui)` 给出主题的外观；传入前可以改任意字段。 |
 | `description` | 标题下的第二行文字。 |
 | `default_open` | 没有 `open` 时是否默认展开。 |
 | `open` | 把展开状态存在你的 `bool` 里，这样一组面板可以只展开一个。不设置时由 egui 保存每个的状态。 |
@@ -100,19 +100,24 @@ pub fn accordion(ui: &mut Ui, open: &mut bool) {
 
 ## 样式
 
-样式是普通数据。`from_theme` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题构建它；所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`，再传给 `.style()`。
+样式是普通数据。`XStyle::builder()` 接收构成样式的选项，比如变体、尺寸和颜色，每项都有默认值；`build(ui)` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题解析出样式。结果的所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::builder().build(ui) }`，再传给 `.style()`。
 
 ### `AccordionStyle`
 
 ```rust
 impl AccordionStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> AccordionStyleBuilder
+}
+
+impl AccordionStyleBuilder {
+    pub fn build(self, ui: &Ui) -> AccordionStyle
 }
 ```
 
 | 方法 | 说明 |
 | --- | --- |
-| `from_theme` | 用 `set_theme` 设置的主题，按 `Ui` 当前的浅色或深色模式给出的外观。 |
+| `builder` | 主题的外观，没有可选项。 |
+| `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |

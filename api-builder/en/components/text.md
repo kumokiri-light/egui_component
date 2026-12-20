@@ -6,13 +6,13 @@ Typography with theme-aware colors, weights, underline and strikethrough, clicka
 pub fn preview(ui: &mut egui::Ui) {
     ui.set_width(360.0);
     let theme = egui_component::theme::current(ui);
-    let heading = TextStyle::from_theme(ui, TextVariant::Heading);
+    let heading = TextStyle::builder().variant(TextVariant::Heading).build(ui);
     ui.add(Text::new("The quick brown fox").style(heading));
     ui.add(Text::new("Jumps over the lazy dog. Text wraps to the width it is given."));
     let muted = TextStyle {
         size: theme.text_size.sm,
         color: theme.colors.gray.l6,
-        ..TextStyle::from_theme(ui, TextVariant::Body)
+        ..TextStyle::builder().build(ui)
     };
     ui.add(Text::new("Last updated two days ago").style(muted));
 }
@@ -35,7 +35,7 @@ pub fn sizes(ui: &mut egui::Ui) {
         let style = TextStyle {
             size,
             font_weight,
-            ..TextStyle::from_theme(ui, TextVariant::Body)
+            ..TextStyle::builder().build(ui)
         };
         ui.add(Text::new(format!("{size}pt text")).style(style));
     }
@@ -58,7 +58,7 @@ impl Text {
 | Method | Description |
 | --- | --- |
 | `new` | Text to show. |
-| `style` | How it looks. `from_theme` gives the theme's look; change any field before passing it in. |
+| `style` | How it looks. `XStyle::builder().build(ui)` gives the theme's look; change any field before passing it in. |
 | `selectable` | Can be selected and copied; on by default. |
 | `sense` | Input it reacts to; a click makes it focusable. |
 
@@ -72,19 +72,26 @@ pub fn text(ui: &mut Ui) {
 
 ## Style
 
-A style is plain data. `from_theme` builds it from the theme set with `egui_component::set_theme`, light or dark as the `Ui` is; every field is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`, and pass it to `.style()`.
+A style is plain data. `XStyle::builder()` takes the choices a style is made from, such as a variant, a size and a color, each with a default, and `build(ui)` resolves them against the theme set with `egui_component::set_theme`, light or dark as the `Ui` is. Every field of the result is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::builder().build(ui) }`, and pass it to `.style()`.
 
 ### `TextStyle`
 
 ```rust
 impl TextStyle {
-    pub fn from_theme(ui: &Ui, variant: TextVariant) -> Self
+    pub fn builder() -> TextStyleBuilder
+}
+
+impl TextStyleBuilder {
+    pub fn variant(mut self, variant: TextVariant) -> Self
+    pub fn build(self, ui: &Ui) -> TextStyle
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | Body or heading text in the foreground color. |
+| `builder` | Body or heading text in the foreground color. |
+| `variant` | Which variant. |
+| `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
 | --- | --- | --- |

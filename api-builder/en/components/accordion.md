@@ -42,7 +42,7 @@ pub fn independent(ui: &mut egui::Ui) {
     // Without `open`, egui remembers each item's state by its ID.
     let style = AccordionStyle {
         show_body_guide: true,
-        ..AccordionStyle::from_theme(ui)
+        ..AccordionStyle::builder().build(ui)
     };
     Accordion::new("Shipping")
         .description("Times and costs")
@@ -82,7 +82,7 @@ impl<'a> Accordion<'a> {
 | --- | --- |
 | `new` | An accordion with this title; the title also tells it apart unless `id_salt` is set. |
 | `id_salt` | Tells apart accordions that share a title. |
-| `style` | How it looks. `from_theme` gives the theme's look; change any field before passing it in. |
+| `style` | How it looks. `XStyle::builder().build(ui)` gives the theme's look; change any field before passing it in. |
 | `description` | Second line of text under the title. |
 | `default_open` | Whether one without `open` starts open. |
 | `open` | Keeps the open state in your `bool`, so a group can keep one item open at a time. Without it, egui keeps each one's state. |
@@ -100,19 +100,24 @@ pub fn accordion(ui: &mut Ui, open: &mut bool) {
 
 ## Style
 
-A style is plain data. `from_theme` builds it from the theme set with `egui_component::set_theme`, light or dark as the `Ui` is; every field is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`, and pass it to `.style()`.
+A style is plain data. `XStyle::builder()` takes the choices a style is made from, such as a variant, a size and a color, each with a default, and `build(ui)` resolves them against the theme set with `egui_component::set_theme`, light or dark as the `Ui` is. Every field of the result is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::builder().build(ui) }`, and pass it to `.style()`.
 
 ### `AccordionStyle`
 
 ```rust
 impl AccordionStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> AccordionStyleBuilder
+}
+
+impl AccordionStyleBuilder {
+    pub fn build(self, ui: &Ui) -> AccordionStyle
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | The look the theme set with `set_theme` gives, for the `Ui`'s light or dark mode. |
+| `builder` | The theme's look, with no choices to make. |
+| `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
 | --- | --- | --- |

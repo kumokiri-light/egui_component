@@ -11,7 +11,7 @@ pub fn preview(ui: &mut egui::Ui) {
             ("Outline", ButtonVariant::Outline),
             ("Ghost", ButtonVariant::Ghost),
         ] {
-            let style = ButtonStyle::from_theme(ui, variant, None, ButtonSize::Md);
+            let style = ButtonStyle::builder().variant(variant).build(ui);
             ui.add(Button::new(text).style(style));
         }
     });
@@ -33,7 +33,7 @@ pub fn sizes(ui: &mut egui::Ui) {
             ("Medium", ButtonSize::Md),
             ("Large", ButtonSize::Lg),
         ] {
-            let style = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, size);
+            let style = ButtonStyle::builder().variant(ButtonVariant::Outline).size(size).build(ui);
             ui.add(Button::new(text).style(style));
         }
     });
@@ -47,7 +47,7 @@ pub fn sizes(ui: &mut egui::Ui) {
 ```rust
 pub fn icons(ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
-        let outline = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, ButtonSize::Md);
+        let outline = ButtonStyle::builder().variant(ButtonVariant::Outline).build(ui);
         ui.add(Button::new("New branch").style(outline).icon_left(lucide::GIT_BRANCH));
         ui.add(Button::new("Continue").icon_right(lucide::ARROW_RIGHT));
     });
@@ -61,7 +61,7 @@ pub fn icons(ui: &mut egui::Ui) {
 ```rust
 pub fn states(ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
-        let outline = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, ButtonSize::Md);
+        let outline = ButtonStyle::builder().variant(ButtonVariant::Outline).build(ui);
         ui.add_enabled(false, Button::new("Disabled").style(outline));
         ui.add(Button::new("Saving").loading(true));
         // The spinner can go at the end instead, in place of the icon there.
@@ -77,13 +77,13 @@ pub fn states(ui: &mut egui::Ui) {
 
 ## 变体
 
-`ButtonStyle::from_theme` 接收变体、尺寸和可选的色阶。默认是中性灰，传入主题中的色阶（比如 `colors.red`）就会用它上色：
+`ButtonStyle::builder()` 接收变体、尺寸和可选的色阶。默认是中性灰，传入主题中的色阶（比如 `colors.red`）就会用它上色：
 
 ```rust
-let solid = ButtonStyle::from_theme(ui, ButtonVariant::Solid, None, ButtonSize::Md);
-let outline = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, ButtonSize::Md);
+let solid = ButtonStyle::builder().build(ui);
+let outline = ButtonStyle::builder().variant(ButtonVariant::Outline).build(ui);
 let red = theme::current(ui).colors.red;
-let danger = ButtonStyle::from_theme(ui, ButtonVariant::Solid, Some(red), ButtonSize::Md);
+let danger = ButtonStyle::builder().color(red).build(ui);
 ```
 
 > [!TIP]
@@ -110,7 +110,7 @@ impl<'a> Button<'a> {
 | 方法 | 说明 |
 | --- | --- |
 | `new` | 带这段文字的按钮；文字为空时是纯图标按钮。 |
-| `style` | 外观。`from_theme` 给出主题的外观；传入前可以改任意字段。 |
+| `style` | 外观。`XStyle::builder().build(ui)` 给出主题的外观；传入前可以改任意字段。 |
 | `icon_left` | 文字前的图标。 |
 | `icon_right` | 文字后的图标。 |
 | `width` | 固定宽度；放不下的文字以省略号结尾。不设置时按内容决定宽度。 |
@@ -131,19 +131,30 @@ pub fn button(ui: &mut Ui) {
 
 ## 样式
 
-样式是普通数据。`from_theme` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题构建它；所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`，再传给 `.style()`。
+样式是普通数据。`XStyle::builder()` 接收构成样式的选项，比如变体、尺寸和颜色，每项都有默认值；`build(ui)` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题解析出样式。结果的所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::builder().build(ui) }`，再传给 `.style()`。
 
 ### `ButtonStyle`
 
 ```rust
 impl ButtonStyle {
-    pub fn from_theme(ui: &Ui, variant: ButtonVariant, color: Option<Color>, size: ButtonSize) -> Self
+    pub fn builder() -> ButtonStyleBuilder
+}
+
+impl ButtonStyleBuilder {
+    pub fn variant(mut self, variant: ButtonVariant) -> Self
+    pub fn size(mut self, size: ButtonSize) -> Self
+    pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn build(self, ui: &Ui) -> ButtonStyle
 }
 ```
 
 | 方法 | 说明 |
 | --- | --- |
-| `from_theme` | 主题在某个变体、颜色和尺寸下的按钮；不给颜色时用前景色。 |
+| `builder` | 主题在某个变体、颜色和尺寸下的按钮；不给颜色时用前景色。 |
+| `variant` | 变体。 |
+| `size` | 尺寸；不设置时为 `Md`。 |
+| `color` | 主题里的一个色阶，比如 `colors.red`，或 `None` 用默认颜色。 |
+| `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |

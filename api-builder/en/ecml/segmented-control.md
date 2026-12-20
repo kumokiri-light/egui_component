@@ -62,12 +62,12 @@ Each field of the component's Rust style struct (such as `ButtonStyle`) is an at
 | `selected.palette.text_color` | `$theme` color |
 | `selected.palette.stroke.width` | length (`f32`) |
 | `selected.palette.stroke.color` | `$theme` color |
-| `selected.metrics.height` | length (`f32`) |
-| `selected.metrics.padding_x` | length (`f32`) |
+| `selected.metrics.min_height` | length (`f32`) |
+| `selected.metrics.inner_margin` (`.left` `.right` `.top` `.bottom`) | margin (`i8`, -128 to 127) |
 | `selected.metrics.text_size` | length (`f32`) |
 | `selected.metrics.icon_size` | length (`f32`) |
 | `selected.metrics.corner_radius` (`.nw` `.ne` `.sw` `.se`) | radius (`u8`, 0 to 255) |
-| `selected.metrics.gap` | length (`f32`) |
+| `selected.metrics.icon_spacing` | length (`f32`) |
 | `selected.font_weight` | font weight, such as `medium` |
 | `unselected.palette.fill` | `$theme` color |
 | `unselected.palette.hover_fill` | `$theme` color |
@@ -75,19 +75,19 @@ Each field of the component's Rust style struct (such as `ButtonStyle`) is an at
 | `unselected.palette.text_color` | `$theme` color |
 | `unselected.palette.stroke.width` | length (`f32`) |
 | `unselected.palette.stroke.color` | `$theme` color |
-| `unselected.metrics.height` | length (`f32`) |
-| `unselected.metrics.padding_x` | length (`f32`) |
+| `unselected.metrics.min_height` | length (`f32`) |
+| `unselected.metrics.inner_margin` (`.left` `.right` `.top` `.bottom`) | margin (`i8`, -128 to 127) |
 | `unselected.metrics.text_size` | length (`f32`) |
 | `unselected.metrics.icon_size` | length (`f32`) |
 | `unselected.metrics.corner_radius` (`.nw` `.ne` `.sw` `.se`) | radius (`u8`, 0 to 255) |
-| `unselected.metrics.gap` | length (`f32`) |
+| `unselected.metrics.icon_spacing` | length (`f32`) |
 | `unselected.font_weight` | font weight, such as `medium` |
 | `track_fill` | `$theme` color |
 | `track_stroke.width` | length (`f32`) |
 | `track_stroke.color` | `$theme` color |
 | `track_corner_radius` (`.nw` `.ne` `.sw` `.se`) | radius (`u8`, 0 to 255) |
-| `track_padding` | length (`f32`) |
-| `gap` | length (`f32`) |
+| `track_inner_margin` (`.left` `.right` `.top` `.bottom`) | margin (`i8`, -128 to 127) |
+| `item_spacing` | length (`f32`) |
 
 
 

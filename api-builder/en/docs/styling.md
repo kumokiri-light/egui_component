@@ -4,13 +4,13 @@ Start from the theme's style for a component, then change any field, from its he
 
 ## From the theme
 
-Every component has a style struct, such as `ButtonStyle`, made from the theme with `from_theme`. Without one, a component uses its default: a solid, medium button, for example. `from_theme` takes what picks the look, such as a variant, a size and an optional color scale, and reads the theme and the color mode from `ui`:
+Every component has a style struct, such as `ButtonStyle`, made from the theme with its builder. Without one, a component uses its default: a solid, medium button, for example. `ButtonStyle::builder()` takes what picks the look, such as `.variant(..)`, `.size(..)` and `.color(..)`, each with a default, and `.build(ui)` reads the theme and the color mode from `ui`:
 
 ```rust
 use egui_component::components::button::{Button, ButtonStyle};
 use egui_component::theme::{ButtonSize, ButtonVariant};
 
-let ghost = ButtonStyle::from_theme(ui, ButtonVariant::Ghost, None, ButtonSize::Sm);
+let ghost = ButtonStyle::builder().variant(ButtonVariant::Ghost).size(ButtonSize::Sm).build(ui);
 ui.add(Button::new("Cancel").style(ghost));
 ```
 
@@ -25,7 +25,7 @@ pub fn sizes(ui: &mut egui::Ui) {
             ("Medium", ButtonSize::Md),
             ("Large", ButtonSize::Lg),
         ] {
-            let style = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, size);
+            let style = ButtonStyle::builder().variant(ButtonVariant::Outline).size(size).build(ui);
             ui.add(Button::new(text).style(style));
         }
     });
@@ -40,19 +40,19 @@ A style is plain data with public fields. Start from the style closest to what y
 pub fn custom(ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
         // A style from the theme, then the fields this button changes.
-        let mut pill = ButtonStyle::from_theme(ui, ButtonVariant::Solid, None, ButtonSize::Md);
+        let mut pill = ButtonStyle::builder().build(ui);
         pill.metrics.corner_radius = egui::CornerRadius::same(255);
-        pill.metrics.padding_x = 20.0;
+        pill.metrics.inner_margin = egui::Margin::symmetric(20, 0);
         ui.add(Button::new("Rounded").style(pill));
         // The same variant in another of the theme's color scales.
         let colors = egui_component::theme::current(ui).colors;
         let danger =
-            ButtonStyle::from_theme(ui, ButtonVariant::Surface, Some(colors.red), ButtonSize::Md);
+            ButtonStyle::builder().variant(ButtonVariant::Surface).color(colors.red).build(ui);
         ui.add(Button::new("Delete").style(danger));
         // A palette from a scale, set on any style.
         let done = ButtonStyle {
             palette: colors.green.to_button_palette(ButtonVariant::Outline),
-            ..ButtonStyle::from_theme(ui, ButtonVariant::Ghost, None, ButtonSize::Md)
+            ..ButtonStyle::builder().variant(ButtonVariant::Ghost).build(ui)
         };
         ui.add(Button::new("Done").style(done));
     });
@@ -62,8 +62,8 @@ pub fn custom(ui: &mut egui::Ui) {
 A button's colors are in `palette` and its sizes in `metrics`, so you can also replace either whole:
 
 ```rust
-let mut style = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, ButtonSize::Md);
-style.metrics.height = 40.0;
+let mut style = ButtonStyle::builder().variant(ButtonVariant::Outline).build(ui);
+style.metrics.min_height = 40.0;
 style.font_weight = FontWeight::SemiBold;
 ```
 
@@ -75,7 +75,7 @@ If a style comes up in many places, give it a name in your app. It is an ordinar
 fn toolbar_button(ui: &egui::Ui) -> ButtonStyle {
     ButtonStyle {
         font_weight: FontWeight::Regular,
-        ..ButtonStyle::from_theme(ui, ButtonVariant::Ghost, None, ButtonSize::Sm)
+        ..ButtonStyle::builder().variant(ButtonVariant::Ghost).size(ButtonSize::Sm).build(ui)
     }
 }
 ```

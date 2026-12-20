@@ -9,7 +9,7 @@ pub fn preview(ui: &mut egui::Ui) {
     with_state(ui, initial, |ui, (selection, month)| {
         let picker = DatePicker::new(selection, month)
             .id_salt("date")
-            .placeholder("Pick a date")
+            .hint_text("Pick a date")
             .caption_layout(CaptionLayout::Dropdowns)
             .today(today);
         ui.add(picker);
@@ -34,12 +34,12 @@ pub fn range(ui: &mut egui::Ui) {
         _ => String::new(),
     };
     with_state(ui, initial, |ui, (selection, month)| {
-        let mut style = DatePickerStyle::from_theme(ui);
+        let mut style = DatePickerStyle::builder().build(ui);
         style.trigger.width = Some(320.0);
         let picker = DatePicker::new(selection, month)
             .id_salt("range")
             .style(style)
-            .placeholder("Pick a range")
+            .hint_text("Pick a range")
             .format_selection(&format)
             .number_of_months(2)
             .today(today);
@@ -57,7 +57,7 @@ impl<'a> DatePicker<'a> {
     pub fn new(selection: &'a mut Selection, month: &'a mut YearMonth) -> Self
     pub fn id_salt(mut self, id_salt: impl egui::AsIdSalt) -> Self
     pub fn style(mut self, style: DatePickerStyle) -> Self
-    pub fn placeholder(mut self, placeholder: impl Into<String>) -> Self
+    pub fn hint_text(mut self, hint_text: impl Into<String>) -> Self
     pub fn format_selection(mut self, format_selection: &'a dyn Fn(&Selection) -> String) -> Self
     pub fn close_on_selection(mut self, close_on_selection: bool) -> Self
     pub fn first_weekday(mut self, first_weekday: egui_component::components::calendar::Weekday) -> Self
@@ -80,8 +80,8 @@ impl<'a> DatePicker<'a> {
 | --- | --- |
 | `new` | 一个打开日历的触发器；选中的日期或范围写进 `selection`，`month` 保存显示的月份。 |
 | `id_salt` | 区分同一个 `Ui` 里的多个日期选择器。 |
-| `style` | 外观。`from_theme` 给出主题的外观；传入前可以改任意字段。 |
-| `placeholder` | 没有内容时显示。 |
+| `style` | 外观。`XStyle::builder().build(ui)` 给出主题的外观；传入前可以改任意字段。 |
+| `hint_text` | 没有内容时显示。 |
 | `format_selection` | 触发器为选中内容显示的文字。 |
 | `close_on_selection` | 选中一个日期或一个范围后关闭弹出层；默认开启。 |
 | `first_weekday` | 每周从哪一天开始；默认周日。 |
@@ -115,26 +115,31 @@ pub fn date_picker(ui: &mut Ui, selection: &mut Selection, month: &mut YearMonth
     ui.add(
         DatePicker::new(selection, month)
             .id_salt("due")
-            .placeholder("Pick a date"),
+            .hint_text("Pick a date"),
     );
 }
 ```
 
 ## 样式
 
-样式是普通数据。`from_theme` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题构建它；所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`，再传给 `.style()`。
+样式是普通数据。`XStyle::builder()` 接收构成样式的选项，比如变体、尺寸和颜色，每项都有默认值；`build(ui)` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题解析出样式。结果的所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::builder().build(ui) }`，再传给 `.style()`。
 
 ### `DatePickerStyle`
 
 ```rust
 impl DatePickerStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> DatePickerStyleBuilder
+}
+
+impl DatePickerStyleBuilder {
+    pub fn build(self, ui: &Ui) -> DatePickerStyle
 }
 ```
 
 | 方法 | 说明 |
 | --- | --- |
-| `from_theme` | 主题的日期选择器。 |
+| `builder` | 主题的日期选择器。 |
+| `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |

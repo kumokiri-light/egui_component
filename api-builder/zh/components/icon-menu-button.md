@@ -37,7 +37,7 @@ impl<'a> IconMenuButton<'a> {
 | --- | --- |
 | `new` | 第一个是主图标，后面是菜单里的图标。 |
 | `id_salt` | 给菜单命名，以便用 `popup_id` 找到它。 |
-| `style` | 外观。`from_theme` 给出主题的外观；传入前可以改任意字段。 |
+| `style` | 外观。`XStyle::builder().build(ui)` 给出主题的外观；传入前可以改任意字段。 |
 | `menu_handle_aria_label` | 菜单把手给屏幕阅读器读的名称。 |
 | `close_behavior` | 弹出层何时关闭；默认点击时关闭。 |
 | `popup_id` | 这个 `Ui` 里设置了 `id_salt` 的按钮的菜单 id。 |
@@ -77,26 +77,31 @@ impl<'a> IconWithTooltip<'a> {
 
 ## 样式
 
-样式是普通数据。`from_theme` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题构建它；所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`，再传给 `.style()`。
+样式是普通数据。`XStyle::builder()` 接收构成样式的选项，比如变体、尺寸和颜色，每项都有默认值；`build(ui)` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题解析出样式。结果的所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::builder().build(ui) }`，再传给 `.style()`。
 
 ### `IconMenuButtonStyle`
 
 ```rust
 impl IconMenuButtonStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> IconMenuButtonStyleBuilder
+}
+
+impl IconMenuButtonStyleBuilder {
+    pub fn build(self, ui: &Ui) -> IconMenuButtonStyle
 }
 ```
 
 | 方法 | 说明 |
 | --- | --- |
-| `from_theme` | 用 `set_theme` 设置的主题，按 `Ui` 当前的浅色或深色模式给出的外观。 |
+| `builder` | 主题的外观，没有可选项。 |
+| `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `button` | `icon_button::IconButtonStyle` | 主图标按钮的样式。 |
 | `menu` | `MenuStyle` | 菜单的样式。 |
 | `tooltip` | `tooltip::TooltipStyle` | 提示的样式。 |
-| `gap` | `f32` | 按钮和菜单把手之间的间距。 |
+| `item_spacing` | `f32` | 按钮和菜单把手之间的间距。 |
 | `menu_handle_width` | `f32` | 打开菜单的把手宽度。 |
 | `menu_handle_icon_size` | `f32` | 把手箭头的大小。 |
 

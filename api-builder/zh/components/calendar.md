@@ -67,7 +67,7 @@ impl<'a> Calendar<'a> {
 | --- | --- |
 | `new` | 日历：把选中的日期或范围写进 `selection`，把显示的月份存在 `month`。 |
 | `id_salt` | 区分同一个 `Ui` 里的多个日历。 |
-| `style` | 外观。`from_theme` 给出主题的外观；传入前可以改任意字段。 |
+| `style` | 外观。`XStyle::builder().build(ui)` 给出主题的外观；传入前可以改任意字段。 |
 | `first_weekday` | 每周从哪一天开始；默认周日。 |
 | `number_of_months` | 并排显示的月数，1 到 12。 |
 | `fixed_weeks` | 总是显示六周，高度不会变。 |
@@ -101,19 +101,24 @@ pub fn calendar(ui: &mut Ui, selection: &mut Selection, month: &mut YearMonth) {
 
 ## 样式
 
-样式是普通数据。`from_theme` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题构建它；所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`，再传给 `.style()`。
+样式是普通数据。`XStyle::builder()` 接收构成样式的选项，比如变体、尺寸和颜色，每项都有默认值；`build(ui)` 按 `Ui` 当前的浅色或深色模式，从 `egui_component::set_theme` 设置的主题解析出样式。结果的所有字段都是公开的，可以用结构体更新语法改任意字段，`XStyle { width: 200.0, ..XStyle::builder().build(ui) }`，再传给 `.style()`。
 
 ### `CalendarStyle`
 
 ```rust
 impl CalendarStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> CalendarStyleBuilder
+}
+
+impl CalendarStyleBuilder {
+    pub fn build(self, ui: &Ui) -> CalendarStyle
 }
 ```
 
 | 方法 | 说明 |
 | --- | --- |
-| `from_theme` | 用 `set_theme` 设置的主题，按 `Ui` 当前的浅色或深色模式给出的外观。 |
+| `builder` | 主题的外观，没有可选项。 |
+| `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
@@ -123,10 +128,10 @@ impl CalendarStyle {
 | `caption_text` | `text::TextStyle` | 月份标题的样式。 |
 | `nav_button` | `icon_button::IconButtonStyle` | 上一月、下一月按钮的样式。 |
 | `day_size` | `f32` | 日期格子的最小尺寸。 |
-| `row_gap` | `f32` | 周与周之间的间距。 |
-| `month_gap` | `f32` | 并排的月份之间的间距。 |
-| `header_gap` | `f32` | 头部控件之间的间距。 |
-| `padding` | `i8` | 日历四周的留白。 |
+| `row_spacing` | `f32` | 周与周之间的间距。 |
+| `month_spacing` | `f32` | 并排的月份之间的间距。 |
+| `header_spacing` | `f32` | 头部控件之间的间距。 |
+| `inner_margin` | `egui::Margin` | 日历四周的留白。 |
 | `text_size` | `f32` | 文字大小。 |
 | `corner_radius` | `egui::CornerRadius` | 圆角。 |
 | `fill` | `Color32` | 背景。 |
@@ -139,7 +144,7 @@ impl CalendarStyle {
 | `selected_text_color` | `Color32` | 选中日期的文字颜色。 |
 | `range_fill` | `Color32` | 范围内日期的背景。 |
 | `today_stroke` | `Stroke` | 今天的边框。 |
-| `border_stroke` | `Stroke` | 日历的边框。 |
+| `stroke` | `Stroke` | 日历的边框。 |
 | `focus_ring` | `FocusRing` | 获得键盘焦点时绘制的焦点环。 |
 
 ## 无障碍

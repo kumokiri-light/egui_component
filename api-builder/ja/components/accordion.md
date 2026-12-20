@@ -42,7 +42,7 @@ pub fn independent(ui: &mut egui::Ui) {
     // Without `open`, egui remembers each item's state by its ID.
     let style = AccordionStyle {
         show_body_guide: true,
-        ..AccordionStyle::from_theme(ui)
+        ..AccordionStyle::builder().build(ui)
     };
     Accordion::new("Shipping")
         .description("Times and costs")
@@ -82,7 +82,7 @@ impl<'a> Accordion<'a> {
 | --- | --- |
 | `new` | このタイトルのアコーディオン。`id_salt` がなければタイトルでも区別する。 |
 | `id_salt` | 同じタイトルのアコーディオンを区別する。 |
-| `style` | 見た目。`from_theme` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
+| `style` | 見た目。`XStyle::builder().build(ui)` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
 | `description` | タイトルの下の 2 行目の文字。 |
 | `default_open` | `open` がないものを最初に開いておくか。 |
 | `open` | 開閉状態をあなたの `bool` に持たせ、グループで一つだけ開いておける。なければ egui がそれぞれの状態を持つ。 |
@@ -100,19 +100,24 @@ pub fn accordion(ui: &mut Ui, open: &mut bool) {
 
 ## スタイル
 
-スタイルはただのデータ。`from_theme` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて作る。フィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }` でどれでも変更し、`.style()` に渡す。
+スタイルはただのデータ。`XStyle::builder()` はバリアント、サイズ、色などスタイルを決める選択肢を受け取り、それぞれに既定値がある。`build(ui)` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせてそれらを解決する。結果のフィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::builder().build(ui) }` でどれでも変更し、`.style()` に渡す。
 
 ### `AccordionStyle`
 
 ```rust
 impl AccordionStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> AccordionStyleBuilder
+}
+
+impl AccordionStyleBuilder {
+    pub fn build(self, ui: &Ui) -> AccordionStyle
 }
 ```
 
 | メソッド | 説明 |
 | --- | --- |
-| `from_theme` | `set_theme` で設定したテーマが、`Ui` のライトまたはダークに合わせて返す見た目。 |
+| `builder` | テーマの見た目。選ぶものはない。 |
+| `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |

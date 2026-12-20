@@ -11,7 +11,7 @@ pub fn preview(ui: &mut egui::Ui) {
             ("Outline", ButtonVariant::Outline),
             ("Ghost", ButtonVariant::Ghost),
         ] {
-            let style = ButtonStyle::from_theme(ui, variant, None, ButtonSize::Md);
+            let style = ButtonStyle::builder().variant(variant).build(ui);
             ui.add(Button::new(text).style(style));
         }
     });
@@ -26,7 +26,7 @@ egui_component は [egui](https://github.com/emilk/egui) のための UI コン�
 
 - **既存の UI に干渉しない。** egui 全体の `Visuals` を書き換えません。egui 標準のウィジェットと並べて、どの `eframe` アプリや独自の egui 統合でも使えます。
 - **そのままで整った見た目。** どのコンポーネントも見た目をテーマから取るので、設定なしで完成した画面になります。
-- **すべて調整できる。** スタイルはただの構造体です。`ButtonStyle::from_theme(..)` から始めて、高さ、余白、色、角丸、太さなど、どのフィールドも変えられます。
+- **すべて調整できる。** スタイルはただの構造体です。`ButtonStyle::builder().build(ui)` から始めて、高さ、余白、色、角丸、太さなど、どのフィールドも変えられます。
 - **ライトとダーク。** 1 つのテーマに両方のカラーモードが入っていて、コンポーネントは egui の visuals が今いる方で描画されます。
 
 ## コンポーネントの呼び出し方

@@ -27,7 +27,7 @@ pub fn sizes(ui: &mut egui::Ui) {
             (SwitchSize::Lg, None),
             (SwitchSize::Md, Some(green)),
         ] {
-            let style = SwitchStyle::from_theme(ui, size, color);
+            let style = SwitchStyle::builder().size(size).color(color).build(ui);
             with_state(ui, true, |ui, on: &mut bool| {
                 ui.add(Switch::new(on).style(style).aria_label("Wi-Fi"));
             });
@@ -53,7 +53,7 @@ impl<'a> Switch<'a> {
 | Method | Description |
 | --- | --- |
 | `new` | A switch; a click flips the `bool`. |
-| `style` | How it looks. `from_theme` gives the theme's look; change any field before passing it in. |
+| `style` | How it looks. `XStyle::builder().build(ui)` gives the theme's look; change any field before passing it in. |
 | `aria_label` | Screen reader name, like `aria-label`; never drawn. |
 
 A minimal example:
@@ -66,19 +66,28 @@ pub fn switch(ui: &mut Ui, dark_mode: &mut bool) {
 
 ## Style
 
-A style is plain data. `from_theme` builds it from the theme set with `egui_component::set_theme`, light or dark as the `Ui` is; every field is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`, and pass it to `.style()`.
+A style is plain data. `XStyle::builder()` takes the choices a style is made from, such as a variant, a size and a color, each with a default, and `build(ui)` resolves them against the theme set with `egui_component::set_theme`, light or dark as the `Ui` is. Every field of the result is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::builder().build(ui) }`, and pass it to `.style()`.
 
 ### `SwitchStyle`
 
 ```rust
 impl SwitchStyle {
-    pub fn from_theme(ui: &Ui, size: SwitchSize, color: Option<Color>) -> Self
+    pub fn builder() -> SwitchStyleBuilder
+}
+
+impl SwitchStyleBuilder {
+    pub fn size(mut self, size: SwitchSize) -> Self
+    pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn build(self, ui: &Ui) -> SwitchStyle
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | The theme's switch at a size, filled with a color while on; the primary color by default. |
+| `builder` | The theme's switch at a size, filled with a color while on; the primary color by default. |
+| `size` | Which size; `Md` unless set. |
+| `color` | A color scale from the theme, such as `colors.red`, or `None` for the default. |
+| `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
 | --- | --- | --- |

@@ -4,10 +4,10 @@ Focused surfaces for decisions that need a little more attention.
 
 ```rust
 pub fn preview(ui: &mut egui::Ui) {
-    let outline = ButtonStyle::from_theme(ui, ButtonVariant::Outline, None, ButtonSize::Md);
+    let outline = ButtonStyle::builder().variant(ButtonVariant::Outline).build(ui);
     let muted = TextStyle {
         color: egui_component::theme::current(ui).colors.gray.l6,
-        ..TextStyle::from_theme(ui, TextVariant::Body)
+        ..TextStyle::builder().build(ui)
     };
     with_state(ui, false, |ui, open: &mut bool| {
         if ui.add(Button::new("Edit profile").style(outline)).clicked() {
@@ -60,7 +60,7 @@ impl<'a> Dialog<'a> {
 | Method | Description |
 | --- | --- |
 | `new` | A dialog with this id, which must be unique and stay the same between frames. |
-| `style` | How it looks. `from_theme` gives the theme's look; change any field before passing it in. |
+| `style` | How it looks. `XStyle::builder().build(ui)` gives the theme's look; change any field before passing it in. |
 | `width` | Width of the content; 400 by default, and `0.0` fits the content. |
 | `height` | Height of the content; `0.0`, the default, fits the content up to the screen. |
 | `open` | Shows it while the `bool` is `true`, and sets it to `false` when asked to close. Without it, it always shows and only reports close requests. |
@@ -96,19 +96,24 @@ pub fn dialog(ui: &mut Ui, open: &mut bool) {
 
 ## Style
 
-A style is plain data. `from_theme` builds it from the theme set with `egui_component::set_theme`, light or dark as the `Ui` is; every field is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }`, and pass it to `.style()`.
+A style is plain data. `XStyle::builder()` takes the choices a style is made from, such as a variant, a size and a color, each with a default, and `build(ui)` resolves them against the theme set with `egui_component::set_theme`, light or dark as the `Ui` is. Every field of the result is public, so change any with struct update syntax, `XStyle { width: 200.0, ..XStyle::builder().build(ui) }`, and pass it to `.style()`.
 
 ### `DialogStyle`
 
 ```rust
 impl DialogStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> DialogStyleBuilder
+}
+
+impl DialogStyleBuilder {
+    pub fn build(self, ui: &Ui) -> DialogStyle
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | The look the theme set with `set_theme` gives, for the `Ui`'s light or dark mode. |
+| `builder` | The theme's look, with no choices to make. |
+| `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
 | --- | --- | --- |
@@ -120,19 +125,19 @@ impl DialogStyle {
 
 ```rust
 impl ModalHeaderStyle {
-    pub fn from_theme(ui: &Ui) -> Self
+    pub fn builder() -> ModalHeaderStyleBuilder
 }
 ```
 
 | Method | Description |
 | --- | --- |
-| `from_theme` | The look the theme set with `set_theme` gives, for the `Ui`'s light or dark mode. |
+| `builder` | The theme's look, with no choices to make. |
 
 | Field | Type | Description |
 | --- | --- | --- |
 | `title` | `super::text::TextStyle` | Style of the title text. |
 | `close_button` | `super::icon_button::IconButtonStyle` | Style of the close button. |
-| `gap` | `f32` | Space between the title and the close button. |
+| `item_spacing` | `f32` | Space between the title and the close button. |
 
 ## Accessibility
 

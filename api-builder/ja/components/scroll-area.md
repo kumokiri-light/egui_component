@@ -7,9 +7,9 @@ pub fn preview(ui: &mut egui::Ui) {
     ui.set_width(220.0);
     let heading = TextStyle {
         size: egui_component::theme::current(ui).text_size.md,
-        ..TextStyle::from_theme(ui, TextVariant::Body)
+        ..TextStyle::builder().build(ui)
     };
-    let framed = ScrollAreaStyle::from_theme(ui, true);
+    let framed = ScrollAreaStyle::builder().framed(true).build(ui);
     ScrollArea::vertical()
         .id_salt("tags")
         .style(framed)
@@ -54,7 +54,7 @@ impl ScrollArea {
 | `horizontal` | 左右にスクロールする領域。 |
 | `both` | 両方向にスクロールする領域。 |
 | `id_salt` | 同じ `Ui` のスクロール領域を区別し、スクロール位置を保つ。 |
-| `style` | 見た目。`from_theme` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
+| `style` | 見た目。`XStyle::builder().build(ui)` がテーマの見た目を返す。渡す前にどのフィールドも変更できる。 |
 | `max_height` | この高さまで伸びる。既定は残りの空間。 |
 | `min_height` | 最小の高さ。 |
 | `auto_shrink` | 内容が小さいとき各方向で縮むか。 |
@@ -94,19 +94,26 @@ pub fn scroll_area(ui: &mut Ui) {
 
 ## スタイル
 
-スタイルはただのデータ。`from_theme` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて作る。フィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::from_theme(ui, ..) }` でどれでも変更し、`.style()` に渡す。
+スタイルはただのデータ。`XStyle::builder()` はバリアント、サイズ、色などスタイルを決める選択肢を受け取り、それぞれに既定値がある。`build(ui)` は `egui_component::set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせてそれらを解決する。結果のフィールドはすべて公開されているので、構造体更新構文 `XStyle { width: 200.0, ..XStyle::builder().build(ui) }` でどれでも変更し、`.style()` に渡す。
 
 ### `ScrollAreaStyle`
 
 ```rust
 impl ScrollAreaStyle {
-    pub fn from_theme(ui: &Ui, framed: bool) -> Self
+    pub fn builder() -> ScrollAreaStyleBuilder
+}
+
+impl ScrollAreaStyleBuilder {
+    pub fn framed(mut self, framed: bool) -> Self
+    pub fn build(self, ui: &Ui) -> ScrollAreaStyle
 }
 ```
 
 | メソッド | 説明 |
 | --- | --- |
-| `from_theme` | ただのビューポート。`framed` ならテーマのカードの枠の中に入れる。 |
+| `builder` | ただのビューポート。`framed` ならテーマのカードの枠の中に入れる。 |
+| `framed` | テーマのカード枠に入れ、少し余白をとる。設定しなければ枠のないビューポート。 |
+| `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |
