@@ -11,15 +11,19 @@
 - [Theming](/egui_component/api-builder/en/docs/theming.md): A theme holds the colors, corners, text sizes and control sizes every component reads, in a light and a dark mode.
 - [Styling components](/egui_component/api-builder/en/docs/styling.md): Start from the theme's style for a component, then change any field, from its height to its palette.
 - [Color mode](/egui_component/api-builder/en/docs/color-mode.md): Switch between the light and dark theme with egui's own color mode, follow the system's, and give egui's panels the theme's background.
-- [Fonts](/egui_component/api-builder/en/docs/fonts.md): Use egui's default fonts, or load your own with every weight, fallbacks for other scripts, and fonts fetched at run time.
 - [Icons](/egui_component/api-builder/en/docs/icons.md): The built-in icons components use, the full Lucide set behind a feature, and your own SVGs.
 - [Markdown](/egui_component/api-builder/en/docs/markdown.md): Draw Markdown documents with the theme, and draw chosen elements with your own components, as MDX does.
 - [ECML](/egui_component/api-builder/en/docs/ecml.md): Describe the UI in templates that reload while the app runs, and keep the state in Rust.
 - [Routing](/egui_component/api-builder/en/docs/routing.md): Typed pages with real URLs, history, path and search parameters, for native and Web apps.
+- [Fonts](/egui_component/api-builder/en/docs/fonts.md): Use egui's default fonts, or load your own with every weight, fallbacks for other scripts, and fonts fetched at run time.
+- [Toast](/egui_component/api-builder/en/docs/toast.md): Short notices that float over the app and leave on their own, queued from anywhere with the context.
+- [Form](/egui_component/api-builder/en/docs/form.md): Fields that validate as the user types, with submit, reset and errors that screen readers announce.
+- [Animation](/egui_component/api-builder/en/docs/animation.md): Spring animations that keep their speed when the target moves, the same at any frame rate.
 
 ## Components
 
 - [Accordion](/egui_component/api-builder/en/components/accordion.md): Reveal supporting content in independently collapsible sections.
+- [Animation](/egui_component/api-builder/en/components/animation.md): Spring animations for any value, the same at any frame rate.
 - [Avatar](/egui_component/api-builder/en/components/avatar.md): A compact visual identity for people, teams, and accounts.
 - [Badge](/egui_component/api-builder/en/components/badge.md): A small rounded label for a status, a count or a version. Three variants in one size, with icons, a loading spinner and theme colors.
 - [Button](/egui_component/api-builder/en/components/button.md): Starts an action. Four variants and four sizes, with disabled and loading states and an icon on either side.
@@ -33,6 +37,8 @@
 - [Divider](/egui_component/api-builder/en/components/divider.md): Create structure and breathing room between pieces of content.
 - [Drawer](/egui_component/api-builder/en/components/drawer.md): Animated side panels with a scrollable body and fixed actions.
 - [Field](/egui_component/api-builder/en/components/field.md): Bring labels, controls, and validation into a consistent layout.
+- [Font](/egui_component/api-builder/en/components/font.md): Load font families with every weight, with fallbacks for other scripts.
+- [Form](/egui_component/api-builder/en/components/form.md): Fields that validate, with submit, reset and announced errors.
 - [Icon Button](/egui_component/api-builder/en/components/icon-button.md): A compact action with an icon and customizable interaction states.
 - [Icon Menu Button](/egui_component/api-builder/en/components/icon-menu-button.md): Compact icon triggers for contextual menus.
 - [Icon](/egui_component/api-builder/en/components/icon.md): Small, expressive symbols that bring clarity to your interface.
@@ -48,7 +54,7 @@
 - [Switch](/egui_component/api-builder/en/components/switch.md): A direct control for a setting that is either on or off.
 - [Text Edit](/egui_component/api-builder/en/components/text-edit.md): Text inputs with flexible visual styles and password support.
 - [Text](/egui_component/api-builder/en/components/text.md): Typography with theme-aware colors, weights, underline and strikethrough, clickable text, and managed fonts.
-- [Toast](/egui_component/api-builder/en/components/toast.md): Timely, lightweight feedback without interrupting the workflow.
+- [Toast](/egui_component/api-builder/en/components/toast.md): Short notices that float over the app and leave on their own.
 - [Tooltip](/egui_component/api-builder/en/components/tooltip.md): Helpful context, revealed when it is needed.
 - [Virtual List](/egui_component/api-builder/en/components/virtual-list.md): Draw only the rows near the view, for lists of thousands.
 - [Window](/egui_component/api-builder/en/components/window.md): A floating panel that people can move, with a header and a close button.

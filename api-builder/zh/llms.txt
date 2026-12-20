@@ -11,15 +11,19 @@
 - [主题](/egui_component/api-builder/zh/docs/theming.md): 主题保存每个组件都会读取的颜色、圆角、字号和控件尺寸，分亮色和暗色两种模式。
 - [组件样式](/egui_component/api-builder/zh/docs/styling.md): 从主题生成组件的样式，再改其中任何字段，从高度到配色。
 - [颜色模式](/egui_component/api-builder/zh/docs/color-mode.md): 用 egui 自己的颜色模式在亮色和暗色主题之间切换，跟随系统设置，并让 egui 的面板使用主题的背景色。
-- [字体](/egui_component/api-builder/zh/docs/fonts.md): 使用 egui 默认字体，或加载自己的字体：支持全部字重、其他文字的回退字体，以及运行时下载的字体。
 - [图标](/egui_component/api-builder/zh/docs/icons.md): 组件使用的内置图标、通过 feature 提供的全套 Lucide 图标，以及你自己的 SVG。
 - [Markdown](/egui_component/api-builder/zh/docs/markdown.md): 按主题绘制 Markdown 文档，并像 MDX 一样用自己的组件绘制指定的元素。
 - [ECML](/egui_component/api-builder/zh/docs/ecml.md): 用运行时可以重新加载的模板描述界面，状态留在 Rust 里。
 - [路由](/egui_component/api-builder/zh/docs/routing.md): 带真实 URL、历史记录、路径参数和查询参数的类型化页面，原生和 Web 都能用。
+- [字体](/egui_component/api-builder/zh/docs/fonts.md): 使用 egui 默认字体，或加载自己的字体：支持全部字重、其他文字的回退字体，以及运行时下载的字体。
+- [Toast](/egui_component/api-builder/zh/docs/toast.md): 浮在应用上方、自动消失的简短通知，任何拿到 context 的代码都能发出。
+- [Form](/egui_component/api-builder/zh/docs/form.md): 边输入边校验的字段，带提交、重置，以及会被读屏器读出的错误信息。
+- [Animation](/egui_component/api-builder/zh/docs/animation.md): 目标变化时保持速度的弹簧动画，在任何帧率下表现都一样。
 
 ## 组件
 
 - [Accordion](/egui_component/api-builder/zh/components/accordion.md): 使用可独立展开的折叠区域展示补充内容。
+- [Animation](/egui_component/api-builder/zh/components/animation.md): 可用于任何值的弹簧动画，在任何帧率下表现都一样。
 - [Avatar](/egui_component/api-builder/zh/components/avatar.md): 紧凑的视觉标识，适用于个人、团队和账户。
 - [Badge](/egui_component/api-builder/zh/components/badge.md): 小巧的圆角标签，用来显示状态、数量或版本。三种变体、一种尺寸，支持图标、加载转圈和主题色。
 - [Button](/egui_component/api-builder/zh/components/button.md): 触发一个操作。四种变体、四种尺寸，支持禁用和加载状态，图标可以放在文字任意一侧。
@@ -33,6 +37,8 @@
 - [Divider](/egui_component/api-builder/zh/components/divider.md): 在内容之间建立结构与留白。
 - [Drawer](/egui_component/api-builder/zh/components/drawer.md): 带动画的侧边面板，正文可滚动，操作区固定在底部。
 - [Field](/egui_component/api-builder/zh/components/field.md): 统一排列标签、控件和校验信息。
+- [Font](/egui_component/api-builder/zh/components/font.md): 加载带所有字重的字体家族，并为其他文字设置后备字体。
+- [Form](/egui_component/api-builder/zh/components/form.md): 会校验的字段，带提交、重置和会被读出的错误信息。
 - [Icon Button](/egui_component/api-builder/zh/components/icon-button.md): 紧凑的图标操作，支持自定义交互状态。
 - [Icon Menu Button](/egui_component/api-builder/zh/components/icon-menu-button.md): 紧凑的图标触发器，用于上下文菜单。
 - [Icon](/egui_component/api-builder/zh/components/icon.md): 小巧而富有表现力的符号，让界面更清晰。
@@ -48,7 +54,7 @@
 - [Switch](/egui_component/api-builder/zh/components/switch.md): 直接控制开启或关闭的设置。
 - [Text Edit](/egui_component/api-builder/zh/components/text-edit.md): 灵活的文本输入样式，支持密码输入。
 - [Text](/egui_component/api-builder/zh/components/text.md): 支持主题颜色、字重、下划线与删除线、可点击文字和字体管理的排版。
-- [Toast](/egui_component/api-builder/zh/components/toast.md): 及时而轻量的反馈，不打断工作流。
+- [Toast](/egui_component/api-builder/zh/components/toast.md): 浮在应用上方、自动消失的简短通知。
 - [Tooltip](/egui_component/api-builder/zh/components/tooltip.md): 在需要时显示有帮助的上下文。
 - [Virtual List](/egui_component/api-builder/zh/components/virtual-list.md): 只绘制视口附近的行，适合成千上万行的列表。
 - [Window](/egui_component/api-builder/zh/components/window.md): 可拖动的浮动面板，带标题栏和关闭按钮。

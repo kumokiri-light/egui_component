@@ -7,7 +7,7 @@ Use egui's default fonts, or load your own with every weight, fallbacks for othe
 Components ask for a family and a weight, such as Regular or SemiBold, and `FONT_MANAGER` finds the face to draw. With nothing loaded, egui's default fonts are used. Call `apply` once per frame, before drawing components, so fonts loaded since the last frame reach egui:
 
 ```rust
-use egui_component::consts::FONT_MANAGER;
+use egui_component::font::FONT_MANAGER;
 
 fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
     FONT_MANAGER.apply(ui.ctx());
@@ -20,7 +20,7 @@ fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
 Read the font files yourself, from disk, the binary or the network, then hand the bytes over. Bytes are shared, not copied:
 
 ```rust
-use egui_component::consts::{DEFAULT_FONT_FAMILY_ALIAS, FONT_MANAGER};
+use egui_component::font::{DEFAULT_FONT_FAMILY_ALIAS, FONT_MANAGER};
 use std::sync::Arc;
 
 FONT_MANAGER.replace_family(DEFAULT_FONT_FAMILY_ALIAS, &[

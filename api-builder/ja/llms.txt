@@ -11,15 +11,19 @@
 - [テーマ](/egui_component/api-builder/ja/docs/theming.md): テーマには、すべてのコンポーネントが読む色、角丸、文字サイズ、コントロールのサイズが、ライトとダークの両方で入っています。
 - [コンポーネントのスタイル](/egui_component/api-builder/ja/docs/styling.md): コンポーネントのスタイルをテーマから作り、高さから配色まで、どのフィールドも変えられます。
 - [カラーモード](/egui_component/api-builder/ja/docs/color-mode.md): egui 自身のカラーモードでライトとダークのテーマを切り替え、システムの設定に合わせ、egui のパネルにテーマの背景色を使います。
-- [フォント](/egui_component/api-builder/ja/docs/fonts.md): egui の既定フォントを使うか、自分のフォントを読み込みます。すべての太さ、ほかの文字のフォールバック、実行時に取得するフォントに対応します。
 - [アイコン](/egui_component/api-builder/ja/docs/icons.md): コンポーネントが使う組み込みアイコン、feature で使える Lucide アイコン全セット、そして自分の SVG。
 - [Markdown](/egui_component/api-builder/ja/docs/markdown.md): Markdown 文書をテーマに沿って描画し、MDX のように指定した要素を自分のコンポーネントで描きます。
 - [ECML](/egui_component/api-builder/ja/docs/ecml.md): 実行中に再読み込みできるテンプレートで UI を記述し、状態は Rust に置きます。
 - [ルーティング](/egui_component/api-builder/ja/docs/routing.md): 実際の URL、履歴、パスパラメーター、クエリパラメーターを持つ型付きのページ。ネイティブと Web の両方で使えます。
+- [フォント](/egui_component/api-builder/ja/docs/fonts.md): egui の既定フォントを使うか、自分のフォントを読み込みます。すべての太さ、ほかの文字のフォールバック、実行時に取得するフォントに対応します。
+- [Toast](/egui_component/api-builder/ja/docs/toast.md): アプリの上に浮かび、自然に消える短い通知。context を持つコードならどこからでも出せます。
+- [Form](/egui_component/api-builder/ja/docs/form.md): 入力しながら検証するフィールド。送信、リセット、スクリーンリーダーに読まれるエラー付き。
+- [Animation](/egui_component/api-builder/ja/docs/animation.md): 目標が変わっても速度を保つスプリングアニメーション。どのフレームレートでも同じ動きです。
 
 ## コンポーネント
 
 - [Accordion](/egui_component/api-builder/ja/components/accordion.md): 独立して開閉できるセクションで補足コンテンツを表示します。
+- [Animation](/egui_component/api-builder/ja/components/animation.md): どんな値にも使えるスプリングアニメーション。どのフレームレートでも同じ動きです。
 - [Avatar](/egui_component/api-builder/ja/components/avatar.md): 人、チーム、アカウントを表すコンパクトなビジュアル。
 - [Badge](/egui_component/api-builder/ja/components/badge.md): 状態や件数、バージョンを示す小さな角丸ラベル。3 つのバリアントと 1 つのサイズで、アイコン、読み込みスピナー、テーマカラーに対応します。
 - [Button](/egui_component/api-builder/ja/components/button.md): 操作を実行するボタン。4 つのバリアントと 4 つのサイズがあり、無効状態と読み込み中の状態、左右どちらかのアイコンに対応します。
@@ -33,6 +37,8 @@
 - [Divider](/egui_component/api-builder/ja/components/divider.md): コンテンツの間に構造と余白を作ります。
 - [Drawer](/egui_component/api-builder/ja/components/drawer.md): 本文のスクロールと固定アクションに対応したアニメーション付きサイドパネル。
 - [Field](/egui_component/api-builder/ja/components/field.md): ラベル、操作、検証を一貫したレイアウトに。
+- [Font](/egui_component/api-builder/ja/components/font.md): すべての太さを持つフォントファミリーを読み込み、ほかの文字のフォールバックを設定します。
+- [Form](/egui_component/api-builder/ja/components/form.md): 検証するフィールド。送信、リセット、読み上げられるエラー付き。
 - [Icon Button](/egui_component/api-builder/ja/components/icon-button.md): 操作状態を調整できるコンパクトなアイコンアクション。
 - [Icon Menu Button](/egui_component/api-builder/ja/components/icon-menu-button.md): コンテキストメニューを開くコンパクトなアイコン。
 - [Icon](/egui_component/api-builder/ja/components/icon.md): 小さく表情豊かな記号で、画面をわかりやすく。
@@ -48,7 +54,7 @@
 - [Switch](/egui_component/api-builder/ja/components/switch.md): オン・オフを直接切り替える設定用の操作。
 - [Text Edit](/egui_component/api-builder/ja/components/text-edit.md): 柔軟なスタイルとパスワード入力に対応したテキスト入力。
 - [Text](/egui_component/api-builder/ja/components/text.md): テーマ色、ウェイト、下線と取り消し線、クリックできるテキスト、フォント管理に対応した文字表示。
-- [Toast](/egui_component/api-builder/ja/components/toast.md): 作業を中断せずに伝える、軽く素早いフィードバック。
+- [Toast](/egui_component/api-builder/ja/components/toast.md): アプリの上に浮かび、自然に消える短い通知。
 - [Tooltip](/egui_component/api-builder/ja/components/tooltip.md): 必要なときに表示する便利なヒント。
 - [Virtual List](/egui_component/api-builder/ja/components/virtual-list.md): 表示範囲付近の行だけを描画し、数千行のリストにも対応。
 - [Window](/egui_component/api-builder/ja/components/window.md): ヘッダーと閉じるボタンを備えた、移動できるフローティングパネル。
