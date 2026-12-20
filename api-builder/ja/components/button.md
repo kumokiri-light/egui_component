@@ -159,7 +159,7 @@ impl ButtonStyleBuilder {
 | フィールド | 型 | 説明 |
 | --- | --- | --- |
 | `palette` | `ButtonPalette` | 状態ごとの背景、文字、枠線の色。 |
-| `metrics` | `ButtonMetrics` | 高さ、余白、文字とアイコンのサイズ、角丸、間隔。 |
+| `metrics` | `ButtonMetrics` | 最小の高さ、内側の余白、文字とアイコンのサイズ、角丸、アイコンとの間隔。 |
 | `focus_ring` | `FocusRing` | キーボードフォーカスがあるときに描くリング。 |
 | `font_weight` | `FontWeight` | 文字の太さ。 |
 

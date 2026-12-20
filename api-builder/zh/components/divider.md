@@ -25,7 +25,7 @@ pub fn preview(ui: &mut egui::Ui) {
 impl Divider {
     pub fn new() -> Self
     pub fn ratio(mut self, ratio: f32) -> Self
-    pub fn content_padding(mut self, padding: f32) -> Self
+    pub fn item_spacing(mut self, spacing: f32) -> Self
     pub fn show(self, ui: &mut Ui, content: impl FnOnce(&mut Ui) -> Response) -> Response
 }
 ```
@@ -34,7 +34,7 @@ impl Divider {
 | --- | --- |
 | `new` | 一条分隔线。 |
 | `ratio` | 线的长度，占宽度的比例。 |
-| `content_padding` | 内容两侧的间距。 |
+| `item_spacing` | 内容两侧的间距。 |
 | `show` | 绘制内容，两侧各一条线；返回内容的响应。 |
 
 最小示例：

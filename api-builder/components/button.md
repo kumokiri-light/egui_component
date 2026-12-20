@@ -160,7 +160,7 @@ impl ButtonStyleBuilder {
 | Field | Type | Description |
 | --- | --- | --- |
 | `palette` | `ButtonPalette` | Background, text and border colors for each state. |
-| `metrics` | `ButtonMetrics` | Height, padding, text and icon sizes, corner radius and gap. |
+| `metrics` | `ButtonMetrics` | Minimum height, inner margin, text and icon sizes, corner radius and icon spacing. |
 | `focus_ring` | `FocusRing` | The ring drawn while it has keyboard focus. |
 | `font_weight` | `FontWeight` | Weight of the text. |
 

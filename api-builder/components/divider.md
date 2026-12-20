@@ -25,7 +25,7 @@ pub fn preview(ui: &mut egui::Ui) {
 impl Divider {
     pub fn new() -> Self
     pub fn ratio(mut self, ratio: f32) -> Self
-    pub fn content_padding(mut self, padding: f32) -> Self
+    pub fn item_spacing(mut self, spacing: f32) -> Self
     pub fn show(self, ui: &mut Ui, content: impl FnOnce(&mut Ui) -> Response) -> Response
 }
 ```
@@ -34,7 +34,7 @@ impl Divider {
 | --- | --- |
 | `new` | A divider. |
 | `ratio` | Length of the line, as a share of the width. |
-| `content_padding` | Space either side of the content. |
+| `item_spacing` | Space either side of the content. |
 | `show` | Draws the content with the line on both sides; returns the content's response. |
 
 A minimal example:

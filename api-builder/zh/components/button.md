@@ -159,7 +159,7 @@ impl ButtonStyleBuilder {
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `palette` | `ButtonPalette` | 各状态下的背景、文字和边框颜色。 |
-| `metrics` | `ButtonMetrics` | 高度、留白、文字和图标大小、圆角和间距。 |
+| `metrics` | `ButtonMetrics` | 最小高度、内边距、文字和图标大小、圆角和图标间距。 |
 | `focus_ring` | `FocusRing` | 获得键盘焦点时绘制的焦点环。 |
 | `font_weight` | `FontWeight` | 文字字重。 |
 
