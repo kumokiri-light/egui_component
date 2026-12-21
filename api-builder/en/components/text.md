@@ -83,6 +83,7 @@ impl TextStyle {
 
 impl TextStyleBuilder {
     pub fn variant(mut self, variant: TextVariant) -> Self
+    pub fn font_family(mut self, font_family: impl Into<Cow<'static, str>>) -> Self
     pub fn build(self, ui: &Ui) -> TextStyle
 }
 ```
@@ -91,13 +92,14 @@ impl TextStyleBuilder {
 | --- | --- |
 | `builder` | Body or heading text in the foreground color. |
 | `variant` | Which variant. |
+| `font_family` | The font to draw with, as `font::set_default` names one; the default fonts unless set. |
 | `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
 | --- | --- | --- |
 | `color` | `Color32` | Text color. |
 | `size` | `f32` | Text size. |
-| `font_family` | `Option<String>` | Font name, as `font::set_default` takes; `None` for the default fonts. |
+| `font_family` | `Option<Cow<'static, str>>` | Font name, as `font::set_default` takes; `None` for the default fonts. |
 | `font_weight` | `FontWeight` | Weight of the text. |
 | `underline` | `Stroke` | Line under the text. |
 | `strikethrough` | `Stroke` | Line through the text. |

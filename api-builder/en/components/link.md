@@ -85,6 +85,7 @@ impl LinkStyle {
 
 impl LinkStyleBuilder {
     pub fn variant(mut self, variant: LinkVariant) -> Self
+    pub fn font_family(mut self, font_family: impl Into<Cow<'static, str>>) -> Self
     pub fn build(self, ui: &Ui) -> LinkStyle
 }
 ```
@@ -93,6 +94,7 @@ impl LinkStyleBuilder {
 | --- | --- |
 | `builder` | The theme's link in a variant: the text color or a subtle one. |
 | `variant` | Which variant. |
+| `font_family` | The font to draw with, as `font::set_default` names one; the default fonts unless set. |
 | `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
@@ -100,7 +102,7 @@ impl LinkStyleBuilder {
 | `color` | `Color32` | Text color. |
 | `hover_color` | `Color32` | Text color under the pointer. |
 | `size` | `f32` | Text size. |
-| `font_family` | `Option<String>` | Font name, as `font::set_default` takes; `None` for the default fonts. |
+| `font_family` | `Option<Cow<'static, str>>` | Font name, as `font::set_default` takes; `None` for the default fonts. |
 | `font_weight` | `FontWeight` | Weight of the text. |
 | `underline` | `Underline` | When to underline the text. |
 | `icon_spacing` | `f32` | Space between the text and the icon. |

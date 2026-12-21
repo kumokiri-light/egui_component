@@ -85,6 +85,7 @@ impl LinkStyle {
 
 impl LinkStyleBuilder {
     pub fn variant(mut self, variant: LinkVariant) -> Self
+    pub fn font_family(mut self, font_family: impl Into<Cow<'static, str>>) -> Self
     pub fn build(self, ui: &Ui) -> LinkStyle
 }
 ```
@@ -93,6 +94,7 @@ impl LinkStyleBuilder {
 | --- | --- |
 | `builder` | 主题在某个变体下的链接：文字颜色或较淡的颜色。 |
 | `variant` | 变体。 |
+| `font_family` | 用哪个字体，名字同 `font::set_default`；不设置时用默认字体。 |
 | `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |
@@ -100,7 +102,7 @@ impl LinkStyleBuilder {
 | `color` | `Color32` | 文字颜色。 |
 | `hover_color` | `Color32` | 指针悬停时的文字颜色。 |
 | `size` | `f32` | 文字大小。 |
-| `font_family` | `Option<String>` | 字体名，同 `font::set_default`；`None` 为默认字体。 |
+| `font_family` | `Option<Cow<'static, str>>` | 字体名，同 `font::set_default`；`None` 为默认字体。 |
 | `font_weight` | `FontWeight` | 文字字重。 |
 | `underline` | `Underline` | 什么时候给文字加下划线。 |
 | `icon_spacing` | `f32` | 文字和图标之间的间距。 |

@@ -85,6 +85,7 @@ impl LinkStyle {
 
 impl LinkStyleBuilder {
     pub fn variant(mut self, variant: LinkVariant) -> Self
+    pub fn font_family(mut self, font_family: impl Into<Cow<'static, str>>) -> Self
     pub fn build(self, ui: &Ui) -> LinkStyle
 }
 ```
@@ -93,6 +94,7 @@ impl LinkStyleBuilder {
 | --- | --- |
 | `builder` | テーマのバリアント別のリンク：文字色か控えめな色。 |
 | `variant` | バリアント。 |
+| `font_family` | 描くフォント。名前は `font::set_default` と同じ。設定しなければ既定のフォント。 |
 | `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
@@ -100,7 +102,7 @@ impl LinkStyleBuilder {
 | `color` | `Color32` | 文字色。 |
 | `hover_color` | `Color32` | ポインターが乗ったときの文字色。 |
 | `size` | `f32` | 文字サイズ。 |
-| `font_family` | `Option<String>` | `font::set_default` と同じフォント名。`None` は既定のフォント。 |
+| `font_family` | `Option<Cow<'static, str>>` | `font::set_default` と同じフォント名。`None` は既定のフォント。 |
 | `font_weight` | `FontWeight` | 文字の太さ。 |
 | `underline` | `Underline` | 文字に下線を引くタイミング。 |
 | `icon_spacing` | `f32` | 文字とアイコンの間隔。 |

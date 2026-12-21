@@ -83,6 +83,7 @@ impl TextStyle {
 
 impl TextStyleBuilder {
     pub fn variant(mut self, variant: TextVariant) -> Self
+    pub fn font_family(mut self, font_family: impl Into<Cow<'static, str>>) -> Self
     pub fn build(self, ui: &Ui) -> TextStyle
 }
 ```
@@ -91,13 +92,14 @@ impl TextStyleBuilder {
 | --- | --- |
 | `builder` | 前景色の本文か見出しの文字。 |
 | `variant` | バリアント。 |
+| `font_family` | 描くフォント。名前は `font::set_default` と同じ。設定しなければ既定のフォント。 |
 | `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
 | --- | --- | --- |
 | `color` | `Color32` | 文字色。 |
 | `size` | `f32` | 文字サイズ。 |
-| `font_family` | `Option<String>` | `font::set_default` と同じフォント名。`None` は既定のフォント。 |
+| `font_family` | `Option<Cow<'static, str>>` | `font::set_default` と同じフォント名。`None` は既定のフォント。 |
 | `font_weight` | `FontWeight` | 文字の太さ。 |
 | `underline` | `Stroke` | 文字の下線。 |
 | `strikethrough` | `Stroke` | 文字の取り消し線。 |
