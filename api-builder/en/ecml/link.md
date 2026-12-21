@@ -59,4 +59,14 @@ Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-
 | --- | --- |
 | `@click` | It is clicked, whether or not it opens. |
 
+### Style fields
+
+Each field of the component's Rust style struct (such as `ButtonStyle`) is an attribute named by its path. It applies over the preset that `size`, `variant` and `color` build, and also takes a colon expression. A `corner_radius` or margin sets every side, and a part such as `.nw` or `.left` overrides one. `focus_ring` is left to the theme.
+
+| Field | Type |
+| --- | --- |
+| `font.family` | text, interpolated, such as a font name |
+| `font.size` | length (`f32`) |
+| `font.weight` | font weight, such as `medium` |
+
 

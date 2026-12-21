@@ -73,6 +73,7 @@
 | `selected.metrics.icon_size` | 長さ（`f32`） |
 | `selected.metrics.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
 | `selected.metrics.icon_spacing` | 長さ（`f32`） |
+| `selected.font.family` | 文字。補間できる。フォント名など |
 | `selected.font.size` | 長さ（`f32`） |
 | `selected.font.weight` | `medium` などのフォントウェイト |
 | `unselected.palette.fill` | `$theme` の色 |
@@ -86,6 +87,7 @@
 | `unselected.metrics.icon_size` | 長さ（`f32`） |
 | `unselected.metrics.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
 | `unselected.metrics.icon_spacing` | 長さ（`f32`） |
+| `unselected.font.family` | 文字。補間できる。フォント名など |
 | `unselected.font.size` | 長さ（`f32`） |
 | `unselected.font.weight` | `medium` などのフォントウェイト |
 | `track_fill` | `$theme` の色 |

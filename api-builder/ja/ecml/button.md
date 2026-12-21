@@ -91,6 +91,7 @@
 | `metrics.icon_size` | 長さ（`f32`） |
 | `metrics.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
 | `metrics.icon_spacing` | 長さ（`f32`） |
+| `font.family` | 文字。補間できる。フォント名など |
 | `font.size` | 長さ（`f32`） |
 | `font.weight` | `medium` などのフォントウェイト |
 | `content_align` | `min`、`center`、`max` |

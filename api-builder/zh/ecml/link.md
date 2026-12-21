@@ -61,4 +61,14 @@
 | --- | --- |
 | `@click` | 被点击，无论是否打开 URL。 |
 
+### 样式字段
+
+组件 Rust 样式结构体（如 `ButtonStyle`）的每个字段都是一个属性，名称就是字段路径。它覆盖在 `size`、`variant` 和 `color` 生成的预设之上，也接受冒号表达式。`corner_radius` 或边距写整体时设置所有边，写 `.nw`、`.left` 这样的部分时只覆盖那一边。`focus_ring` 交给主题。
+
+| 字段 | 类型 |
+| --- | --- |
+| `font.family` | 文字，支持插值，比如字体名 |
+| `font.size` | 长度（`f32`） |
+| `font.weight` | 字重，例如 `medium` |
+
 

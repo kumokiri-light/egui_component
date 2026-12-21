@@ -69,6 +69,7 @@
 | `selected.metrics.icon_size` | 长度（`f32`） |
 | `selected.metrics.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |
 | `selected.metrics.icon_spacing` | 长度（`f32`） |
+| `selected.font.family` | 文字，支持插值，比如字体名 |
 | `selected.font.size` | 长度（`f32`） |
 | `selected.font.weight` | 字重，例如 `medium` |
 | `unselected.palette.fill` | `$theme` 颜色 |
@@ -82,6 +83,7 @@
 | `unselected.metrics.icon_size` | 长度（`f32`） |
 | `unselected.metrics.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |
 | `unselected.metrics.icon_spacing` | 长度（`f32`） |
+| `unselected.font.family` | 文字，支持插值，比如字体名 |
 | `unselected.font.size` | 长度（`f32`） |
 | `unselected.font.weight` | 字重，例如 `medium` |
 | `track_fill` | `$theme` 颜色 |

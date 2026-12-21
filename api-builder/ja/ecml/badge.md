@@ -67,6 +67,7 @@
 | --- | --- |
 | `min_height` | 長さ（`f32`） |
 | `inner_margin` (`.left` `.right` `.top` `.bottom`) | 余白（`i8`、-128〜127） |
+| `font.family` | 文字。補間できる。フォント名など |
 | `font.size` | 長さ（`f32`） |
 | `font.weight` | `medium` などのフォントウェイト |
 | `icon_size` | 長さ（`f32`） |

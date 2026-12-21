@@ -85,6 +85,7 @@ Each field of the component's Rust style struct (such as `ButtonStyle`) is an at
 | `metrics.icon_size` | length (`f32`) |
 | `metrics.corner_radius` (`.nw` `.ne` `.sw` `.se`) | radius (`u8`, 0 to 255) |
 | `metrics.icon_spacing` | length (`f32`) |
+| `font.family` | text, interpolated, such as a font name |
 | `font.size` | length (`f32`) |
 | `font.weight` | font weight, such as `medium` |
 | `content_align` | `min`, `center` or `max` |

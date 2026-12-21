@@ -89,6 +89,7 @@
 | `metrics.icon_size` | 长度（`f32`） |
 | `metrics.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |
 | `metrics.icon_spacing` | 长度（`f32`） |
+| `font.family` | 文字，支持插值，比如字体名 |
 | `font.size` | 长度（`f32`） |
 | `font.weight` | 字重，例如 `medium` |
 | `content_align` | `min`、`center` 或 `max` |

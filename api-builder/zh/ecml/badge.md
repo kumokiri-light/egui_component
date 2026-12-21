@@ -67,6 +67,7 @@
 | --- | --- |
 | `min_height` | 长度（`f32`） |
 | `inner_margin` (`.left` `.right` `.top` `.bottom`) | 边距（`i8`，-128 到 127） |
+| `font.family` | 文字，支持插值，比如字体名 |
 | `font.size` | 长度（`f32`） |
 | `font.weight` | 字重，例如 `medium` |
 | `icon_size` | 长度（`f32`） |
