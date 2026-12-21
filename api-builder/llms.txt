@@ -4,101 +4,101 @@
 
 ## Docs
 
-- [Introduction](/egui_component/api-builder/en/docs/introduction.md): Modern UI components for egui, with a theme and a full style system. Use them beside the widgets you already have.
-- [Installation](/egui_component/api-builder/en/docs/installation.md): Add egui_component to a Rust project, pick the optional features you need, and turn on the image loaders.
-- [Quick start](/egui_component/api-builder/en/docs/quick-start.md): Build a first eframe window with a theme and a few components, step by step.
-- [AI Ready](/egui_component/api-builder/en/docs/ai-ready.md): Every page is also a plain Markdown file, and llms.txt lists them all, ready for AI assistants and coding agents.
-- [Theming](/egui_component/api-builder/en/docs/theming.md): A theme holds the colors, corners, text sizes and control sizes every component reads, in a light and a dark mode.
-- [Styling components](/egui_component/api-builder/en/docs/styling.md): Start from the theme's style for a component, then change any field, from its height to its palette.
-- [Color mode](/egui_component/api-builder/en/docs/color-mode.md): Switch between the light and dark theme with egui's own color mode, follow the system's, and give egui's panels the theme's background.
-- [Icons](/egui_component/api-builder/en/docs/icons.md): The built-in icons components use, the full Lucide set behind a feature, and your own SVGs.
-- [Markdown](/egui_component/api-builder/en/docs/markdown.md): Draw Markdown documents with the theme, and draw chosen elements with your own components, as MDX does.
-- [ECML](/egui_component/api-builder/en/docs/ecml.md): Describe the UI in templates that reload while the app runs, and keep the state in Rust.
-- [Routing](/egui_component/api-builder/en/docs/routing.md): Typed pages with real URLs, history, path and search parameters, for native and Web apps.
-- [Fonts](/egui_component/api-builder/en/docs/fonts.md): Use egui's default fonts, or load your own with every weight, fallbacks for other scripts, and fonts fetched at run time.
-- [Toast](/egui_component/api-builder/en/docs/toast.md): Short notices that float over the app and leave on their own, queued from anywhere with the context.
-- [Form](/egui_component/api-builder/en/docs/form.md): Fields that validate as the user types, with submit, reset and errors that screen readers announce.
-- [Animation](/egui_component/api-builder/en/docs/animation.md): Spring animations that keep their speed when the target moves, the same at any frame rate.
+- [Introduction](/en/docs/introduction.md): Modern UI components for egui, with a theme and a full style system. Use them beside the widgets you already have.
+- [Installation](/en/docs/installation.md): Add egui_component to a Rust project, pick the optional features you need, and turn on the image loaders.
+- [Quick start](/en/docs/quick-start.md): Build a first eframe window with a theme and a few components, step by step.
+- [AI Ready](/en/docs/ai-ready.md): Every page is also a plain Markdown file, and llms.txt lists them all, ready for AI assistants and coding agents.
+- [Theming](/en/docs/theming.md): A theme holds the colors, corners, text sizes and control sizes every component reads, in a light and a dark mode.
+- [Styling components](/en/docs/styling.md): Start from the theme's style for a component, then change any field, from its height to its palette.
+- [Color mode](/en/docs/color-mode.md): Switch between the light and dark theme with egui's own color mode, follow the system's, and give egui's panels the theme's background.
+- [Icons](/en/docs/icons.md): The built-in icons components use, the full Lucide set behind a feature, and your own SVGs.
+- [Markdown](/en/docs/markdown.md): Draw Markdown documents with the theme, and draw chosen elements with your own components, as MDX does.
+- [ECML](/en/docs/ecml.md): Describe the UI in templates that reload while the app runs, and keep the state in Rust.
+- [Routing](/en/docs/routing.md): Typed pages with real URLs, history, path and search parameters, for native and Web apps.
+- [Fonts](/en/docs/fonts.md): Use egui's default fonts, or add your own with every weight, fallbacks for other scripts, and fonts fetched at run time.
+- [Toast](/en/docs/toast.md): Short notices that float over the app and leave on their own, queued from anywhere with the context.
+- [Form](/en/docs/form.md): Fields that validate as the user types, with submit, reset and errors that screen readers announce.
+- [Animation](/en/docs/animation.md): Spring animations that keep their speed when the target moves, the same at any frame rate.
 
 ## Components
 
-- [Accordion](/egui_component/api-builder/en/components/accordion.md): Reveal supporting content in independently collapsible sections.
-- [Animation](/egui_component/api-builder/en/components/animation.md): Spring animations for any value, the same at any frame rate.
-- [Avatar](/egui_component/api-builder/en/components/avatar.md): A compact visual identity for people, teams, and accounts.
-- [Badge](/egui_component/api-builder/en/components/badge.md): A small rounded label for a status, a count or a version. Three variants in one size, with icons, a loading spinner and theme colors.
-- [Button](/egui_component/api-builder/en/components/button.md): Starts an action. Four variants and four sizes, with disabled and loading states and an icon on either side.
-- [Calendar](/egui_component/api-builder/en/components/calendar.md): Select a date or an inclusive date range.
-- [Card](/egui_component/api-builder/en/components/card.md): A quiet surface for grouping related content and controls.
-- [Checkbox](/egui_component/api-builder/en/components/checkbox.md): Select one or more options, with a mixed state for partial selection.
-- [Code](/egui_component/api-builder/en/components/code.md): Readable, selectable code with language-aware syntax highlighting.
-- [Color Picker](/egui_component/api-builder/en/components/color-picker.md): Edit colors with a color plane and HEX / RGB(A) inputs.
-- [Date Picker](/egui_component/api-builder/en/components/date-picker.md): Choose a date or range in a calendar popup.
-- [Dialog](/egui_component/api-builder/en/components/dialog.md): Focused surfaces for decisions that need a little more attention.
-- [Divider](/egui_component/api-builder/en/components/divider.md): Create structure and breathing room between pieces of content.
-- [Drawer](/egui_component/api-builder/en/components/drawer.md): Animated side panels with a scrollable body and fixed actions.
-- [Field](/egui_component/api-builder/en/components/field.md): Bring labels, controls, and validation into a consistent layout.
-- [Font](/egui_component/api-builder/en/components/font.md): Load font families with every weight, with fallbacks for other scripts.
-- [Form](/egui_component/api-builder/en/components/form.md): Fields that validate, with submit, reset and announced errors.
-- [Icon Button](/egui_component/api-builder/en/components/icon-button.md): A compact action with an icon and customizable interaction states.
-- [Icon Menu Button](/egui_component/api-builder/en/components/icon-menu-button.md): Compact icon triggers for contextual menus.
-- [Icon](/egui_component/api-builder/en/components/icon.md): Small, expressive symbols that bring clarity to your interface.
-- [Link](/egui_component/api-builder/en/components/link.md): Text or a button that opens a URL, announced as a link.
-- [Menu Button](/egui_component/api-builder/en/components/menu-button.md): Keep related actions together in a contextual menu.
-- [Navigation](/egui_component/api-builder/en/components/navigation.md): A focused, keyboard-friendly navigation item for sidebars and outlines.
-- [Progress](/egui_component/api-builder/en/components/progress.md): Display determinate or indeterminate task progress.
-- [Scroll Area](/egui_component/api-builder/en/components/scroll-area.md): Give overflowing content its own carefully styled viewport.
-- [Segmented Control](/egui_component/api-builder/en/components/segmented-control.md): Choose a single option from a compact group.
-- [Select](/egui_component/api-builder/en/components/select.md): Let people choose from a compact set of options.
-- [Separator](/egui_component/api-builder/en/components/separator.md): A subtle visual boundary that follows the surrounding layout.
-- [Slider](/egui_component/api-builder/en/components/slider.md): Adjust a bounded value with pointer or keyboard.
-- [Switch](/egui_component/api-builder/en/components/switch.md): A direct control for a setting that is either on or off.
-- [Text Edit](/egui_component/api-builder/en/components/text-edit.md): Text inputs with flexible visual styles and password support.
-- [Text](/egui_component/api-builder/en/components/text.md): Typography with theme-aware colors, weights, underline and strikethrough, clickable text, and managed fonts.
-- [Toast](/egui_component/api-builder/en/components/toast.md): Short notices that float over the app and leave on their own.
-- [Tooltip](/egui_component/api-builder/en/components/tooltip.md): Helpful context, revealed when it is needed.
-- [Virtual List](/egui_component/api-builder/en/components/virtual-list.md): Draw only the rows near the view, for lists of thousands.
-- [Window](/egui_component/api-builder/en/components/window.md): A floating panel that people can move, with a header and a close button.
+- [Accordion](/en/components/accordion.md): Reveal supporting content in independently collapsible sections.
+- [Animation](/en/components/animation.md): Spring animations for any value, the same at any frame rate.
+- [Avatar](/en/components/avatar.md): A compact visual identity for people, teams, and accounts.
+- [Badge](/en/components/badge.md): A small rounded label for a status, a count or a version. Three variants in one size, with icons, a loading spinner and theme colors.
+- [Button](/en/components/button.md): Starts an action. Four variants and four sizes, with disabled and loading states and an icon on either side.
+- [Calendar](/en/components/calendar.md): Select a date or an inclusive date range.
+- [Card](/en/components/card.md): A quiet surface for grouping related content and controls.
+- [Checkbox](/en/components/checkbox.md): Select one or more options, with a mixed state for partial selection.
+- [Code](/en/components/code.md): Readable, selectable code with language-aware syntax highlighting.
+- [Color Picker](/en/components/color-picker.md): Edit colors with a color plane and HEX / RGB(A) inputs.
+- [Date Picker](/en/components/date-picker.md): Choose a date or range in a calendar popup.
+- [Dialog](/en/components/dialog.md): Focused surfaces for decisions that need a little more attention.
+- [Divider](/en/components/divider.md): Create structure and breathing room between pieces of content.
+- [Drawer](/en/components/drawer.md): Animated side panels with a scrollable body and fixed actions.
+- [Field](/en/components/field.md): Bring labels, controls, and validation into a consistent layout.
+- [Font](/en/components/font.md): Load font families with every weight, with fallbacks for other scripts.
+- [Form](/en/components/form.md): Fields that validate, with submit, reset and announced errors.
+- [Icon Button](/en/components/icon-button.md): A compact action with an icon and customizable interaction states.
+- [Icon Menu Button](/en/components/icon-menu-button.md): Compact icon triggers for contextual menus.
+- [Icon](/en/components/icon.md): Small, expressive symbols that bring clarity to your interface.
+- [Link](/en/components/link.md): Text or a button that opens a URL, announced as a link.
+- [Menu Button](/en/components/menu-button.md): Keep related actions together in a contextual menu.
+- [Navigation](/en/components/navigation.md): A focused, keyboard-friendly navigation item for sidebars and outlines.
+- [Progress](/en/components/progress.md): Display determinate or indeterminate task progress.
+- [Scroll Area](/en/components/scroll-area.md): Give overflowing content its own carefully styled viewport.
+- [Segmented Control](/en/components/segmented-control.md): Choose a single option from a compact group.
+- [Select](/en/components/select.md): Let people choose from a compact set of options.
+- [Separator](/en/components/separator.md): A subtle visual boundary that follows the surrounding layout.
+- [Slider](/en/components/slider.md): Adjust a bounded value with pointer or keyboard.
+- [Switch](/en/components/switch.md): A direct control for a setting that is either on or off.
+- [Text Edit](/en/components/text-edit.md): Text inputs with flexible visual styles and password support.
+- [Text](/en/components/text.md): Typography with theme-aware colors, weights, underline and strikethrough, clickable text, and managed fonts.
+- [Toast](/en/components/toast.md): Short notices that float over the app and leave on their own.
+- [Tooltip](/en/components/tooltip.md): Helpful context, revealed when it is needed.
+- [Virtual List](/en/components/virtual-list.md): Draw only the rows near the view, for lists of thousands.
+- [Window](/en/components/window.md): A floating panel that people can move, with a header and a close button.
 
 ## ECML
 
-- [Introduction](/egui_component/api-builder/en/ecml/introduction.md): What ECML is, why it exists, how it is designed, and where it is going.
-- [Quick start](/egui_component/api-builder/en/ecml/quick-start.md): Add ECML to an eframe app: a template, the state it reads, and one call to draw it.
-- [Syntax rules](/egui_component/api-builder/en/ecml/syntax.md): The rules every template follows: one root, quoted values, closed tags.
-- [Bind state and handle events](/egui_component/api-builder/en/ecml/bindings.md): Rust registers values, models and handlers; a template reaches only what is registered.
-- [Lists with e-for](/egui_component/api-builder/en/ecml/loops.md): Repeat an element for each row of a list that Rust registers.
-- [Nested lists](/egui_component/api-builder/en/ecml/nested-loops.md): A row can register a list of its own, for lists inside lists.
-- [Conditionals](/egui_component/api-builder/en/ecml/conditionals.md): Show an element, or one of several, depending on a condition.
-- [Dynamic styling](/egui_component/api-builder/en/ecml/dynamic-styling.md): Attributes take constants or, with a colon, expressions chosen while drawing.
-- [Optional values](/egui_component/api-builder/en/ecml/optional-values.md): A binding that returns None leaves an optional attribute unset.
-- [Components](/egui_component/api-builder/en/ecml/components.md): Split a template into files: define props and import them where they are used.
-- [Rust widgets](/egui_component/api-builder/en/ecml/rust-widgets.md): Draw any egui code as a tag, with props and slots of its own.
-- [Sources and hot reload](/egui_component/api-builder/en/ecml/hot-reload.md): Where a template's text comes from, and how edits reach a running app.
-- [Identity and diagnostics](/egui_component/api-builder/en/ecml/diagnostics.md): Errors point to a file, line and column, and the last valid tree stays on screen.
-- [avatar](/egui_component/api-builder/en/ecml/avatar.md): A picture, initials or an icon in a circle.
-- [badge](/egui_component/api-builder/en/ecml/badge.md): A short label for a status or a count. Variants, colors, icons and a loading state.
-- [button](/egui_component/api-builder/en/ecml/button.md): Starts an action. Sizes, variants, colors, icons and a loading state.
-- [card](/egui_component/api-builder/en/ecml/card.md): A surface that groups related content.
-- [checkbox](/egui_component/api-builder/en/ecml/checkbox.md): Turns one option on or off, with an optional label.
-- [dialog](/egui_component/api-builder/en/ecml/dialog.md): A modal window over the page, opened by a bool model.
-- [drawer](/egui_component/api-builder/en/ecml/drawer.md): A panel that slides in from an edge of the window.
-- [field](/egui_component/api-builder/en/ecml/field.md): A label, a control and its help or error text.
-- [form](/egui_component/api-builder/en/ecml/form.md): Fields that validate together and submit once they are valid.
-- [frame](/egui_component/api-builder/en/ecml/frame.md): egui's Frame: margins, fill, stroke and rounded corners around its children.
-- [icon](/egui_component/api-builder/en/ecml/icon.md): A Lucide icon or any image, sized and colored by the theme.
-- [icon_button](/egui_component/api-builder/en/ecml/icon-button.md): A square button with only an icon and a name for screen readers.
-- [layout](/egui_component/api-builder/en/ecml/layout.md): egui's Layout: direction, alignment, wrapping and spacing for its children.
-- [link](/egui_component/api-builder/en/ecml/link.md): Text that opens an address or runs a handler.
-- [navigation](/egui_component/api-builder/en/ecml/navigation.md): Sidebar and outline links, with the current one marked.
-- [progress](/egui_component/api-builder/en/ecml/progress.md): A bar that shows how much of a task is done.
-- [scroll_area](/egui_component/api-builder/en/ecml/scroll-area.md): Scrolls its children when they are larger than the room they have.
-- [segmented_control](/egui_component/api-builder/en/ecml/segmented-control.md): Picks one of a few options laid out side by side.
-- [select](/egui_component/api-builder/en/ecml/select.md): Picks one option from a list that opens below the control.
-- [separator](/egui_component/api-builder/en/ecml/separator.md): A thin line between groups of content.
-- [slider](/egui_component/api-builder/en/ecml/slider.md): Picks a number from a range by dragging.
-- [slot](/egui_component/api-builder/en/ecml/slot.md): Where a component places the content it is given.
-- [switch](/egui_component/api-builder/en/ecml/switch.md): Turns a setting on or off at once.
-- [template](/egui_component/api-builder/en/ecml/template.md): Groups elements without drawing anything of its own.
-- [text](/egui_component/api-builder/en/ecml/text.md): Text with a size, weight, color and interpolated values.
-- [text_edit](/egui_component/api-builder/en/ecml/text-edit.md): A single or multiline text input bound to a String model.
-- [tooltip](/egui_component/api-builder/en/ecml/tooltip.md): A short text shown while the element it wraps is hovered or keyboard-focused.
-- [virtual_list](/egui_component/api-builder/en/ecml/virtual-list.md): Draws only the rows in view, for lists of thousands of rows.
+- [Introduction](/en/ecml/introduction.md): What ECML is, why it exists, how it is designed, and where it is going.
+- [Quick start](/en/ecml/quick-start.md): Add ECML to an eframe app: a template, the state it reads, and one call to draw it.
+- [Syntax rules](/en/ecml/syntax.md): The rules every template follows: one root, quoted values, closed tags.
+- [Bind state and handle events](/en/ecml/bindings.md): Rust registers values, models and handlers; a template reaches only what is registered.
+- [Lists with e-for](/en/ecml/loops.md): Repeat an element for each row of a list that Rust registers.
+- [Nested lists](/en/ecml/nested-loops.md): A row can register a list of its own, for lists inside lists.
+- [Conditionals](/en/ecml/conditionals.md): Show an element, or one of several, depending on a condition.
+- [Dynamic styling](/en/ecml/dynamic-styling.md): Attributes take constants or, with a colon, expressions chosen while drawing.
+- [Optional values](/en/ecml/optional-values.md): A binding that returns None leaves an optional attribute unset.
+- [Components](/en/ecml/components.md): Split a template into files: define props and import them where they are used.
+- [Rust widgets](/en/ecml/rust-widgets.md): Draw any egui code as a tag, with props and slots of its own.
+- [Sources and hot reload](/en/ecml/hot-reload.md): Where a template's text comes from, and how edits reach a running app.
+- [Identity and diagnostics](/en/ecml/diagnostics.md): Errors point to a file, line and column, and the last valid tree stays on screen.
+- [avatar](/en/ecml/avatar.md): A picture, initials or an icon in a circle.
+- [badge](/en/ecml/badge.md): A short label for a status or a count. Variants, colors, icons and a loading state.
+- [button](/en/ecml/button.md): Starts an action. Sizes, variants, colors, icons and a loading state.
+- [card](/en/ecml/card.md): A surface that groups related content.
+- [checkbox](/en/ecml/checkbox.md): Turns one option on or off, with an optional label.
+- [dialog](/en/ecml/dialog.md): A modal window over the page, opened by a bool model.
+- [drawer](/en/ecml/drawer.md): A panel that slides in from an edge of the window.
+- [field](/en/ecml/field.md): A label, a control and its help or error text.
+- [form](/en/ecml/form.md): Fields that validate together and submit once they are valid.
+- [frame](/en/ecml/frame.md): egui's Frame: margins, fill, stroke and rounded corners around its children.
+- [icon](/en/ecml/icon.md): A Lucide icon or any image, sized and colored by the theme.
+- [icon_button](/en/ecml/icon-button.md): A square button with only an icon and a name for screen readers.
+- [layout](/en/ecml/layout.md): egui's Layout: direction, alignment, wrapping and spacing for its children.
+- [link](/en/ecml/link.md): Text that opens an address or runs a handler.
+- [navigation](/en/ecml/navigation.md): Sidebar and outline links, with the current one marked.
+- [progress](/en/ecml/progress.md): A bar that shows how much of a task is done.
+- [scroll_area](/en/ecml/scroll-area.md): Scrolls its children when they are larger than the room they have.
+- [segmented_control](/en/ecml/segmented-control.md): Picks one of a few options laid out side by side.
+- [select](/en/ecml/select.md): Picks one option from a list that opens below the control.
+- [separator](/en/ecml/separator.md): A thin line between groups of content.
+- [slider](/en/ecml/slider.md): Picks a number from a range by dragging.
+- [slot](/en/ecml/slot.md): Where a component places the content it is given.
+- [switch](/en/ecml/switch.md): Turns a setting on or off at once.
+- [template](/en/ecml/template.md): Groups elements without drawing anything of its own.
+- [text](/en/ecml/text.md): Text with a size, weight, color and interpolated values.
+- [text_edit](/en/ecml/text-edit.md): A single or multiline text input bound to a String model.
+- [tooltip](/en/ecml/tooltip.md): A short text shown while the element it wraps is hovered or keyboard-focused.
+- [virtual_list](/en/ecml/virtual-list.md): Draws only the rows in view, for lists of thousands of rows.

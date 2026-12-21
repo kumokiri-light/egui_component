@@ -46,7 +46,7 @@
 | `text.size` | 字号，同 `text` | `md` | 导航项的文字大小。 |
 | `text.font_weight` | `thin` 到 `black` | 随字号 | 导航项文字的字重。 |
 | `text.color` | `$theme` 颜色 | 文字颜色 | 导航项文字的颜色。 |
-| `text.font_family` | 在 `FontManager` 注册的字体族 | 默认字体 | 导航项的字体。 |
+| `text.font_family` | 字体名，同 `font::set_default` | 默认字体 | 导航项的字体。 |
 
 ### 绑定
 

@@ -100,7 +100,7 @@ impl LinkStyleBuilder {
 | `color` | `Color32` | 文字色。 |
 | `hover_color` | `Color32` | ポインターが乗ったときの文字色。 |
 | `size` | `f32` | 文字サイズ。 |
-| `font_family` | `String` | `FontManager` に登録したフォントファミリー。 |
+| `font_family` | `Option<String>` | `font::set_default` と同じフォント名。`None` は既定のフォント。 |
 | `font_weight` | `FontWeight` | 文字の太さ。 |
 | `underline` | `Underline` | 文字に下線を引くタイミング。 |
 | `icon_spacing` | `f32` | 文字とアイコンの間隔。 |

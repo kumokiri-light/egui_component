@@ -97,7 +97,7 @@ impl TextStyleBuilder {
 | --- | --- | --- |
 | `color` | `Color32` | Text color. |
 | `size` | `f32` | Text size. |
-| `font_family` | `String` | Font family registered with `FontManager`. |
+| `font_family` | `Option<String>` | Font name, as `font::set_default` takes; `None` for the default fonts. |
 | `font_weight` | `FontWeight` | Weight of the text. |
 | `underline` | `Stroke` | Line under the text. |
 | `strikethrough` | `Stroke` | Line through the text. |

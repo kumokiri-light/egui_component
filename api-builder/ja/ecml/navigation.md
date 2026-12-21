@@ -46,7 +46,7 @@
 | `text.size` | `text` と同じ文字サイズ | `md` | 項目の文字サイズ。 |
 | `text.font_weight` | `thin`〜`black` | サイズによる | 項目の文字の太さ。 |
 | `text.color` | `$theme` の色 | 文字色 | 項目の文字色。 |
-| `text.font_family` | `FontManager` に登録したファミリー | 既定のフォント | 項目のフォント。 |
+| `text.font_family` | `font::set_default` と同じフォント名 | 既定のフォント | 項目のフォント。 |
 
 ### バインディング
 

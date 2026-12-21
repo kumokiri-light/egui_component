@@ -97,7 +97,7 @@ impl TextStyleBuilder {
 | --- | --- | --- |
 | `color` | `Color32` | 文字色。 |
 | `size` | `f32` | 文字サイズ。 |
-| `font_family` | `String` | `FontManager` に登録したフォントファミリー。 |
+| `font_family` | `Option<String>` | `font::set_default` と同じフォント名。`None` は既定のフォント。 |
 | `font_weight` | `FontWeight` | 文字の太さ。 |
 | `underline` | `Stroke` | 文字の下線。 |
 | `strikethrough` | `Stroke` | 文字の取り消し線。 |

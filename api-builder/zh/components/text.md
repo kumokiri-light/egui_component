@@ -97,7 +97,7 @@ impl TextStyleBuilder {
 | --- | --- | --- |
 | `color` | `Color32` | 文字颜色。 |
 | `size` | `f32` | 文字大小。 |
-| `font_family` | `String` | 用 `FontManager` 注册的字体族。 |
+| `font_family` | `Option<String>` | 字体名，同 `font::set_default`；`None` 为默认字体。 |
 | `font_weight` | `FontWeight` | 文字字重。 |
 | `underline` | `Stroke` | 文字下划线。 |
 | `strikethrough` | `Stroke` | 文字删除线。 |

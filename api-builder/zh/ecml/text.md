@@ -20,7 +20,7 @@
 
 `text` 的 `size` 接受主题字号（`xxs`、`xs`、`sm`、`md`、`lg`、`xl`，默认 `md`）或 `heading`（大号加粗的预设）。
 
-`font_weight` 接受 `thin`、`extra_light`、`light`、`regular`、`medium`、`semi_bold`、`bold`、`extra_bold` 或 `black`，会覆盖预设的字重。`font_family` 是在 `FontManager` 中注册的字体族名，未注册的字体族用默认字体绘制。
+`font_weight` 接受 `thin`、`extra_light`、`light`、`regular`、`medium`、`semi_bold`、`bold`、`extra_bold` 或 `black`，会覆盖预设的字重。`font_family` 是字体名，和 `font::set_default` 用的一样，没加载的字体用默认字体绘制。
 
 双花括号插值可以显示任意已注册的 `model` 或 binding。文本首尾的空白会被去除，内部空白保留。`color` 接受主题颜色，例如 `$theme.colors.gray.l6`（默认为文本颜色）；`underline` 和 `strikethrough` 用文本颜色画一条 1 点宽的线。
 
@@ -44,7 +44,7 @@
 | `underline` | `bool` | `false` | 文字下划线。 |
 | `strikethrough` | `bool` | `false` | 文字删除线。 |
 | `truncate` | `bool` | `false` | 保持在一行，超出部分以省略号结尾。 |
-| `font_family` | 在 `FontManager` 注册的字体族 | 默认字体 | 字体族。 |
+| `font_family` | 字体名，同 `font::set_default` | 默认字体 | 字体族。 |
 | `selectable` | `bool` | `true` | 可以选中和复制；带事件的文字始终不可选。 |
 
 ### 事件

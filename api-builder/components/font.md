@@ -2,7 +2,7 @@
 
 Load font families with every weight, with fallbacks for other scripts.
 
-The font manager loads your families and their weights into egui, so components can draw Regular, Medium, SemiBold or Bold text from one family.
+`font::add` puts your families and their weights into egui's font table, so components can draw Regular, Medium, SemiBold or Bold text from one family.
 
 ```rust
 pub fn preview(ui: &mut egui::Ui) {

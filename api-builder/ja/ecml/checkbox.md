@@ -44,7 +44,7 @@
 | `label_style.color` | `$theme` の色 | 文字色 | ラベルの色。 |
 | `label_style.underline` | `bool` | `false` | ラベルの下線。 |
 | `label_style.strikethrough` | `bool` | `false` | ラベルの取り消し線。 |
-| `label_style.font_family` | `FontManager` に登録したファミリー | 既定のフォント | ラベルのフォント。 |
+| `label_style.font_family` | `font::set_default` と同じフォント名 | 既定のフォント | ラベルのフォント。 |
 
 ### バインディング
 

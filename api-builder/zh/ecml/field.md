@@ -53,7 +53,7 @@
 | `label_style.underline` | `bool` | `false` | 标签下划线。 |
 | `label_style.strikethrough` | `bool` | `false` | 标签删除线。 |
 | `label_style.truncate` | `bool` | `false` | 标签过长时以省略号结尾。 |
-| `label_style.font_family` | 在 `FontManager` 注册的字体族 | 默认字体 | 标签字体。 |
+| `label_style.font_family` | 字体名，同 `font::set_default` | 默认字体 | 标签字体。 |
 
 ### 样式字段
 

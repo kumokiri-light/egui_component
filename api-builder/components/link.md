@@ -100,7 +100,7 @@ impl LinkStyleBuilder {
 | `color` | `Color32` | Text color. |
 | `hover_color` | `Color32` | Text color under the pointer. |
 | `size` | `f32` | Text size. |
-| `font_family` | `String` | Font family registered with `FontManager`. |
+| `font_family` | `Option<String>` | Font name, as `font::set_default` takes; `None` for the default fonts. |
 | `font_weight` | `FontWeight` | Weight of the text. |
 | `underline` | `Underline` | When to underline the text. |
 | `icon_spacing` | `f32` | Space between the text and the icon. |

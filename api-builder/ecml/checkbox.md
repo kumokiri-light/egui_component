@@ -40,7 +40,7 @@ Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-
 | `label_style.color` | `$theme` color | the text color | Color of the label. |
 | `label_style.underline` | `bool` | `false` | Line under the label. |
 | `label_style.strikethrough` | `bool` | `false` | Line through the label. |
-| `label_style.font_family` | family registered with `FontManager` | the default | Font of the label. |
+| `label_style.font_family` | font name, as `font::set_default` takes | the default fonts | Font of the label. |
 
 ### Binding
 
