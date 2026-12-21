@@ -6,7 +6,7 @@ Text with a size, weight, color and interpolated values.
 <layout item_spacing.y="8.0">
     <text size="heading">A heading</text>
     <!-- Theme text sizes, a weight and a theme color. -->
-    <text size="sm" font_weight="semi_bold" color="$theme.colors.fg.subtle">Small, semi-bold and subtle</text>
+    <text size="sm" font.weight="semi_bold" color="$theme.colors.fg.subtle">Small, semi-bold and subtle</text>
     <text truncate="true" selectable="false">One row only: with truncate, a line too long for the available width is cut with an ellipsis instead of wrapping onto the next row of the layout, so the rows below it never move when the text changes.</text>
     <text>Hello, {{ name }}! The count is {{ count }}.</text>
     <text>Escaped: &lt;layout&gt; &amp; &quot;quotes&quot;</text>
@@ -18,7 +18,7 @@ Text with a size, weight, color and interpolated values.
 
 ## Usage
 
-`text` accepts `size`: a theme text `size` (xxs, `xs`, `sm`, `md`, `lg`, xl; default `md`) or heading, the large bold preset. `font_weight` takes thin, `extra_light`, light, regular, medium, `semi_bold`, bold, `extra_bold` or black, and overrides the preset's weight. `font_family` names a font, as `font::set_default` takes; an unknown one draws in the default fonts.
+`text` accepts `size`: a theme text `size` (xxs, `xs`, `sm`, `md`, `lg`, xl; default `md`) or heading, the large bold preset. `font.weight` takes thin, `extra_light`, light, regular, medium, `semi_bold`, bold, `extra_bold` or black, and overrides the preset's weight. `font.family` names a font, as `font::set_default` takes; an unknown one draws in the default fonts.
 
 Double-brace interpolation displays any registered model or binding. Leading and trailing whitespace is trimmed; whitespace inside the text is preserved. `color` takes a theme `color` such as `$theme.colors.gray.l6` (default: the text `color`), and underline and strikethrough draw a 1-point line in the text `color`. `truncate="true"` keeps the text on one row and ends it with an ellipsis.
 
@@ -35,12 +35,12 @@ Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-
 | Attribute | Values | Default | Description |
 | --- | --- | --- | --- |
 | `size` | `xxs`, `xs`, `sm`, `md`, `lg`, `xl`, `heading` | `md` | Text size; `heading` is the large bold preset. |
-| `font_weight` | `thin` to `black`, such as `medium` | the size's | Weight of the text. |
+| `font.weight` | `thin` to `black`, such as `medium` | the size's | Weight of the text. |
 | `color` | `$theme` color | the text color | Text color. |
 | `underline` | `bool` | `false` | Line under the text. |
 | `strikethrough` | `bool` | `false` | Line through the text. |
 | `truncate` | `bool` | `false` | Keeps it on one line and ends it with an ellipsis. |
-| `font_family` | font name, as `font::set_default` takes | the default fonts | Font family. |
+| `font.family` | font name, as `font::set_default` takes | the default fonts | Font family. |
 | `selectable` | `bool` | `true` | Can be selected and copied; text with an event never is. |
 
 ### Events

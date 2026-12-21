@@ -122,6 +122,7 @@ impl SelectStyle {
 impl SelectStyleBuilder {
     pub fn size(mut self, size: SelectSize) -> Self
     pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn font_family(mut self, font_family: impl Into<std::borrow::Cow<'static, str>>) -> Self
     pub fn build(self, ui: &Ui) -> SelectStyle
 }
 ```
@@ -131,6 +132,7 @@ impl SelectStyleBuilder {
 | `builder` | 主题在某个颜色和尺寸下的下拉选择，和同尺寸的按钮一样高；颜色用于打开时的边框。 |
 | `size` | 尺寸；不设置时为 `Md`。 |
 | `color` | 主题里的一个色阶，比如 `colors.red`，或 `None` 用默认颜色。 |
+| `font_family` | 用哪个字体，名字同 `font::set_default`；不设置时用默认字体。 |
 | `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |
@@ -139,7 +141,7 @@ impl SelectStyleBuilder {
 | `min_height` | `f32` | 高度；内容加上 `inner_margin` 更高时会变高。 |
 | `inner_margin` | `egui::Margin` | 边缘和内容之间的空白；上下两边只在让它高于 `min_height` 时才起作用。 |
 | `corner_radius` | `CornerRadius` | 圆角。 |
-| `text_size` | `f32` | 文字大小。 |
+| `font` | `egui_component::font::Font` | 文字的字体：`family`（字体名，同 `font::set_default`；`None` 为默认字体）、`size` 和 `weight`。 |
 | `icon_size` | `f32` | 图标大小。 |
 | `icon_spacing` | `f32` | 文字和箭头之间的间距。 |
 | `width` | `Option<f32>` | 固定宽度；`None` 按内容决定。 |

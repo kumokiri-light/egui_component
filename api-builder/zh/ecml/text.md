@@ -6,7 +6,7 @@
 <layout item_spacing.y="8.0">
     <text size="heading">A heading</text>
     <!-- Theme text sizes, a weight and a theme color. -->
-    <text size="sm" font_weight="semi_bold" color="$theme.colors.fg.subtle">Small, semi-bold and subtle</text>
+    <text size="sm" font.weight="semi_bold" color="$theme.colors.fg.subtle">Small, semi-bold and subtle</text>
     <text truncate="true" selectable="false">One row only: with truncate, a line too long for the available width is cut with an ellipsis instead of wrapping onto the next row of the layout, so the rows below it never move when the text changes.</text>
     <text>Hello, {{ name }}! The count is {{ count }}.</text>
     <text>Escaped: &lt;layout&gt; &amp; &quot;quotes&quot;</text>
@@ -20,7 +20,7 @@
 
 `text` 的 `size` 接受主题字号（`xxs`、`xs`、`sm`、`md`、`lg`、`xl`，默认 `md`）或 `heading`（大号加粗的预设）。
 
-`font_weight` 接受 `thin`、`extra_light`、`light`、`regular`、`medium`、`semi_bold`、`bold`、`extra_bold` 或 `black`，会覆盖预设的字重。`font_family` 是字体名，和 `font::set_default` 用的一样，没加载的字体用默认字体绘制。
+`font.weight` 接受 `thin`、`extra_light`、`light`、`regular`、`medium`、`semi_bold`、`bold`、`extra_bold` 或 `black`，会覆盖预设的字重。`font.family` 是字体名，和 `font::set_default` 用的一样，没加载的字体用默认字体绘制。
 
 双花括号插值可以显示任意已注册的 `model` 或 binding。文本首尾的空白会被去除，内部空白保留。`color` 接受主题颜色，例如 `$theme.colors.gray.l6`（默认为文本颜色）；`underline` 和 `strikethrough` 用文本颜色画一条 1 点宽的线。
 
@@ -39,12 +39,12 @@
 | 属性 | 取值 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `size` | `xxs`、`xs`、`sm`、`md`、`lg`、`xl`、`heading` | `md` | 文字大小；`heading` 是大号粗体预设。 |
-| `font_weight` | `thin` 到 `black`，例如 `medium` | 随字号 | 文字字重。 |
+| `font.weight` | `thin` 到 `black`，例如 `medium` | 随字号 | 文字字重。 |
 | `color` | `$theme` 颜色 | 文字颜色 | 文字颜色。 |
 | `underline` | `bool` | `false` | 文字下划线。 |
 | `strikethrough` | `bool` | `false` | 文字删除线。 |
 | `truncate` | `bool` | `false` | 保持在一行，超出部分以省略号结尾。 |
-| `font_family` | 字体名，同 `font::set_default` | 默认字体 | 字体族。 |
+| `font.family` | 字体名，同 `font::set_default` | 默认字体 | 字体族。 |
 | `selectable` | `bool` | `true` | 可以选中和复制；带事件的文字始终不可选。 |
 
 ### 事件

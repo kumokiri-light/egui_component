@@ -67,8 +67,8 @@ pub fn colors(ui: &mut egui::Ui) {
 ```
 
 > [!TIP]
-> バッジのサイズは 1 つだけです。別のサイズにするには、`BadgeStyle` の `height` や
-> `text_size` などのフィールドを変えます。
+> バッジのサイズは 1 つだけです。別のサイズにするには、`BadgeStyle` の `min_height` や
+> `font.size` などのフィールドを変えます。
 
 ## API
 
@@ -125,6 +125,7 @@ impl BadgeStyle {
 impl BadgeStyleBuilder {
     pub fn variant(mut self, variant: BadgeVariant) -> Self
     pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn font_family(mut self, font_family: impl Into<std::borrow::Cow<'static, str>>) -> Self
     pub fn build(self, ui: &Ui) -> BadgeStyle
 }
 ```
@@ -134,6 +135,7 @@ impl BadgeStyleBuilder {
 | `builder` | テーマのバリアントと色のバッジ。色がなければ前景色とグレーを使う。 |
 | `variant` | バリアント。 |
 | `color` | テーマの色スケール（`colors.red` など）。`None` で既定の色。 |
+| `font_family` | 描くフォント。名前は `font::set_default` と同じ。設定しなければ既定のフォント。 |
 | `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
@@ -141,8 +143,7 @@ impl BadgeStyleBuilder {
 | `palette` | `BadgePalette` | 状態ごとの背景、文字、枠線の色。 |
 | `min_height` | `f32` | 高さ。中身と `inner_margin` がそれ以上を必要とするときは高くなる。 |
 | `inner_margin` | `egui::Margin` | 端と中身の間の余白。上下は `min_height` より高くなるときだけ効く。 |
-| `text_size` | `f32` | 文字サイズ。 |
-| `font_weight` | `FontWeight` | 文字の太さ。 |
+| `font` | `Font` | 文字のフォント：`family`（`font::set_default` と同じフォント名。`None` は既定のフォント）、`size`、`weight`。 |
 | `icon_size` | `f32` | アイコンのサイズ。 |
 | `icon_spacing` | `f32` | アイコンと文字の間隔。 |
 | `corner_radius` | `CornerRadius` | 角丸。 |

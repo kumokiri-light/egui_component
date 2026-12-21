@@ -66,11 +66,11 @@
 | `selected.palette.stroke.color` | `$theme` 颜色 |
 | `selected.metrics.min_height` | 长度（`f32`） |
 | `selected.metrics.inner_margin` (`.left` `.right` `.top` `.bottom`) | 边距（`i8`，-128 到 127） |
-| `selected.metrics.text_size` | 长度（`f32`） |
 | `selected.metrics.icon_size` | 长度（`f32`） |
 | `selected.metrics.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |
 | `selected.metrics.icon_spacing` | 长度（`f32`） |
-| `selected.font_weight` | 字重，例如 `medium` |
+| `selected.font.size` | 长度（`f32`） |
+| `selected.font.weight` | 字重，例如 `medium` |
 | `unselected.palette.fill` | `$theme` 颜色 |
 | `unselected.palette.hover_fill` | `$theme` 颜色 |
 | `unselected.palette.active_fill` | `$theme` 颜色 |
@@ -79,11 +79,11 @@
 | `unselected.palette.stroke.color` | `$theme` 颜色 |
 | `unselected.metrics.min_height` | 长度（`f32`） |
 | `unselected.metrics.inner_margin` (`.left` `.right` `.top` `.bottom`) | 边距（`i8`，-128 到 127） |
-| `unselected.metrics.text_size` | 长度（`f32`） |
 | `unselected.metrics.icon_size` | 长度（`f32`） |
 | `unselected.metrics.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |
 | `unselected.metrics.icon_spacing` | 长度（`f32`） |
-| `unselected.font_weight` | 字重，例如 `medium` |
+| `unselected.font.size` | 长度（`f32`） |
+| `unselected.font.weight` | 字重，例如 `medium` |
 | `track_fill` | `$theme` 颜色 |
 | `track_stroke.width` | 长度（`f32`） |
 | `track_stroke.color` | `$theme` 颜色 |

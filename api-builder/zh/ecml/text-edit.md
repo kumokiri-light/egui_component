@@ -108,7 +108,8 @@
 | `inner_margin` (`.left` `.right` `.top` `.bottom`) | 边距（`i8`，-128 到 127） |
 | `min_height` | 长度（`f32`） |
 | `corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |
-| `text_size` | 长度（`f32`） |
+| `font.size` | 长度（`f32`） |
+| `font.weight` | 字重，例如 `medium` |
 | `palette.fill` | `$theme` 颜色 |
 | `palette.hover_fill` | `$theme` 颜色 |
 | `palette.focus_fill` | `$theme` 颜色 |

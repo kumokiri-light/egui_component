@@ -62,7 +62,7 @@ pub fn icons(ui: &mut egui::Ui) {
 pub fn states(ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
         let outline = ButtonStyle::builder().variant(ButtonVariant::Outline).build(ui);
-        ui.add_enabled(false, Button::new("Disabled").style(outline));
+        ui.add_enabled(false, Button::new("Disabled").style(outline.clone()));
         ui.add(Button::new("Saving").loading(true));
         // The spinner can go at the end instead, in place of the icon there.
         let sending = Button::new("Sending")
@@ -144,6 +144,7 @@ impl ButtonStyleBuilder {
     pub fn variant(mut self, variant: ButtonVariant) -> Self
     pub fn size(mut self, size: ButtonSize) -> Self
     pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn font_family(mut self, font_family: impl Into<std::borrow::Cow<'static, str>>) -> Self
     pub fn build(self, ui: &Ui) -> ButtonStyle
 }
 ```
@@ -154,6 +155,7 @@ impl ButtonStyleBuilder {
 | `variant` | バリアント。 |
 | `size` | サイズ。設定しなければ `Md`。 |
 | `color` | テーマの色スケール（`colors.red` など）。`None` で既定の色。 |
+| `font_family` | 描くフォント。名前は `font::set_default` と同じ。設定しなければ既定のフォント。 |
 | `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
@@ -161,7 +163,7 @@ impl ButtonStyleBuilder {
 | `palette` | `ButtonPalette` | 状態ごとの背景、文字、枠線の色。 |
 | `metrics` | `ButtonMetrics` | 最小の高さ、内側の余白、文字とアイコンのサイズ、角丸、アイコンとの間隔。 |
 | `focus_ring` | `FocusRing` | キーボードフォーカスがあるときに描くリング。 |
-| `font_weight` | `FontWeight` | 文字の太さ。 |
+| `font` | `Font` | 文字のフォント：`family`（`font::set_default` と同じフォント名。`None` は既定のフォント）、`size`、`weight`。 |
 
 ## アクセシビリティ
 

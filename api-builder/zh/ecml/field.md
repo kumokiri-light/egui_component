@@ -31,7 +31,7 @@
 
 `direction` 为 `horizontal`（默认，标签在左）或 `vertical`（标签在上）。`label_width` 设置水平标签的宽度（默认 `120.0`）。
 
-`label_style.size`、`font_weight`、`color`、`underline`、`strikethrough`、`truncate` 和 `font_family` 用 `text` 的取值设置标签样式；`checkbox` 也用 `label_style`.* 设置它的文字。
+`label_style.size`、`font.weight`、`color`、`underline`、`strikethrough`、`truncate` 和 `font.family` 用 `text` 的取值设置标签样式；`checkbox` 也用 `label_style`.* 设置它的文字。
 
 控件每次都会绘制，所以 `e-if` 要写在 `field` 上，而不是控件上。ECML 没有 `class`：要复用带样式的 `field`，就把它封装成组件。
 
@@ -48,12 +48,12 @@
 | `direction` | `horizontal`、`vertical` | `horizontal` | 标签在左侧还是上方。 |
 | `label_width` | 长度（`f32`） | `120.0` | 左侧标签的宽度。 |
 | `label_style.size` | 字号，同 `text` | `md` | 标签文字大小。 |
-| `label_style.font_weight` | `thin` 到 `black` | 随字号 | 标签字重。 |
+| `label_style.font.weight` | `thin` 到 `black` | 随字号 | 标签字重。 |
 | `label_style.color` | `$theme` 颜色 | 文字颜色 | 标签颜色。 |
 | `label_style.underline` | `bool` | `false` | 标签下划线。 |
 | `label_style.strikethrough` | `bool` | `false` | 标签删除线。 |
 | `label_style.truncate` | `bool` | `false` | 标签过长时以省略号结尾。 |
-| `label_style.font_family` | 字体名，同 `font::set_default` | 默认字体 | 标签字体。 |
+| `label_style.font.family` | 字体名，同 `font::set_default` | 默认字体 | 标签字体。 |
 
 ### 样式字段
 

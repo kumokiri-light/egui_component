@@ -9,8 +9,7 @@ pub fn preview(ui: &mut egui::Ui) {
         let theme = egui_component::theme::current(ui);
         let body = TextStyle::builder().build(ui);
         let title = TextStyle {
-            size: theme.text_size.lg,
-            font_weight: FontWeight::Medium,
+            font: Font::new(theme.text_size.lg, FontWeight::Medium),
             ..body.clone()
         };
         ui.add(Text::new("Create a project").style(title));

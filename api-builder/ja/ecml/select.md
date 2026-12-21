@@ -68,7 +68,8 @@
 | `min_height` | 長さ（`f32`） |
 | `inner_margin` (`.left` `.right` `.top` `.bottom`) | 余白（`i8`、-128〜127） |
 | `corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
-| `text_size` | 長さ（`f32`） |
+| `font.size` | 長さ（`f32`） |
+| `font.weight` | `medium` などのフォントウェイト |
 | `icon_size` | 長さ（`f32`） |
 | `icon_spacing` | 長さ（`f32`） |
 | `palette.fill` | `$theme` の色 |

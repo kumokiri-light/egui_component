@@ -24,7 +24,7 @@
 
 `aria_label` はラベルの代わりにスクリーンリーダー向けの名前を付けます。たとえばテキストのない行のボックスに `todo` のタイトルで名前を付けられます。[動的スタイル](dynamic-styling.md)のデモを参照してください。
 
-`label_style.size`、`font_weight`、`color`、`underline`、`strikethrough`、`font_family` は `text` と同じ値でテキストのスタイルを設定します。
+`label_style.size`、`font.weight`、`color`、`underline`、`strikethrough`、`font.family` は `text` と同じ値でテキストのスタイルを設定します。
 
 ## 属性
 
@@ -40,11 +40,11 @@
 | `indeterminate` | `bool` | `false` | 一部だけチェックされたグループに横線を表示する。クリックでチェックになる。 |
 | `aria_label` | 文字、補間可 | ラベルの文字 | 文字の代わりにスクリーンリーダーが読む名前。 |
 | `label_style.size` | `text` と同じ文字サイズ | `md` | ラベルの文字サイズ。 |
-| `label_style.font_weight` | `thin`〜`black` | サイズによる | ラベルの太さ。 |
+| `label_style.font.weight` | `thin`〜`black` | サイズによる | ラベルの太さ。 |
 | `label_style.color` | `$theme` の色 | 文字色 | ラベルの色。 |
 | `label_style.underline` | `bool` | `false` | ラベルの下線。 |
 | `label_style.strikethrough` | `bool` | `false` | ラベルの取り消し線。 |
-| `label_style.font_family` | `font::set_default` と同じフォント名 | 既定のフォント | ラベルのフォント。 |
+| `label_style.font.family` | `font::set_default` と同じフォント名 | 既定のフォント | ラベルのフォント。 |
 
 ### バインディング
 

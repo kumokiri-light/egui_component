@@ -62,7 +62,7 @@ pub fn icons(ui: &mut egui::Ui) {
 pub fn states(ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
         let outline = ButtonStyle::builder().variant(ButtonVariant::Outline).build(ui);
-        ui.add_enabled(false, Button::new("Disabled").style(outline));
+        ui.add_enabled(false, Button::new("Disabled").style(outline.clone()));
         ui.add(Button::new("Saving").loading(true));
         // The spinner can go at the end instead, in place of the icon there.
         let sending = Button::new("Sending")
@@ -144,6 +144,7 @@ impl ButtonStyleBuilder {
     pub fn variant(mut self, variant: ButtonVariant) -> Self
     pub fn size(mut self, size: ButtonSize) -> Self
     pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn font_family(mut self, font_family: impl Into<std::borrow::Cow<'static, str>>) -> Self
     pub fn build(self, ui: &Ui) -> ButtonStyle
 }
 ```
@@ -154,6 +155,7 @@ impl ButtonStyleBuilder {
 | `variant` | 变体。 |
 | `size` | 尺寸；不设置时为 `Md`。 |
 | `color` | 主题里的一个色阶，比如 `colors.red`，或 `None` 用默认颜色。 |
+| `font_family` | 用哪个字体，名字同 `font::set_default`；不设置时用默认字体。 |
 | `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |
@@ -161,7 +163,7 @@ impl ButtonStyleBuilder {
 | `palette` | `ButtonPalette` | 各状态下的背景、文字和边框颜色。 |
 | `metrics` | `ButtonMetrics` | 最小高度、内边距、文字和图标大小、圆角和图标间距。 |
 | `focus_ring` | `FocusRing` | 获得键盘焦点时绘制的焦点环。 |
-| `font_weight` | `FontWeight` | 文字字重。 |
+| `font` | `Font` | 文字的字体：`family`（字体名，同 `font::set_default`；`None` 为默认字体）、`size` 和 `weight`。 |
 
 ## 无障碍
 

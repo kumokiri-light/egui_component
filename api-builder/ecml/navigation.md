@@ -44,9 +44,9 @@ Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-
 | `aria_label` | text, interpolated | required | Name of the navigation landmark. |
 | `current_kind` | `page`, `location`, `step` | `page` | How screen readers announce the current item. |
 | `text.size` | text sizes, as on `text` | `md` | Text size of the items. |
-| `text.font_weight` | `thin` to `black` | the size's | Weight of the items' text. |
+| `text.font.weight` | `thin` to `black` | the size's | Weight of the items' text. |
 | `text.color` | `$theme` color | the text color | Color of the items' text. |
-| `text.font_family` | font name, as `font::set_default` takes | the default fonts | Font of the items. |
+| `text.font.family` | font name, as `font::set_default` takes | the default fonts | Font of the items. |
 
 ### Binding
 

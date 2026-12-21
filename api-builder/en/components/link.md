@@ -101,9 +101,7 @@ impl LinkStyleBuilder {
 | --- | --- | --- |
 | `color` | `Color32` | Text color. |
 | `hover_color` | `Color32` | Text color under the pointer. |
-| `size` | `f32` | Text size. |
-| `font_family` | `Option<Cow<'static, str>>` | Font name, as `font::set_default` takes; `None` for the default fonts. |
-| `font_weight` | `FontWeight` | Weight of the text. |
+| `font` | `Font` | The text's font: `family` (a font name as `font::set_default` takes, `None` for the default fonts), `size` and `weight`. |
 | `underline` | `Underline` | When to underline the text. |
 | `icon_spacing` | `f32` | Space between the text and the icon. |
 | `focus_ring` | `FocusRing` | The ring drawn while it has keyboard focus. |

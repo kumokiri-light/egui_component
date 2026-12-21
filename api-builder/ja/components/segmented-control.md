@@ -118,6 +118,7 @@ impl SegmentedControlStyle {
 
 impl SegmentedControlStyleBuilder {
     pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn font_family(mut self, font_family: impl Into<std::borrow::Cow<'static, str>>) -> Self
     pub fn build(self, ui: &Ui) -> SegmentedControlStyle
 }
 ```
@@ -126,6 +127,7 @@ impl SegmentedControlStyleBuilder {
 | --- | --- |
 | `builder` | 淡いトラックの上に選択肢を並べ、選んだものを色のピルに載せる。既定はプライマリ色。 |
 | `color` | テーマの色スケール（`colors.red` など）。`None` で既定の色。 |
+| `font_family` | 描くフォント。名前は `font::set_default` と同じ。設定しなければ既定のフォント。 |
 | `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |

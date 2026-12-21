@@ -122,6 +122,7 @@ impl SelectStyle {
 impl SelectStyleBuilder {
     pub fn size(mut self, size: SelectSize) -> Self
     pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn font_family(mut self, font_family: impl Into<std::borrow::Cow<'static, str>>) -> Self
     pub fn build(self, ui: &Ui) -> SelectStyle
 }
 ```
@@ -131,6 +132,7 @@ impl SelectStyleBuilder {
 | `builder` | The theme's select in a color and size, as tall as a button of that size; the color draws the open border. |
 | `size` | Which size; `Md` unless set. |
 | `color` | A color scale from the theme, such as `colors.red`, or `None` for the default. |
+| `font_family` | The font to draw with, as `font::set_default` names one; the default fonts unless set. |
 | `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
@@ -139,7 +141,7 @@ impl SelectStyleBuilder {
 | `min_height` | `f32` | Height, or more when the content and `inner_margin` need it. |
 | `inner_margin` | `egui::Margin` | Space between the edge and the content; top and bottom count only when they make it taller than `min_height`. |
 | `corner_radius` | `CornerRadius` | Corner rounding. |
-| `text_size` | `f32` | Text size. |
+| `font` | `egui_component::font::Font` | The text's font: `family` (a font name as `font::set_default` takes, `None` for the default fonts), `size` and `weight`. |
 | `icon_size` | `f32` | Size of the icons. |
 | `icon_spacing` | `f32` | Space between the text and the arrow. |
 | `width` | `Option<f32>` | Fixed width; `None` fits the content. |

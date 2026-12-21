@@ -111,6 +111,7 @@ impl CalendarStyle {
 }
 
 impl CalendarStyleBuilder {
+    pub fn font_family(mut self, font_family: impl Into<std::borrow::Cow<'static, str>>) -> Self
     pub fn build(self, ui: &Ui) -> CalendarStyle
 }
 ```
@@ -118,6 +119,7 @@ impl CalendarStyleBuilder {
 | Method | Description |
 | --- | --- |
 | `builder` | The theme's look, with no choices to make. |
+| `font_family` | The font to draw with, as `font::set_default` names one; the default fonts unless set. |
 | `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
@@ -132,7 +134,7 @@ impl CalendarStyleBuilder {
 | `month_spacing` | `f32` | Space between months shown side by side. |
 | `header_spacing` | `f32` | Space between the header's controls. |
 | `inner_margin` | `egui::Margin` | Space around the calendar. |
-| `text_size` | `f32` | Text size. |
+| `font` | `Font` | The text's font: `family` (a font name as `font::set_default` takes, `None` for the default fonts), `size` and `weight`. |
 | `corner_radius` | `egui::CornerRadius` | Corner rounding. |
 | `fill` | `Color32` | Background. |
 | `text_color` | `Color32` | Color of the days. |

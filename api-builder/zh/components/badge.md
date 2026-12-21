@@ -67,8 +67,8 @@ pub fn colors(ui: &mut egui::Ui) {
 ```
 
 > [!TIP]
-> Badge 只有一个尺寸。需要别的尺寸时改 `BadgeStyle` 的字段即可，比如 `height` 和
-> `text_size`。
+> Badge 只有一个尺寸。需要别的尺寸时改 `BadgeStyle` 的字段即可，比如 `min_height` 和
+> `font.size`。
 
 ## API
 
@@ -125,6 +125,7 @@ impl BadgeStyle {
 impl BadgeStyleBuilder {
     pub fn variant(mut self, variant: BadgeVariant) -> Self
     pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn font_family(mut self, font_family: impl Into<std::borrow::Cow<'static, str>>) -> Self
     pub fn build(self, ui: &Ui) -> BadgeStyle
 }
 ```
@@ -134,6 +135,7 @@ impl BadgeStyleBuilder {
 | `builder` | 主题在某个变体和颜色下的徽章；不给颜色时用前景色和灰色。 |
 | `variant` | 变体。 |
 | `color` | 主题里的一个色阶，比如 `colors.red`，或 `None` 用默认颜色。 |
+| `font_family` | 用哪个字体，名字同 `font::set_default`；不设置时用默认字体。 |
 | `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |
@@ -141,8 +143,7 @@ impl BadgeStyleBuilder {
 | `palette` | `BadgePalette` | 各状态下的背景、文字和边框颜色。 |
 | `min_height` | `f32` | 高度；内容加上 `inner_margin` 更高时会变高。 |
 | `inner_margin` | `egui::Margin` | 边缘和内容之间的空白；上下两边只在让它高于 `min_height` 时才起作用。 |
-| `text_size` | `f32` | 文字大小。 |
-| `font_weight` | `FontWeight` | 文字字重。 |
+| `font` | `Font` | 文字的字体：`family`（字体名，同 `font::set_default`；`None` 为默认字体）、`size` 和 `weight`。 |
 | `icon_size` | `f32` | 图标大小。 |
 | `icon_spacing` | `f32` | 图标和文字之间的间距。 |
 | `corner_radius` | `CornerRadius` | 圆角。 |

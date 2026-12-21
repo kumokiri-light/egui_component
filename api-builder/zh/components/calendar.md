@@ -111,6 +111,7 @@ impl CalendarStyle {
 }
 
 impl CalendarStyleBuilder {
+    pub fn font_family(mut self, font_family: impl Into<std::borrow::Cow<'static, str>>) -> Self
     pub fn build(self, ui: &Ui) -> CalendarStyle
 }
 ```
@@ -118,6 +119,7 @@ impl CalendarStyleBuilder {
 | 方法 | 说明 |
 | --- | --- |
 | `builder` | 主题的外观，没有可选项。 |
+| `font_family` | 用哪个字体，名字同 `font::set_default`；不设置时用默认字体。 |
 | `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |
@@ -132,7 +134,7 @@ impl CalendarStyleBuilder {
 | `month_spacing` | `f32` | 并排的月份之间的间距。 |
 | `header_spacing` | `f32` | 头部控件之间的间距。 |
 | `inner_margin` | `egui::Margin` | 日历四周的留白。 |
-| `text_size` | `f32` | 文字大小。 |
+| `font` | `Font` | 文字的字体：`family`（字体名，同 `font::set_default`；`None` 为默认字体）、`size` 和 `weight`。 |
 | `corner_radius` | `egui::CornerRadius` | 圆角。 |
 | `fill` | `Color32` | 背景。 |
 | `text_color` | `Color32` | 日期的颜色。 |

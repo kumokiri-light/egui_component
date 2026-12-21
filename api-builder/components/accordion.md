@@ -110,6 +110,7 @@ impl AccordionStyle {
 }
 
 impl AccordionStyleBuilder {
+    pub fn font_family(mut self, font_family: impl Into<std::borrow::Cow<'static, str>>) -> Self
     pub fn build(self, ui: &Ui) -> AccordionStyle
 }
 ```
@@ -117,6 +118,7 @@ impl AccordionStyleBuilder {
 | Method | Description |
 | --- | --- |
 | `builder` | The theme's look, with no choices to make. |
+| `font_family` | The font to draw with, as `font::set_default` names one; the default fonts unless set. |
 | `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
@@ -125,6 +127,7 @@ impl AccordionStyleBuilder {
 | `fill` | `Color32` | Header background. |
 | `hover_fill` | `Color32` | Header background under the pointer. |
 | `text_color` | `Color32` | Title and chevron color. |
+| `font` | `egui_component::font::Font` | The text's font: `family` (a font name as `font::set_default` takes, `None` for the default fonts), `size` and `weight`. |
 | `stroke` | `Stroke` | Border. |
 | `corner_radius` | `egui::CornerRadius` | Corner rounding. |
 | `header_padding_y` | `i8` | Space above and below the title. |

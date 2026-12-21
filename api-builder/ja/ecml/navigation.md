@@ -44,9 +44,9 @@
 | `aria_label` | 文字、補間可 | 必須 | ナビゲーションランドマークの名前。 |
 | `current_kind` | `page`、`location`、`step` | `page` | スクリーンリーダーが現在の項目をどう読むか。 |
 | `text.size` | `text` と同じ文字サイズ | `md` | 項目の文字サイズ。 |
-| `text.font_weight` | `thin`〜`black` | サイズによる | 項目の文字の太さ。 |
+| `text.font.weight` | `thin`〜`black` | サイズによる | 項目の文字の太さ。 |
 | `text.color` | `$theme` の色 | 文字色 | 項目の文字色。 |
-| `text.font_family` | `font::set_default` と同じフォント名 | 既定のフォント | 項目のフォント。 |
+| `text.font.family` | `font::set_default` と同じフォント名 | 既定のフォント | 項目のフォント。 |
 
 ### バインディング
 

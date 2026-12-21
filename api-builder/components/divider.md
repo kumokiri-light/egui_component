@@ -8,7 +8,7 @@ pub fn preview(ui: &mut egui::Ui) {
     ui.label("Sign in with your email.");
     let theme = egui_component::theme::current(ui);
     let muted = TextStyle {
-        size: theme.text_size.sm,
+        font: Font::new(theme.text_size.sm, FontWeight::Regular),
         color: theme.colors.gray.l6,
         ..TextStyle::builder().build(ui)
     };

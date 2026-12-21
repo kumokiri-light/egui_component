@@ -82,11 +82,11 @@ Each field of the component's Rust style struct (such as `ButtonStyle`) is an at
 | `palette.stroke.color` | `$theme` color |
 | `metrics.min_height` | length (`f32`) |
 | `metrics.inner_margin` (`.left` `.right` `.top` `.bottom`) | margin (`i8`, -128 to 127) |
-| `metrics.text_size` | length (`f32`) |
 | `metrics.icon_size` | length (`f32`) |
 | `metrics.corner_radius` (`.nw` `.ne` `.sw` `.se`) | radius (`u8`, 0 to 255) |
 | `metrics.icon_spacing` | length (`f32`) |
-| `font_weight` | font weight, such as `medium` |
+| `font.size` | length (`f32`) |
+| `font.weight` | font weight, such as `medium` |
 | `content_align` | `min`, `center` or `max` |
 
 

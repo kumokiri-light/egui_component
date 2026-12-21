@@ -20,7 +20,7 @@ A short label for a status or a count. Variants, colors, icons and a loading sta
         <badge variant="surface" :icon_left="heart" aria_label="Favorite" />
         <badge variant="outline" :loading="enabled">Syncing</badge>
         <badge variant="outline" :loading="enabled" spinner_side="end">Uploading</badge>
-        <badge variant="surface" font_weight="regular" corner_radius="4">Custom style</badge>
+        <badge variant="surface" font.weight="regular" corner_radius="4">Custom style</badge>
     </layout>
     <!-- @click makes a badge a button that Tab reaches. -->
     <layout main_dir="left_to_right" item_spacing.x="8.0" cross_align="center">
@@ -67,8 +67,8 @@ Each field of the component's Rust style struct (such as `ButtonStyle`) is an at
 | --- | --- |
 | `min_height` | length (`f32`) |
 | `inner_margin` (`.left` `.right` `.top` `.bottom`) | margin (`i8`, -128 to 127) |
-| `text_size` | length (`f32`) |
-| `font_weight` | font weight, such as `medium` |
+| `font.size` | length (`f32`) |
+| `font.weight` | font weight, such as `medium` |
 | `icon_size` | length (`f32`) |
 | `icon_spacing` | length (`f32`) |
 | `corner_radius` (`.nw` `.ne` `.sw` `.se`) | radius (`u8`, 0 to 255) |

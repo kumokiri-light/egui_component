@@ -118,6 +118,7 @@ impl SegmentedControlStyle {
 
 impl SegmentedControlStyleBuilder {
     pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn font_family(mut self, font_family: impl Into<std::borrow::Cow<'static, str>>) -> Self
     pub fn build(self, ui: &Ui) -> SegmentedControlStyle
 }
 ```
@@ -126,6 +127,7 @@ impl SegmentedControlStyleBuilder {
 | --- | --- |
 | `builder` | 淡色轨道上的选项，选中项在某个颜色的胶囊上；默认主色。 |
 | `color` | 主题里的一个色阶，比如 `colors.red`，或 `None` 用默认颜色。 |
+| `font_family` | 用哪个字体，名字同 `font::set_default`；不设置时用默认字体。 |
 | `build` | 按 `Ui` 的浅色或深色模式，从 `set_theme` 设置的主题解析这些选项。 |
 
 | 字段 | 类型 | 说明 |

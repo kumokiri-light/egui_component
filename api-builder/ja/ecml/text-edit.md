@@ -108,7 +108,8 @@ String の model にバインドする 1 行または複数行の入力欄。
 | `inner_margin` (`.left` `.right` `.top` `.bottom`) | 余白（`i8`、-128〜127） |
 | `min_height` | 長さ（`f32`） |
 | `corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
-| `text_size` | 長さ（`f32`） |
+| `font.size` | 長さ（`f32`） |
+| `font.weight` | `medium` などのフォントウェイト |
 | `palette.fill` | `$theme` の色 |
 | `palette.hover_fill` | `$theme` の色 |
 | `palette.focus_fill` | `$theme` の色 |

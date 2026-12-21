@@ -70,11 +70,11 @@
 | `selected.palette.stroke.color` | `$theme` の色 |
 | `selected.metrics.min_height` | 長さ（`f32`） |
 | `selected.metrics.inner_margin` (`.left` `.right` `.top` `.bottom`) | 余白（`i8`、-128〜127） |
-| `selected.metrics.text_size` | 長さ（`f32`） |
 | `selected.metrics.icon_size` | 長さ（`f32`） |
 | `selected.metrics.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
 | `selected.metrics.icon_spacing` | 長さ（`f32`） |
-| `selected.font_weight` | `medium` などのフォントウェイト |
+| `selected.font.size` | 長さ（`f32`） |
+| `selected.font.weight` | `medium` などのフォントウェイト |
 | `unselected.palette.fill` | `$theme` の色 |
 | `unselected.palette.hover_fill` | `$theme` の色 |
 | `unselected.palette.active_fill` | `$theme` の色 |
@@ -83,11 +83,11 @@
 | `unselected.palette.stroke.color` | `$theme` の色 |
 | `unselected.metrics.min_height` | 長さ（`f32`） |
 | `unselected.metrics.inner_margin` (`.left` `.right` `.top` `.bottom`) | 余白（`i8`、-128〜127） |
-| `unselected.metrics.text_size` | 長さ（`f32`） |
 | `unselected.metrics.icon_size` | 長さ（`f32`） |
 | `unselected.metrics.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 角丸（`u8`、0〜255） |
 | `unselected.metrics.icon_spacing` | 長さ（`f32`） |
-| `unselected.font_weight` | `medium` などのフォントウェイト |
+| `unselected.font.size` | 長さ（`f32`） |
+| `unselected.font.weight` | `medium` などのフォントウェイト |
 | `track_fill` | `$theme` の色 |
 | `track_stroke.width` | 長さ（`f32`） |
 | `track_stroke.color` | `$theme` の色 |

@@ -44,9 +44,9 @@
 | `aria_label` | 文字，可插值 | 必填 | 导航地标的名称。 |
 | `current_kind` | `page`、`location`、`step` | `page` | 屏幕阅读器如何读出当前项。 |
 | `text.size` | 字号，同 `text` | `md` | 导航项的文字大小。 |
-| `text.font_weight` | `thin` 到 `black` | 随字号 | 导航项文字的字重。 |
+| `text.font.weight` | `thin` 到 `black` | 随字号 | 导航项文字的字重。 |
 | `text.color` | `$theme` 颜色 | 文字颜色 | 导航项文字的颜色。 |
-| `text.font_family` | 字体名，同 `font::set_default` | 默认字体 | 导航项的字体。 |
+| `text.font.family` | 字体名，同 `font::set_default` | 默认字体 | 导航项的字体。 |
 
 ### 绑定
 

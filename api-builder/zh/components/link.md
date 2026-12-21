@@ -101,9 +101,7 @@ impl LinkStyleBuilder {
 | --- | --- | --- |
 | `color` | `Color32` | 文字颜色。 |
 | `hover_color` | `Color32` | 指针悬停时的文字颜色。 |
-| `size` | `f32` | 文字大小。 |
-| `font_family` | `Option<Cow<'static, str>>` | 字体名，同 `font::set_default`；`None` 为默认字体。 |
-| `font_weight` | `FontWeight` | 文字字重。 |
+| `font` | `Font` | 文字的字体：`family`（字体名，同 `font::set_default`；`None` 为默认字体）、`size` 和 `weight`。 |
 | `underline` | `Underline` | 什么时候给文字加下划线。 |
 | `icon_spacing` | `f32` | 文字和图标之间的间距。 |
 | `focus_ring` | `FocusRing` | 获得键盘焦点时绘制的焦点环。 |

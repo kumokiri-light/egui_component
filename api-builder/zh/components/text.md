@@ -10,7 +10,7 @@ pub fn preview(ui: &mut egui::Ui) {
     ui.add(Text::new("The quick brown fox").style(heading));
     ui.add(Text::new("Jumps over the lazy dog. Text wraps to the width it is given."));
     let muted = TextStyle {
-        size: theme.text_size.sm,
+        font: Font::new(theme.text_size.sm, FontWeight::Regular),
         color: theme.colors.gray.l6,
         ..TextStyle::builder().build(ui)
     };
@@ -33,8 +33,7 @@ pub fn sizes(ui: &mut egui::Ui) {
         (sizes.xs, FontWeight::Regular),
     ] {
         let style = TextStyle {
-            size,
-            font_weight,
+            font: Font::new(size, font_weight),
             ..TextStyle::builder().build(ui)
         };
         ui.add(Text::new(format!("{size}pt text")).style(style));
@@ -98,9 +97,7 @@ impl TextStyleBuilder {
 | 字段 | 类型 | 说明 |
 | --- | --- | --- |
 | `color` | `Color32` | 文字颜色。 |
-| `size` | `f32` | 文字大小。 |
-| `font_family` | `Option<Cow<'static, str>>` | 字体名，同 `font::set_default`；`None` 为默认字体。 |
-| `font_weight` | `FontWeight` | 文字字重。 |
+| `font` | `Font` | 文字的字体：`family`（字体名，同 `font::set_default`；`None` 为默认字体）、`size` 和 `weight`。 |
 | `underline` | `Stroke` | 文字下划线。 |
 | `strikethrough` | `Stroke` | 文字删除线。 |
 | `truncate` | `bool` | 保持一行，以省略号结尾。 |

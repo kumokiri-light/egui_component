@@ -64,11 +64,11 @@ Each field of the component's Rust style struct (such as `ButtonStyle`) is an at
 | `selected.palette.stroke.color` | `$theme` color |
 | `selected.metrics.min_height` | length (`f32`) |
 | `selected.metrics.inner_margin` (`.left` `.right` `.top` `.bottom`) | margin (`i8`, -128 to 127) |
-| `selected.metrics.text_size` | length (`f32`) |
 | `selected.metrics.icon_size` | length (`f32`) |
 | `selected.metrics.corner_radius` (`.nw` `.ne` `.sw` `.se`) | radius (`u8`, 0 to 255) |
 | `selected.metrics.icon_spacing` | length (`f32`) |
-| `selected.font_weight` | font weight, such as `medium` |
+| `selected.font.size` | length (`f32`) |
+| `selected.font.weight` | font weight, such as `medium` |
 | `unselected.palette.fill` | `$theme` color |
 | `unselected.palette.hover_fill` | `$theme` color |
 | `unselected.palette.active_fill` | `$theme` color |
@@ -77,11 +77,11 @@ Each field of the component's Rust style struct (such as `ButtonStyle`) is an at
 | `unselected.palette.stroke.color` | `$theme` color |
 | `unselected.metrics.min_height` | length (`f32`) |
 | `unselected.metrics.inner_margin` (`.left` `.right` `.top` `.bottom`) | margin (`i8`, -128 to 127) |
-| `unselected.metrics.text_size` | length (`f32`) |
 | `unselected.metrics.icon_size` | length (`f32`) |
 | `unselected.metrics.corner_radius` (`.nw` `.ne` `.sw` `.se`) | radius (`u8`, 0 to 255) |
 | `unselected.metrics.icon_spacing` | length (`f32`) |
-| `unselected.font_weight` | font weight, such as `medium` |
+| `unselected.font.size` | length (`f32`) |
+| `unselected.font.weight` | font weight, such as `medium` |
 | `track_fill` | `$theme` color |
 | `track_stroke.width` | length (`f32`) |
 | `track_stroke.color` | `$theme` color |

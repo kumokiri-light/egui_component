@@ -59,12 +59,12 @@ pub fn custom(ui: &mut egui::Ui) {
 }
 ```
 
-ボタンの色は `palette` に、サイズは `metrics` に入っているので、どちらかを丸ごと差し替えることもできます：
+ボタンの色は `palette` に、サイズは `metrics` に、文字のフォントは `font` に入っているので、どれかを丸ごと差し替えることもできます：
 
 ```rust
 let mut style = ButtonStyle::builder().variant(ButtonVariant::Outline).build(ui);
 style.metrics.min_height = 40.0;
-style.font_weight = FontWeight::SemiBold;
+style.font.weight = FontWeight::SemiBold;
 ```
 
 ## 自分のスタイルにする
@@ -73,10 +73,9 @@ style.font_weight = FontWeight::SemiBold;
 
 ```rust
 fn toolbar_button(ui: &egui::Ui) -> ButtonStyle {
-    ButtonStyle {
-        font_weight: FontWeight::Regular,
-        ..ButtonStyle::builder().variant(ButtonVariant::Ghost).size(ButtonSize::Sm).build(ui)
-    }
+    let mut style = ButtonStyle::builder().variant(ButtonVariant::Ghost).size(ButtonSize::Sm).build(ui);
+    style.font.weight = FontWeight::Regular;
+    style
 }
 ```
 

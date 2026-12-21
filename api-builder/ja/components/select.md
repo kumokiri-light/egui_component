@@ -122,6 +122,7 @@ impl SelectStyle {
 impl SelectStyleBuilder {
     pub fn size(mut self, size: SelectSize) -> Self
     pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn font_family(mut self, font_family: impl Into<std::borrow::Cow<'static, str>>) -> Self
     pub fn build(self, ui: &Ui) -> SelectStyle
 }
 ```
@@ -131,6 +132,7 @@ impl SelectStyleBuilder {
 | `builder` | テーマの色とサイズのセレクト。同じサイズのボタンと同じ高さで、色は開いたときの枠線に使う。 |
 | `size` | サイズ。設定しなければ `Md`。 |
 | `color` | テーマの色スケール（`colors.red` など）。`None` で既定の色。 |
+| `font_family` | 描くフォント。名前は `font::set_default` と同じ。設定しなければ既定のフォント。 |
 | `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
@@ -139,7 +141,7 @@ impl SelectStyleBuilder {
 | `min_height` | `f32` | 高さ。中身と `inner_margin` がそれ以上を必要とするときは高くなる。 |
 | `inner_margin` | `egui::Margin` | 端と中身の間の余白。上下は `min_height` より高くなるときだけ効く。 |
 | `corner_radius` | `CornerRadius` | 角丸。 |
-| `text_size` | `f32` | 文字サイズ。 |
+| `font` | `egui_component::font::Font` | 文字のフォント：`family`（`font::set_default` と同じフォント名。`None` は既定のフォント）、`size`、`weight`。 |
 | `icon_size` | `f32` | アイコンのサイズ。 |
 | `icon_spacing` | `f32` | 文字と矢印の間隔。 |
 | `width` | `Option<f32>` | 固定幅。`None` なら内容に合わせる。 |

@@ -86,11 +86,11 @@
 | `palette.stroke.color` | `$theme` 颜色 |
 | `metrics.min_height` | 长度（`f32`） |
 | `metrics.inner_margin` (`.left` `.right` `.top` `.bottom`) | 边距（`i8`，-128 到 127） |
-| `metrics.text_size` | 长度（`f32`） |
 | `metrics.icon_size` | 长度（`f32`） |
 | `metrics.corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |
 | `metrics.icon_spacing` | 长度（`f32`） |
-| `font_weight` | 字重，例如 `medium` |
+| `font.size` | 长度（`f32`） |
+| `font.weight` | 字重，例如 `medium` |
 | `content_align` | `min`、`center` 或 `max` |
 
 

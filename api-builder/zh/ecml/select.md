@@ -64,7 +64,8 @@
 | `min_height` | 长度（`f32`） |
 | `inner_margin` (`.left` `.right` `.top` `.bottom`) | 边距（`i8`，-128 到 127） |
 | `corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |
-| `text_size` | 长度（`f32`） |
+| `font.size` | 长度（`f32`） |
+| `font.weight` | 字重，例如 `medium` |
 | `icon_size` | 长度（`f32`） |
 | `icon_spacing` | 长度（`f32`） |
 | `palette.fill` | `$theme` 颜色 |

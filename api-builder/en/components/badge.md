@@ -68,7 +68,7 @@ pub fn colors(ui: &mut egui::Ui) {
 
 > [!TIP]
 > Badges come in one size. For another, change the fields of its `BadgeStyle`, such as
-> `height` and `text_size`.
+> `min_height` and `font.size`.
 
 ## API
 
@@ -125,6 +125,7 @@ impl BadgeStyle {
 impl BadgeStyleBuilder {
     pub fn variant(mut self, variant: BadgeVariant) -> Self
     pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn font_family(mut self, font_family: impl Into<std::borrow::Cow<'static, str>>) -> Self
     pub fn build(self, ui: &Ui) -> BadgeStyle
 }
 ```
@@ -134,6 +135,7 @@ impl BadgeStyleBuilder {
 | `builder` | The theme's badge in a variant and color; without a color it takes the foreground and grays. |
 | `variant` | Which variant. |
 | `color` | A color scale from the theme, such as `colors.red`, or `None` for the default. |
+| `font_family` | The font to draw with, as `font::set_default` names one; the default fonts unless set. |
 | `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
@@ -141,8 +143,7 @@ impl BadgeStyleBuilder {
 | `palette` | `BadgePalette` | Background, text and border colors for each state. |
 | `min_height` | `f32` | Height, or more when the content and `inner_margin` need it. |
 | `inner_margin` | `egui::Margin` | Space between the edge and the content; top and bottom count only when they make it taller than `min_height`. |
-| `text_size` | `f32` | Text size. |
-| `font_weight` | `FontWeight` | Weight of the text. |
+| `font` | `Font` | The text's font: `family` (a font name as `font::set_default` takes, `None` for the default fonts), `size` and `weight`. |
 | `icon_size` | `f32` | Size of the icons. |
 | `icon_spacing` | `f32` | Space between the icon and the text. |
 | `corner_radius` | `CornerRadius` | Corner rounding. |

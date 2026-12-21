@@ -10,7 +10,7 @@ pub fn preview(ui: &mut egui::Ui) {
     ui.add(Text::new("The quick brown fox").style(heading));
     ui.add(Text::new("Jumps over the lazy dog. Text wraps to the width it is given."));
     let muted = TextStyle {
-        size: theme.text_size.sm,
+        font: Font::new(theme.text_size.sm, FontWeight::Regular),
         color: theme.colors.gray.l6,
         ..TextStyle::builder().build(ui)
     };
@@ -33,8 +33,7 @@ pub fn sizes(ui: &mut egui::Ui) {
         (sizes.xs, FontWeight::Regular),
     ] {
         let style = TextStyle {
-            size,
-            font_weight,
+            font: Font::new(size, font_weight),
             ..TextStyle::builder().build(ui)
         };
         ui.add(Text::new(format!("{size}pt text")).style(style));
@@ -98,9 +97,7 @@ impl TextStyleBuilder {
 | Field | Type | Description |
 | --- | --- | --- |
 | `color` | `Color32` | Text color. |
-| `size` | `f32` | Text size. |
-| `font_family` | `Option<Cow<'static, str>>` | Font name, as `font::set_default` takes; `None` for the default fonts. |
-| `font_weight` | `FontWeight` | Weight of the text. |
+| `font` | `Font` | The text's font: `family` (a font name as `font::set_default` takes, `None` for the default fonts), `size` and `weight`. |
 | `underline` | `Stroke` | Line under the text. |
 | `strikethrough` | `Stroke` | Line through the text. |
 | `truncate` | `bool` | Keeps it on one line and ends it with an ellipsis. |

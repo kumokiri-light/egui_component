@@ -62,7 +62,7 @@ A disabled button is added with `ui.add_enabled(false, ..)`, and `.loading(true)
 pub fn states(ui: &mut egui::Ui) {
     ui.horizontal(|ui| {
         let outline = ButtonStyle::builder().variant(ButtonVariant::Outline).build(ui);
-        ui.add_enabled(false, Button::new("Disabled").style(outline));
+        ui.add_enabled(false, Button::new("Disabled").style(outline.clone()));
         ui.add(Button::new("Saving").loading(true));
         // The spinner can go at the end instead, in place of the icon there.
         let sending = Button::new("Sending")
@@ -145,6 +145,7 @@ impl ButtonStyleBuilder {
     pub fn variant(mut self, variant: ButtonVariant) -> Self
     pub fn size(mut self, size: ButtonSize) -> Self
     pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn font_family(mut self, font_family: impl Into<std::borrow::Cow<'static, str>>) -> Self
     pub fn build(self, ui: &Ui) -> ButtonStyle
 }
 ```
@@ -155,6 +156,7 @@ impl ButtonStyleBuilder {
 | `variant` | Which variant. |
 | `size` | Which size; `Md` unless set. |
 | `color` | A color scale from the theme, such as `colors.red`, or `None` for the default. |
+| `font_family` | The font to draw with, as `font::set_default` names one; the default fonts unless set. |
 | `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |
@@ -162,7 +164,7 @@ impl ButtonStyleBuilder {
 | `palette` | `ButtonPalette` | Background, text and border colors for each state. |
 | `metrics` | `ButtonMetrics` | Minimum height, inner margin, text and icon sizes, corner radius and icon spacing. |
 | `focus_ring` | `FocusRing` | The ring drawn while it has keyboard focus. |
-| `font_weight` | `FontWeight` | Weight of the text. |
+| `font` | `Font` | The text's font: `family` (a font name as `font::set_default` takes, `None` for the default fonts), `size` and `weight`. |
 
 ## Accessibility
 

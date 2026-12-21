@@ -20,7 +20,7 @@ Turns one option on or off, with an optional label.
 
 `checkbox` edits a `bool` model through `e-model` and accepts `size` (`sm`, `md`, `lg`), `color` (a color scale; default primary), `disabled` and indeterminate, and the same with a colon. indeterminate shows a dash for a partially selected group, as in HTML: it does not change the value, and a click checks the box.
 
-Text content becomes its label and supports interpolation; without content only the box is drawn. `aria_label` names it for screen readers instead of the label, for example naming a row's box without content after its todo, as in the [Dynamic styling](dynamic-styling.md) demo. `label_style.size`, `font_weight`, `color`, underline, strikethrough and `font_family` style the text with text's values.
+Text content becomes its label and supports interpolation; without content only the box is drawn. `aria_label` names it for screen readers instead of the label, for example naming a row's box without content after its todo, as in the [Dynamic styling](dynamic-styling.md) demo. `label_style.size`, `font.weight`, `color`, underline, strikethrough and `font.family` style the text with text's values.
 
 ## Attributes
 
@@ -36,11 +36,11 @@ Besides these, elements take `id`, `visible` and the directives `e-if`, `e-else-
 | `indeterminate` | `bool` | `false` | Shows a dash for a partly checked group; a click checks it. |
 | `aria_label` | text, interpolated | the text | Screen reader name in place of the text. |
 | `label_style.size` | text sizes, as on `text` | `md` | Text size of the label. |
-| `label_style.font_weight` | `thin` to `black` | the size's | Weight of the label. |
+| `label_style.font.weight` | `thin` to `black` | the size's | Weight of the label. |
 | `label_style.color` | `$theme` color | the text color | Color of the label. |
 | `label_style.underline` | `bool` | `false` | Line under the label. |
 | `label_style.strikethrough` | `bool` | `false` | Line through the label. |
-| `label_style.font_family` | font name, as `font::set_default` takes | the default fonts | Font of the label. |
+| `label_style.font.family` | font name, as `font::set_default` takes | the default fonts | Font of the label. |
 
 ### Binding
 

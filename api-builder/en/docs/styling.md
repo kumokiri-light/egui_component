@@ -59,12 +59,12 @@ pub fn custom(ui: &mut egui::Ui) {
 }
 ```
 
-A button's colors are in `palette` and its sizes in `metrics`, so you can also replace either whole:
+A button's colors are in `palette`, its sizes in `metrics` and its text's font in `font`, so you can also replace any of them whole:
 
 ```rust
 let mut style = ButtonStyle::builder().variant(ButtonVariant::Outline).build(ui);
 style.metrics.min_height = 40.0;
-style.font_weight = FontWeight::SemiBold;
+style.font.weight = FontWeight::SemiBold;
 ```
 
 ## Make it your own
@@ -73,10 +73,9 @@ If a style comes up in many places, give it a name in your app. It is an ordinar
 
 ```rust
 fn toolbar_button(ui: &egui::Ui) -> ButtonStyle {
-    ButtonStyle {
-        font_weight: FontWeight::Regular,
-        ..ButtonStyle::builder().variant(ButtonVariant::Ghost).size(ButtonSize::Sm).build(ui)
-    }
+    let mut style = ButtonStyle::builder().variant(ButtonVariant::Ghost).size(ButtonSize::Sm).build(ui);
+    style.font.weight = FontWeight::Regular;
+    style
 }
 ```
 

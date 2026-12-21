@@ -110,6 +110,7 @@ impl AccordionStyle {
 }
 
 impl AccordionStyleBuilder {
+    pub fn font_family(mut self, font_family: impl Into<std::borrow::Cow<'static, str>>) -> Self
     pub fn build(self, ui: &Ui) -> AccordionStyle
 }
 ```
@@ -117,6 +118,7 @@ impl AccordionStyleBuilder {
 | メソッド | 説明 |
 | --- | --- |
 | `builder` | テーマの見た目。選ぶものはない。 |
+| `font_family` | 描くフォント。名前は `font::set_default` と同じ。設定しなければ既定のフォント。 |
 | `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
@@ -125,6 +127,7 @@ impl AccordionStyleBuilder {
 | `fill` | `Color32` | ヘッダーの背景。 |
 | `hover_fill` | `Color32` | ポインターが乗ったときのヘッダーの背景。 |
 | `text_color` | `Color32` | タイトルとシェブロンの色。 |
+| `font` | `egui_component::font::Font` | 文字のフォント：`family`（`font::set_default` と同じフォント名。`None` は既定のフォント）、`size`、`weight`。 |
 | `stroke` | `Stroke` | 枠線。 |
 | `corner_radius` | `egui::CornerRadius` | 角丸。 |
 | `header_padding_y` | `i8` | タイトルの上下の余白。 |

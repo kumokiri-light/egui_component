@@ -91,6 +91,7 @@ impl TextEditStyleBuilder {
     pub fn variant(mut self, variant: TextEditVariant) -> Self
     pub fn size(mut self, size: TextEditSize) -> Self
     pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn font_family(mut self, font_family: impl Into<std::borrow::Cow<'static, str>>) -> Self
     pub fn build(self, ui: &Ui) -> TextEditStyle
 }
 ```
@@ -101,6 +102,7 @@ impl TextEditStyleBuilder {
 | `variant` | バリアント。 |
 | `size` | サイズ。設定しなければ `Md`。 |
 | `color` | テーマの色スケール（`colors.red` など）。`None` で既定の色。 |
+| `font_family` | 描くフォント。名前は `font::set_default` と同じ。設定しなければ既定のフォント。 |
 | `build` | `set_theme` で設定したテーマから、`Ui` のライトまたはダークに合わせて選択肢を解決する。 |
 
 | フィールド | 型 | 説明 |
@@ -108,7 +110,7 @@ impl TextEditStyleBuilder {
 | `min_height` | `f32` | 高さ。中身と `inner_margin` がそれ以上を必要とするときは高くなる。 |
 | `inner_margin` | `egui::Margin` | 端と中身の間の余白。上下は `min_height` より高くなるときだけ効く。 |
 | `corner_radius` | `CornerRadius` | 角丸。 |
-| `text_size` | `f32` | 文字サイズ。 |
+| `font` | `egui_component::font::Font` | 文字のフォント：`family`（`font::set_default` と同じフォント名。`None` は既定のフォント）、`size`、`weight`。 |
 | `palette` | `InputPalette` | 状態ごとの背景、文字、枠線の色。 |
 | `width` | `Option<f32>` | 固定幅。`None` なら使える幅いっぱい。 |
 | `variant` | `TextEditVariant` | 控えめ、枠線、下線。 |

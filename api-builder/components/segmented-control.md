@@ -118,6 +118,7 @@ impl SegmentedControlStyle {
 
 impl SegmentedControlStyleBuilder {
     pub fn color(mut self, color: impl Into<Option<Color>>) -> Self
+    pub fn font_family(mut self, font_family: impl Into<std::borrow::Cow<'static, str>>) -> Self
     pub fn build(self, ui: &Ui) -> SegmentedControlStyle
 }
 ```
@@ -126,6 +127,7 @@ impl SegmentedControlStyleBuilder {
 | --- | --- |
 | `builder` | Choices on a muted track, the picked one on a pill in a color; the primary color by default. |
 | `color` | A color scale from the theme, such as `colors.red`, or `None` for the default. |
+| `font_family` | The font to draw with, as `font::set_default` names one; the default fonts unless set. |
 | `build` | Resolves the choices against the theme set with `set_theme`, for the `Ui`'s light or dark mode. |
 
 | Field | Type | Description |

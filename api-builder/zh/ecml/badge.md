@@ -20,7 +20,7 @@
         <badge variant="surface" :icon_left="heart" aria_label="Favorite" />
         <badge variant="outline" :loading="enabled">Syncing</badge>
         <badge variant="outline" :loading="enabled" spinner_side="end">Uploading</badge>
-        <badge variant="surface" font_weight="regular" corner_radius="4">Custom style</badge>
+        <badge variant="surface" font.weight="regular" corner_radius="4">Custom style</badge>
     </layout>
     <!-- @click makes a badge a button that Tab reaches. -->
     <layout main_dir="left_to_right" item_spacing.x="8.0" cross_align="center">
@@ -67,8 +67,8 @@
 | --- | --- |
 | `min_height` | 长度（`f32`） |
 | `inner_margin` (`.left` `.right` `.top` `.bottom`) | 边距（`i8`，-128 到 127） |
-| `text_size` | 长度（`f32`） |
-| `font_weight` | 字重，例如 `medium` |
+| `font.size` | 长度（`f32`） |
+| `font.weight` | 字重，例如 `medium` |
 | `icon_size` | 长度（`f32`） |
 | `icon_spacing` | 长度（`f32`） |
 | `corner_radius` (`.nw` `.ne` `.sw` `.se`) | 圆角（`u8`，0 到 255） |

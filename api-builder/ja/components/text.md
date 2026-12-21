@@ -10,7 +10,7 @@ pub fn preview(ui: &mut egui::Ui) {
     ui.add(Text::new("The quick brown fox").style(heading));
     ui.add(Text::new("Jumps over the lazy dog. Text wraps to the width it is given."));
     let muted = TextStyle {
-        size: theme.text_size.sm,
+        font: Font::new(theme.text_size.sm, FontWeight::Regular),
         color: theme.colors.gray.l6,
         ..TextStyle::builder().build(ui)
     };
@@ -33,8 +33,7 @@ pub fn sizes(ui: &mut egui::Ui) {
         (sizes.xs, FontWeight::Regular),
     ] {
         let style = TextStyle {
-            size,
-            font_weight,
+            font: Font::new(size, font_weight),
             ..TextStyle::builder().build(ui)
         };
         ui.add(Text::new(format!("{size}pt text")).style(style));
@@ -98,9 +97,7 @@ impl TextStyleBuilder {
 | フィールド | 型 | 説明 |
 | --- | --- | --- |
 | `color` | `Color32` | 文字色。 |
-| `size` | `f32` | 文字サイズ。 |
-| `font_family` | `Option<Cow<'static, str>>` | `font::set_default` と同じフォント名。`None` は既定のフォント。 |
-| `font_weight` | `FontWeight` | 文字の太さ。 |
+| `font` | `Font` | 文字のフォント：`family`（`font::set_default` と同じフォント名。`None` は既定のフォント）、`size`、`weight`。 |
 | `underline` | `Stroke` | 文字の下線。 |
 | `strikethrough` | `Stroke` | 文字の取り消し線。 |
 | `truncate` | `bool` | 1 行に収め、省略記号で終える。 |
